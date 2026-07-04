@@ -1,7 +1,6 @@
 from app.services.pdf_service import extract_text_from_pdf
 from app.services.gemini_service import GeminiService
 
-
 def analyze_uploaded_pdf(file_bytes: bytes) -> dict:
     extracted_data = extract_text_from_pdf(file_bytes)
 
@@ -28,3 +27,4 @@ def summarize_uploaded_pdf(file_bytes: bytes) -> dict:
         "text_length": len(text),
         "summary": summary
     }
+

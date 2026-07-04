@@ -2,6 +2,8 @@ from fastapi import APIRouter, UploadFile, File, HTTPException
 from app.services.document_service import analyze_uploaded_pdf
 from app.services.gemini_service import GeminiService
 from app.services.document_service import summarize_uploaded_pdf
+from app.services.text_chunk_service import TextChunkService
+
 
 router = APIRouter(
     prefix="/documents",
@@ -65,4 +67,22 @@ async def summarize_document(file: UploadFile = File(...)):
         "page_count": result["page_count"],
         "text_length": result["text_length"],
         "summary": result["summary"]
+    }
+
+@router.post("/test-chunks")
+async def test_chunks(file: UploadFile = File(...)):
+    file_bytes = await file.read()
+
+    extracted_data = analyze_uploaded_pdf(file_bytes)
+
+    chunks = TextChunkService.split_text(
+        extracted_data["text"]
+    )
+
+    return {
+        "page_count": extracted_data["page_count"],
+        "text_length": extracted_data["text_length"],
+        "chunk_count": len(chunks),
+        "first_chunk_preview": chunks[0][:500],
+        "last_chunk_preview": chunks[-1][:500]
     }
