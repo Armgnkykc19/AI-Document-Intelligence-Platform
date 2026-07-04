@@ -1,5 +1,6 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
 from app.services.document_service import analyze_uploaded_pdf
+from app.services.gemini_service import GeminiService
 
 router = APIRouter(
     prefix="/documents",
@@ -42,4 +43,12 @@ async def extract_text(file: UploadFile = File(...)):
         "page_count": result["page_count"],
         "text_preview": result["text_preview"],
         "text_length": result["text_length"]
+    }
+
+@router.get("/test-ai")
+def test_ai_connection():
+    gemini_service = GeminiService()
+
+    return {
+        "message": gemini_service.test_connection()
     }
