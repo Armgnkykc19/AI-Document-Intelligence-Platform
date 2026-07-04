@@ -18,3 +18,27 @@ class GeminiService:
         )
 
         return response.text
+
+    def summarize_document(self, text: str) -> str:
+        prompt = f"""
+You are an AI document analysis assistant.
+
+Summarize the following document clearly and professionally.
+
+Requirements:
+- Write a concise but informative summary.
+- Identify the main topic.
+- Highlight the most important arguments or points.
+- Avoid unnecessary details.
+- Use clear language.
+
+Document text:
+{text[:1000]}
+"""
+
+        response = self.client.models.generate_content(
+            model=self.model,
+            contents=prompt
+        )
+
+        return response.text
