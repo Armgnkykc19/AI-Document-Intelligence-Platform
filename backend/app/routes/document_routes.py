@@ -7,6 +7,7 @@ from app.services.document_service import (
 )
 from app.services.gemini_service import GeminiService, AIServiceError
 from app.services.text_chunk_service import TextChunkService
+from app.services.embedding_service import EmbeddingService
 
 
 router = APIRouter(
@@ -136,4 +137,23 @@ async def test_chunks(file: UploadFile = File(...)):
         "chunk_count": len(chunks),
         "first_chunk_preview": chunks[0][:500],
         "last_chunk_preview": chunks[-1][:500]
+    }
+
+@router.post("/test-embedding")
+async def test_embedding(file: UploadFile = File(...)):
+    validate_pdf(file)
+
+    file_bytes = await file.read()
+    extracted_data = analyze_uploaded_pdf(file_bytes)
+
+    text = extracted_data["text"]
+
+    embedding_service = EmbeddingService()
+    embedding = embedding_service.embed_text(text[:1000])
+
+    return {
+        "filename": file.filename,
+        "text_length": extracted_data["text_length"],
+        "embedding_dimension": len(embedding),
+        "embedding_preview": embedding[:10].tolist()
     }
