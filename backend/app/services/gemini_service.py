@@ -60,3 +60,37 @@ Document text:
 {text[:1000]}
 """
         return self.generate(prompt)
+
+    def analyze_document_structure(self, text: str) -> str:
+        prompt = f"""
+You are an AI document intelligence assistant.
+
+Analyze the following document and return ONLY valid JSON.
+
+Do not include markdown.
+Do not include explanations outside JSON.
+Do not wrap the JSON in code fences.
+
+Required JSON schema:
+{{
+  "title": "string",
+  "document_type": "string",
+  "summary": "string",
+  "key_points": ["string"],
+  "keywords": ["string"],
+  "estimated_reading_time": "string"
+}}
+
+Rules:
+- title should be short and descriptive.
+- document_type should classify the document.
+- summary should be clear and professional.
+- key_points should contain 5 to 8 important points.
+- keywords should contain 5 to 10 relevant keywords.
+- estimated_reading_time should be based on the document length.
+
+Document text:
+{text[:30000]}
+"""
+
+        return self.generate(prompt)

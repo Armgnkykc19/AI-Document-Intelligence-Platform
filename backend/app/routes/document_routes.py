@@ -1,9 +1,12 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
-from app.services.document_service import analyze_uploaded_pdf
-from app.services.gemini_service import GeminiService
-from app.services.document_service import summarize_uploaded_pdf
+
+from app.services.document_service import (
+    analyze_uploaded_pdf,
+    summarize_uploaded_pdf,
+    analyze_uploaded_pdf_structure,
+)
+from app.services.gemini_service import GeminiService, AIServiceError
 from app.services.text_chunk_service import TextChunkService
-from app.services.gemini_service import AIServiceError
 
 
 router = APIRouter(
@@ -49,6 +52,7 @@ async def extract_text(file: UploadFile = File(...)):
         "text_length": result["text_length"]
     }
 
+
 @router.get("/test-ai")
 def test_ai_connection():
     gemini_service = GeminiService()
@@ -56,6 +60,7 @@ def test_ai_connection():
     return {
         "message": gemini_service.test_connection()
     }
+
 
 @router.post("/summarize")
 async def summarize_document(file: UploadFile = File(...)):
@@ -86,10 +91,39 @@ async def summarize_document(file: UploadFile = File(...)):
         )
 
 
+@router.post("/analyze")
+async def analyze_document(file: UploadFile = File(...)):
+    validate_pdf(file)
+
+    try:
+        file_bytes = await file.read()
+        result = analyze_uploaded_pdf_structure(file_bytes)
+
+        return {
+            "filename": file.filename,
+            "page_count": result["page_count"],
+            "text_length": result["text_length"],
+            "analysis": result["analysis"]
+        }
+
+    except AIServiceError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        )
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+
 @router.post("/test-chunks")
 async def test_chunks(file: UploadFile = File(...)):
-    file_bytes = await file.read()
+    validate_pdf(file)
 
+    file_bytes = await file.read()
     extracted_data = analyze_uploaded_pdf(file_bytes)
 
     chunks = TextChunkService.split_text(
