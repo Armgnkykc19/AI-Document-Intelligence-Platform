@@ -22,3 +22,11 @@ class DocumentSessionService:
     @classmethod
     def session_exists(cls, document_id):
         return document_id in cls._documents
+
+    @classmethod
+    def restore_session(cls, document_id, vector_store, metadata):
+        cls._documents[document_id] = {
+            "vector_store": vector_store,
+            "metadata": metadata
+        }
+

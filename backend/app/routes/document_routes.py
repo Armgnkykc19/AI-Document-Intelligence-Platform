@@ -184,7 +184,9 @@ async def index_document(file: UploadFile = File(...)):
             "chunk_count": result["chunk_count"],
             "embedding_dimension": result["embedding_dimension"],
             "index_size": result["index_size"],
-            "status": result["status"]
+            "status": result["status"],
+            "index_path": result["index_path"],
+            "metadata_path": result["metadata_path"],
         }
 
     except ValueError as error:

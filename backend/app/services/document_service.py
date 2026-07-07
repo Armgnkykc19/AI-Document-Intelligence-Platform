@@ -6,6 +6,7 @@ from app.services.gemini_service import GeminiService
 from app.services.hierarchical_summarizer import HierarchicalSummarizer
 from app.services.indexing_service import IndexingService
 from app.services.document_session_service import DocumentSessionService
+from app.services.vector_store_service import VectorStoreService
 
 
 def analyze_uploaded_pdf(file_bytes: bytes) -> dict:
@@ -76,6 +77,11 @@ def index_uploaded_pdf(file_bytes: bytes, filename: str) -> dict:
         metadata=metadata
     )
 
+    saved_paths = index_result["vector_store"].save_to_disk(
+        document_id=document_id,
+        metadata=metadata
+    )
+
     return {
         "document_id": document_id,
         "filename": filename,
@@ -84,6 +90,8 @@ def index_uploaded_pdf(file_bytes: bytes, filename: str) -> dict:
         "chunk_count": index_result["chunk_count"],
         "embedding_dimension": index_result["embedding_dimension"],
         "index_size": index_result["index_size"],
+        "index_path": saved_paths["index_path"],
+        "metadata_path": saved_paths["metadata_path"],
         "status": index_result["status"]
     }
 
@@ -140,7 +148,15 @@ def answer_question_from_session(document_id: str, question: str) -> dict:
     session = DocumentSessionService.get_session(document_id)
 
     if session is None:
-        raise ValueError("Document session not found. Please index the document first.")
+        vector_store, metadata = VectorStoreService.load_from_disk(document_id)
+
+        DocumentSessionService.restore_session(
+            document_id=document_id,
+            vector_store=vector_store,
+            metadata=metadata
+        )
+
+        session = DocumentSessionService.get_session(document_id)
 
     vector_store = session["vector_store"]
     metadata = session["metadata"]
