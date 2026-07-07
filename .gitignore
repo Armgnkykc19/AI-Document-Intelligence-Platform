@@ -34,3 +34,10 @@ build/
 # Coverage
 .coverage
 htmlcov/
+
+# ==========================
+# Persistent Vector Indexes
+# ==========================
+backend/storage/vector_indexes/*
+!backend/storage/vector_indexes/.gitkeep
+
