@@ -7,6 +7,7 @@ from app.services.document_service import (
     index_uploaded_pdf,
     retrieve_from_uploaded_pdf,
     answer_question_from_uploaded_pdf,
+    answer_question_from_session,
 )
 from app.services.gemini_service import GeminiService, AIServiceError
 from app.services.text_chunk_service import TextChunkService
@@ -170,9 +171,13 @@ async def index_document(file: UploadFile = File(...)):
 
     try:
         file_bytes = await file.read()
-        result = index_uploaded_pdf(file_bytes)
+        result = index_uploaded_pdf(
+            file_bytes=file_bytes,
+            filename=file.filename
+        )
 
         return {
+            "document_id": result["document_id"],
             "filename": file.filename,
             "page_count": result["page_count"],
             "text_length": result["text_length"],
@@ -207,11 +212,11 @@ async def retrieve_document(
 
     for rank, item in enumerate(result["retrieved_chunks"], start=1):
         clean_results.append({
-        "rank": rank,
-        "chunk_index": item["index"],
-        "distance": item["distance"],
-        "preview": item["chunk"][:700]
-        })
+            "rank": rank,
+            "chunk_index": item["index"],
+            "distance": item["distance"],
+            "preview": item["chunk"][:700]
+            })
 
     return {
         "filename": file.filename,
@@ -262,3 +267,47 @@ async def ask_document(
             status_code=400,
             detail=str(error)
         )
+
+
+@router.post("/ask-session")
+async def ask_document_session(
+    document_id: str = Form(...),
+    question: str = Form(...)
+):
+    try:
+        result = answer_question_from_session(
+            document_id=document_id,
+            question=question
+        )
+
+        clean_sources = []
+
+        for rank, item in enumerate(result["retrieved_chunks"], start=1):
+            clean_sources.append({
+                "rank": rank,
+                "chunk_index": item["index"],
+                "distance": item["distance"],
+                "preview": item["chunk"][:500]
+            })
+
+        return {
+            "document_id": document_id,
+            "filename": result["metadata"]["filename"],
+            "question": question,
+            "answer": result["answer"],
+            "sources": clean_sources
+        }
+
+    except AIServiceError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        )
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error)
+        )
+
+

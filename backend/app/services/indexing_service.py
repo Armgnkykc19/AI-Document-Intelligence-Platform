@@ -34,6 +34,7 @@ class IndexingService:
             "chunk_count": len(chunks),
             "embedding_dimension": embedding_dimension,
             "index_size": index_info["index_size"],
+            "vector_store": self.vector_store,
             "status": "Indexed successfully"
         }
 

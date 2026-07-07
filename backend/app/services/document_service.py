@@ -5,6 +5,7 @@ from app.services.pdf_service import extract_text_from_pdf
 from app.services.gemini_service import GeminiService
 from app.services.hierarchical_summarizer import HierarchicalSummarizer
 from app.services.indexing_service import IndexingService
+from app.services.document_session_service import DocumentSessionService
 
 
 def analyze_uploaded_pdf(file_bytes: bytes) -> dict:
@@ -55,14 +56,29 @@ def analyze_uploaded_pdf_structure(file_bytes: bytes) -> dict:
     }
 
 
-def index_uploaded_pdf(file_bytes: bytes) -> dict:
+def index_uploaded_pdf(file_bytes: bytes, filename: str) -> dict:
     extracted_data = extract_text_from_pdf(file_bytes)
     text = extracted_data["text"]
 
     indexing_service = IndexingService()
     index_result = indexing_service.index_text(text)
 
+    metadata = {
+        "filename": filename,
+        "page_count": extracted_data["page_count"],
+        "text_length": len(text),
+        "chunk_count": index_result["chunk_count"],
+        "embedding_dimension": index_result["embedding_dimension"]
+    }
+
+    document_id = DocumentSessionService.create_session(
+        vector_store=index_result["vector_store"],
+        metadata=metadata
+    )
+
     return {
+        "document_id": document_id,
+        "filename": filename,
         "page_count": extracted_data["page_count"],
         "text_length": len(text),
         "chunk_count": index_result["chunk_count"],
@@ -118,4 +134,40 @@ def answer_question_from_uploaded_pdf(file_bytes: bytes, question: str) -> dict:
         "retrieved_chunks": retrieved_chunks,
         "answer": answer
     }
+
+
+def answer_question_from_session(document_id: str, question: str) -> dict:
+    session = DocumentSessionService.get_session(document_id)
+
+    if session is None:
+        raise ValueError("Document session not found. Please index the document first.")
+
+    vector_store = session["vector_store"]
+    metadata = session["metadata"]
+
+    indexing_service = IndexingService()
+    indexing_service.vector_store = vector_store
+
+    retrieved_chunks = indexing_service.search_text(
+        query=question,
+        top_k=5
+    )
+
+    context = "\n\n".join(
+        [item["chunk"] for item in retrieved_chunks]
+    )
+
+    gemini_service = GeminiService()
+    answer = gemini_service.answer_question_with_context(
+        question=question,
+        context=context
+    )
+
+    return {
+        "document_id": document_id,
+        "metadata": metadata,
+        "retrieved_chunks": retrieved_chunks,
+        "answer": answer
+    }
+
 
