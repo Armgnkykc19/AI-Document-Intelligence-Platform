@@ -5,10 +5,13 @@ from app.services.document_service import (
     summarize_uploaded_pdf,
     analyze_uploaded_pdf_structure,
     index_uploaded_pdf,
+    retrieve_from_uploaded_pdf,
+    answer_question_from_uploaded_pdf,
 )
 from app.services.gemini_service import GeminiService, AIServiceError
 from app.services.text_chunk_service import TextChunkService
 from app.services.embedding_service import EmbeddingService
+from fastapi import Form
 
 
 router = APIRouter(
@@ -140,6 +143,7 @@ async def test_chunks(file: UploadFile = File(...)):
         "last_chunk_preview": chunks[-1][:500]
     }
 
+
 @router.post("/test-embedding")
 async def test_embedding(file: UploadFile = File(...)):
     validate_pdf(file)
@@ -159,6 +163,7 @@ async def test_embedding(file: UploadFile = File(...)):
         "embedding_preview": embedding[:10].tolist()
     }
 
+
 @router.post("/index")
 async def index_document(file: UploadFile = File(...)):
     validate_pdf(file)
@@ -176,6 +181,81 @@ async def index_document(file: UploadFile = File(...)):
             "index_size": result["index_size"],
             "status": result["status"]
         }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
+
+
+@router.post("/retrieve")
+async def retrieve_document(
+    file: UploadFile = File(...),
+    question: str = Form(...)
+):
+    validate_pdf(file)
+
+    file_bytes = await file.read()
+
+    result = retrieve_from_uploaded_pdf(
+        file_bytes=file_bytes,
+        question=question
+    )
+
+    clean_results = []
+
+    for rank, item in enumerate(result["retrieved_chunks"], start=1):
+        clean_results.append({
+        "rank": rank,
+        "chunk_index": item["index"],
+        "distance": item["distance"],
+        "preview": item["chunk"][:700]
+        })
+
+    return {
+        "filename": file.filename,
+        "retrieved_count": len(clean_results),
+        "retrieved_chunks": clean_results
+    }
+
+
+@router.post("/ask")
+async def ask_document(
+    file: UploadFile = File(...),
+    question: str = Form(...)
+):
+    validate_pdf(file)
+
+    try:
+        file_bytes = await file.read()
+        result = answer_question_from_uploaded_pdf(
+            file_bytes=file_bytes,
+            question=question
+        )
+
+        clean_sources = []
+
+        for rank, item in enumerate(result["retrieved_chunks"], start=1):
+            clean_sources.append({
+                "rank": rank,
+                "chunk_index": item["index"],
+                "distance": item["distance"],
+                "preview": item["chunk"][:500]
+            })
+
+        return {
+            "filename": file.filename,
+            "question": question,
+            "answer": result["answer"],
+            "sources": clean_sources
+        }
+
+    except AIServiceError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        )
 
     except ValueError as error:
         raise HTTPException(

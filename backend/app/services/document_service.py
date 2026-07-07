@@ -70,3 +70,52 @@ def index_uploaded_pdf(file_bytes: bytes) -> dict:
         "index_size": index_result["index_size"],
         "status": index_result["status"]
     }
+
+
+def retrieve_from_uploaded_pdf(file_bytes: bytes, question: str) -> dict:
+    extracted_data = extract_text_from_pdf(file_bytes)
+    text = extracted_data["text"]
+
+    indexing_service = IndexingService()
+    index_result = indexing_service.index_text(text)
+
+    retrieved_chunks = indexing_service.search_text(
+        query=question,
+        top_k=5
+    )
+
+    return {
+        "page_count": extracted_data["page_count"],
+        "text_length": len(text),
+        "chunk_count": index_result["chunk_count"],
+        "embedding_dimension": index_result["embedding_dimension"],
+        "retrieved_chunks": retrieved_chunks
+    }
+
+
+def answer_question_from_uploaded_pdf(file_bytes: bytes, question: str) -> dict:
+    retrieved_result = retrieve_from_uploaded_pdf(
+        file_bytes=file_bytes,
+        question=question
+    )
+
+    retrieved_chunks = retrieved_result["retrieved_chunks"]
+
+    context = "\n\n".join(
+        [item["chunk"] for item in retrieved_chunks]
+    )
+
+    gemini_service = GeminiService()
+    answer = gemini_service.answer_question_with_context(
+        question=question,
+        context=context
+    )
+
+    return {
+        "page_count": retrieved_result["page_count"],
+        "text_length": retrieved_result["text_length"],
+        "chunk_count": retrieved_result["chunk_count"],
+        "retrieved_chunks": retrieved_chunks,
+        "answer": answer
+    }
+

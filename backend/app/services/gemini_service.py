@@ -94,3 +94,25 @@ Document text:
 """
 
         return self.generate(prompt)
+
+    def answer_question_with_context(self, question: str, context: str) -> str:
+        prompt = f"""
+You are an AI document question-answering assistant.
+
+Answer the user's question using ONLY the provided document context.
+
+Rules:
+- Do not use outside knowledge.
+- If the answer is not in the context, say: "The document does not provide enough information to answer this question."
+- Be clear and concise.
+- Mention that the answer is based on the retrieved document context.
+
+Question:
+{question}
+
+Document context:
+{context}
+"""
+
+        return self.generate(prompt)
+
