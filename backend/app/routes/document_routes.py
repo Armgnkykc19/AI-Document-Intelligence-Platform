@@ -4,6 +4,7 @@ from app.services.document_service import (
     analyze_uploaded_pdf,
     summarize_uploaded_pdf,
     analyze_uploaded_pdf_structure,
+    index_uploaded_pdf,
 )
 from app.services.gemini_service import GeminiService, AIServiceError
 from app.services.text_chunk_service import TextChunkService
@@ -157,3 +158,27 @@ async def test_embedding(file: UploadFile = File(...)):
         "embedding_dimension": len(embedding),
         "embedding_preview": embedding[:10].tolist()
     }
+
+@router.post("/index")
+async def index_document(file: UploadFile = File(...)):
+    validate_pdf(file)
+
+    try:
+        file_bytes = await file.read()
+        result = index_uploaded_pdf(file_bytes)
+
+        return {
+            "filename": file.filename,
+            "page_count": result["page_count"],
+            "text_length": result["text_length"],
+            "chunk_count": result["chunk_count"],
+            "embedding_dimension": result["embedding_dimension"],
+            "index_size": result["index_size"],
+            "status": result["status"]
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error)
+        )
