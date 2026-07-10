@@ -7,6 +7,8 @@ from app.services.hierarchical_summarizer import HierarchicalSummarizer
 from app.services.indexing_service import IndexingService
 from app.services.document_session_service import DocumentSessionService
 from app.services.vector_store_service import VectorStoreService
+from app.services.database_service import DatabaseService
+from pathlib import Path
 
 
 def analyze_uploaded_pdf(file_bytes: bytes) -> dict:
@@ -69,31 +71,35 @@ def index_uploaded_pdf(file_bytes: bytes, filename: str) -> dict:
         "page_count": extracted_data["page_count"],
         "text_length": len(text),
         "chunk_count": index_result["chunk_count"],
-        "embedding_dimension": index_result["embedding_dimension"]
+        "embedding_dimension": index_result["embedding_dimension"],
     }
 
     document_id = DocumentSessionService.create_session(
         vector_store=index_result["vector_store"],
-        metadata=metadata
+        metadata=metadata,
     )
 
     saved_paths = index_result["vector_store"].save_to_disk(
         document_id=document_id,
-        metadata=metadata
+        metadata=metadata,
     )
 
-    return {
+    document_record = {
         "document_id": document_id,
         "filename": filename,
         "page_count": extracted_data["page_count"],
         "text_length": len(text),
         "chunk_count": index_result["chunk_count"],
         "embedding_dimension": index_result["embedding_dimension"],
-        "index_size": index_result["index_size"],
         "index_path": saved_paths["index_path"],
         "metadata_path": saved_paths["metadata_path"],
-        "status": index_result["status"]
+        "status": index_result["status"],
+        "index_size": index_result["index_size"],
     }
+
+    DatabaseService.create_document(document_record)
+
+    return document_record
 
 
 def retrieve_from_uploaded_pdf(file_bytes: bytes, question: str) -> dict:
@@ -187,3 +193,39 @@ def answer_question_from_session(document_id: str, question: str) -> dict:
     }
 
 
+def list_indexed_documents() -> list[dict]:
+    return DatabaseService.list_documents()
+
+
+def get_indexed_document(document_id: str) -> dict:
+    document = DatabaseService.get_document(document_id)
+
+    if document is None:
+        raise ValueError("Document not found.")
+
+    return document
+
+
+def delete_indexed_document(document_id: str) -> dict:
+    document = DatabaseService.get_document(document_id)
+
+    if document is None:
+        raise ValueError("Document not found.")
+
+    index_path = Path(document["index_path"])
+    metadata_path = Path(document["metadata_path"])
+
+    if index_path.exists():
+        index_path.unlink()
+
+    if metadata_path.exists():
+        metadata_path.unlink()
+
+    DocumentSessionService.delete_session(document_id)
+    DatabaseService.delete_document(document_id)
+
+    return {
+        "document_id": document_id,
+        "filename": document["filename"],
+        "status": "Document deleted successfully."
+    }

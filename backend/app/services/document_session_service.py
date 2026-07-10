@@ -30,3 +30,11 @@ class DocumentSessionService:
             "metadata": metadata
         }
 
+    @classmethod
+    def delete_session(cls, document_id: str) -> bool:
+        if document_id not in cls._documents:
+            return False
+
+        del cls._documents[document_id]
+        return True
+

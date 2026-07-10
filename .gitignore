@@ -41,3 +41,8 @@ htmlcov/
 backend/storage/vector_indexes/*
 !backend/storage/vector_indexes/.gitkeep
 
+# ==========================
+# SQLite Database
+# ==========================
+backend/storage/database/*.db
+!backend/storage/database/.gitkeep

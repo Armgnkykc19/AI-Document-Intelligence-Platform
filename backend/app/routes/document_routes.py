@@ -8,6 +8,9 @@ from app.services.document_service import (
     retrieve_from_uploaded_pdf,
     answer_question_from_uploaded_pdf,
     answer_question_from_session,
+    list_indexed_documents,
+    get_indexed_document,
+    delete_indexed_document,
 )
 from app.services.gemini_service import GeminiService, AIServiceError
 from app.services.text_chunk_service import TextChunkService
@@ -305,6 +308,37 @@ async def ask_document_session(
             status_code=503,
             detail=str(error)
         )
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error)
+        )
+
+
+@router.get("")
+def list_documents():
+    return {
+        "documents": list_indexed_documents()
+    }
+
+
+@router.get("/{document_id}")
+def get_document(document_id: str):
+    try:
+        return get_indexed_document(document_id)
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error)
+        )
+
+
+@router.delete("/{document_id}")
+def delete_document(document_id: str):
+    try:
+        return delete_indexed_document(document_id)
 
     except ValueError as error:
         raise HTTPException(
