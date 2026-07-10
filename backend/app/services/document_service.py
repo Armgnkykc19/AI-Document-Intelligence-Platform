@@ -64,7 +64,9 @@ def index_uploaded_pdf(file_bytes: bytes, filename: str) -> dict:
     text = extracted_data["text"]
 
     indexing_service = IndexingService()
-    index_result = indexing_service.index_text(text)
+    index_result = indexing_service.index_pages(
+        extracted_data["pages"]
+    )
 
     metadata = {
         "filename": filename,
@@ -107,7 +109,9 @@ def retrieve_from_uploaded_pdf(file_bytes: bytes, question: str) -> dict:
     text = extracted_data["text"]
 
     indexing_service = IndexingService()
-    index_result = indexing_service.index_text(text)
+    index_result = indexing_service.index_pages(
+        extracted_data["pages"]
+    )
 
     retrieved_chunks = indexing_service.search_text(
         query=question,

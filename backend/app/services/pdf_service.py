@@ -8,10 +8,19 @@ def extract_text_from_pdf(file_bytes: bytes) -> dict:
         raise ValueError(f"Invalid or corrupted PDF file: {str(error)}")
 
     full_text = ""
+    pages = []
 
     try:
-        for page in document:
-            full_text += page.get_text()
+        for page_number, page in enumerate(document, start=1):
+            page_text = page.get_text().strip()
+
+            pages.append({
+                "page": page_number,
+                "text": page_text
+            })
+
+            full_text += page_text + "\n"
+
     except Exception as error:
         raise ValueError(f"Failed to extract text from PDF: {str(error)}")
 
@@ -24,5 +33,6 @@ def extract_text_from_pdf(file_bytes: bytes) -> dict:
 
     return {
         "page_count": document.page_count,
-        "text": cleaned_text
+        "text": cleaned_text,
+        "pages": pages
     }

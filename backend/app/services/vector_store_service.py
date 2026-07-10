@@ -10,12 +10,18 @@ class VectorStoreService:
         self.dimension = dimension
         self.index = faiss.IndexFlatL2(dimension)
         self.chunks = []
+        self.chunk_metadata = []
 
-    def add_embeddings(self, embeddings, chunks):
+    def add_embeddings(self, embeddings, chunks, metadata=None):
         vectors = np.array(embeddings).astype("float32")
 
         self.index.add(vectors)
         self.chunks.extend(chunks)
+
+        if metadata is None:
+            metadata = [{} for _ in chunks]
+
+        self.chunk_metadata.extend(metadata)
 
         return {
             "index_size": self.index.ntotal,
@@ -33,10 +39,13 @@ class VectorStoreService:
             if index == -1:
                 continue
 
+            metadata = self.chunk_metadata[index] if index < len(self.chunk_metadata) else {}
+
             results.append({
                 "chunk": self.chunks[index],
                 "distance": float(distance),
-                "index": int(index)
+                "index": int(index),
+                "page_number": metadata.get("page_number")
             })
 
         return results
@@ -57,7 +66,8 @@ class VectorStoreService:
 
         payload = {
             "metadata": metadata,
-            "chunks": self.chunks
+            "chunks": self.chunks,
+            "chunk_metadata": self.chunk_metadata
         }
 
         with open(metadata_path, "w", encoding="utf-8") as file:
@@ -90,5 +100,10 @@ class VectorStoreService:
         vector_store = cls(dimension=index.d)
         vector_store.index = index
         vector_store.chunks = payload["chunks"]
+
+        vector_store.chunk_metadata = payload.get(
+            "chunk_metadata",
+            [{} for _ in vector_store.chunks]
+        )
 
         return vector_store, payload["metadata"]

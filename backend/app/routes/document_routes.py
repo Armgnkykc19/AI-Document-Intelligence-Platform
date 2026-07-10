@@ -219,9 +219,10 @@ async def retrieve_document(
         clean_results.append({
             "rank": rank,
             "chunk_index": item["index"],
+            "page_number": item.get("page_number"),
             "distance": item["distance"],
             "preview": item["chunk"][:700]
-            })
+        })
 
     return {
         "filename": file.filename,
@@ -250,6 +251,7 @@ async def ask_document(
             clean_sources.append({
                 "rank": rank,
                 "chunk_index": item["index"],
+                "page_number": item.get("page_number"),
                 "distance": item["distance"],
                 "preview": item["chunk"][:500]
             })
@@ -291,6 +293,7 @@ async def ask_document_session(
             clean_sources.append({
                 "rank": rank,
                 "chunk_index": item["index"],
+                "page_number": item.get("page_number"),
                 "distance": item["distance"],
                 "preview": item["chunk"][:500]
             })
