@@ -233,3 +233,101 @@ def delete_indexed_document(document_id: str) -> dict:
         "filename": document["filename"],
         "status": "Document deleted successfully."
     }
+
+
+def answer_question_from_multiple_documents(
+    document_ids: list[str],
+    question: str,
+    top_k_per_document: int = 5,
+    final_top_k: int = 6,
+    max_distance: float = 1.45
+) -> dict:
+    if not document_ids:
+        raise ValueError("At least one document ID is required.")
+
+    all_results = []
+    used_documents = []
+
+    for document_id in document_ids:
+        document = DatabaseService.get_document(document_id)
+
+        if document is None:
+            raise ValueError(f"Document not found: {document_id}")
+
+        session = DocumentSessionService.get_session(document_id)
+
+        if session is None:
+            vector_store, metadata = VectorStoreService.load_from_disk(
+                document_id
+            )
+
+            DocumentSessionService.restore_session(
+                document_id=document_id,
+                vector_store=vector_store,
+                metadata=metadata
+            )
+
+            session = DocumentSessionService.get_session(document_id)
+
+        indexing_service = IndexingService()
+        indexing_service.vector_store = session["vector_store"]
+
+        retrieved_chunks = indexing_service.search_text(
+            query=question,
+            top_k=top_k_per_document
+        )
+
+        for item in retrieved_chunks:
+            all_results.append({
+                **item,
+                "document_id": document_id,
+                "filename": document["filename"]
+            })
+
+        used_documents.append({
+            "document_id": document_id,
+            "filename": document["filename"]
+        })
+
+    sorted_results = sorted(
+        all_results,
+        key=lambda item: item["distance"]
+    )
+
+    ranked_results = [
+        item
+        for item in sorted_results
+        if item["distance"] <= max_distance
+    ][:final_top_k]
+
+    if not ranked_results:
+        raise ValueError(
+            "No sufficiently relevant document context was found for this question."
+        )
+
+    context_parts = []
+
+    for item in ranked_results:
+        source_header = (
+            f"Document: {item['filename']} | "
+            f"Page: {item.get('page_number')}"
+        )
+
+        context_parts.append(
+            f"{source_header}\n{item['chunk']}"
+        )
+
+    context = "\n\n---\n\n".join(context_parts)
+
+    gemini_service = GeminiService()
+    answer = gemini_service.answer_question_with_context(
+        question=question,
+        context=context
+    )
+
+    return {
+        "question": question,
+        "documents": used_documents,
+        "retrieved_chunks": ranked_results,
+        "answer": answer
+    }

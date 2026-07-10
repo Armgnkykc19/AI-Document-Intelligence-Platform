@@ -1,4 +1,5 @@
 from fastapi import APIRouter, UploadFile, File, HTTPException
+from app.models.document_models import MultiDocumentQuestionRequest
 
 from app.services.document_service import (
     analyze_uploaded_pdf,
@@ -11,6 +12,7 @@ from app.services.document_service import (
     list_indexed_documents,
     get_indexed_document,
     delete_indexed_document,
+    answer_question_from_multiple_documents,
 )
 from app.services.gemini_service import GeminiService, AIServiceError
 from app.services.text_chunk_service import TextChunkService
@@ -350,3 +352,44 @@ def delete_document(document_id: str):
         )
 
 
+@router.post("/ask-multiple")
+async def ask_multiple_documents(
+    request: MultiDocumentQuestionRequest
+):
+    try:
+        result = answer_question_from_multiple_documents(
+            document_ids=request.document_ids,
+            question=request.question
+        )
+
+        clean_sources = []
+
+        for rank, item in enumerate(result["retrieved_chunks"], start=1):
+            clean_sources.append({
+                "rank": rank,
+                "document_id": item["document_id"],
+                "filename": item["filename"],
+                "chunk_index": item["index"],
+                "page_number": item.get("page_number"),
+                "distance": item["distance"],
+                "preview": item["chunk"][:600]
+            })
+
+        return {
+            "question": result["question"],
+            "documents": result["documents"],
+            "answer": result["answer"],
+            "sources": clean_sources
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=404,
+            detail=str(error)
+        )
+
+    except AIServiceError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error)
+        )

@@ -17,3 +17,8 @@ class DocumentAnalysisResponse(BaseModel):
     text_length: int
     chunk_count: int
     analysis: DocumentAnalysis
+
+
+class MultiDocumentQuestionRequest(BaseModel):
+    document_ids: List[str]
+    question: str
