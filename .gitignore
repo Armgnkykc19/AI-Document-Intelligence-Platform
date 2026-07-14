@@ -5,38 +5,56 @@ __pycache__/
 *.py[cod]
 *.pyo
 
+# ==========================
 # Virtual Environment
+# ==========================
 venv/
 .venv/
+backend/venv/
 
+# ==========================
 # Environment Variables
+# ==========================
 .env
+*.env
 
+# ==========================
 # IDE
+# ==========================
 .idea/
 .vscode/
 
+# ==========================
 # Operating System
+# ==========================
 .DS_Store
 Thumbs.db
 
+# ==========================
 # Python Cache
+# ==========================
 .pytest_cache/
 .mypy_cache/
 
+# ==========================
 # Logs
+# ==========================
 *.log
 
+# ==========================
 # Build Files
+# ==========================
 dist/
 build/
 
+# ==========================
 # Coverage
+# ==========================
 .coverage
 htmlcov/
 
 # ==========================
-# Persistent Vector Indexes
+# Runtime Vector Indexes
 # ==========================
 backend/storage/vector_indexes/*
 !backend/storage/vector_indexes/.gitkeep
@@ -46,3 +64,9 @@ backend/storage/vector_indexes/*
 # ==========================
 backend/storage/database/*.db
 !backend/storage/database/.gitkeep
+
+# ==========================
+# Retrieval Evaluation Outputs
+# ==========================
+backend/evaluation/results/*
+!backend/evaluation/results/.gitkeep

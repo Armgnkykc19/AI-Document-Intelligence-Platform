@@ -1,0 +1,1338 @@
+\# AI Document Intelligence Platform
+
+
+
+AI Document Intelligence Platform is a multilingual Retrieval-Augmented Generation application built for persistent PDF indexing, semantic retrieval, multi-document question answering, and citation-grounded AI responses.
+
+
+
+The platform allows users to upload and index PDF documents once, then ask unlimited questions across one or multiple indexed documents without uploading the same files again. Answers are generated only from retrieved document evidence and include validated inline citations.
+
+
+
+\## Project Status
+
+
+
+The backend RAG infrastructure is currently functional and includes:
+
+
+
+\- persistent PDF indexing,
+
+\- page-level text extraction,
+
+\- multilingual semantic search,
+
+\- single-document and multi-document question answering,
+
+\- citation-grounded answer generation,
+
+\- no-answer detection,
+
+\- benchmark-driven retrieval configuration,
+
+\- automatic legacy index migration,
+
+\- document metadata persistence,
+
+\- unified FastAPI endpoints.
+
+
+
+The current implementation represents the core backend product. Future sprints will focus on production hardening, automated testing, deployment, observability, frontend development, and advanced retrieval features.
+
+
+
+\## Core Features
+
+
+
+\- PDF file validation and upload handling
+
+\- Page-level PDF text extraction
+
+\- Long-document summarization
+
+\- AI-powered document structure analysis
+
+\- Overlapping text chunk generation
+
+\- Multilingual embedding generation
+
+\- Persistent FAISS vector indexes
+
+\- Cosine similarity retrieval
+
+\- Turkish and English cross-language search
+
+\- Persistent document sessions
+
+\- Single-document question answering
+
+\- Multi-document question answering
+
+\- Unified question-answering endpoint
+
+\- Same-language answer generation
+
+\- Inline citation generation
+
+\- Citation validation
+
+\- Unsupported-question rejection
+
+\- Dynamic context compression
+
+\- Document listing and deletion
+
+\- Bilingual retrieval evaluation
+
+\- Benchmark-driven threshold calibration
+
+\- Experimental Cross-Encoder reranking support
+
+
+
+\## Technology Stack
+
+
+
+\### Backend
+
+
+
+\- Python
+
+\- FastAPI
+
+\- Uvicorn
+
+\- Pydantic
+
+
+
+\### Artificial Intelligence
+
+
+
+\- Google Gemini
+
+\- SentenceTransformers
+
+\- Cross-Encoder experimentation
+
+
+
+\### Retrieval
+
+
+
+\- FAISS
+
+\- Normalized vector embeddings
+
+\- Cosine similarity
+
+\- Dynamic context filtering
+
+
+
+\### Persistence
+
+
+
+\- SQLite
+
+\- JSON metadata
+
+\- FAISS index files
+
+
+
+\### PDF Processing
+
+
+
+\- PyMuPDF
+
+
+
+\## High-Level Architecture
+
+
+
+The primary workflow is:
+
+
+
+PDF Upload
+
+&#x20;   ↓
+
+PDF Validation
+
+&#x20;   ↓
+
+Page-Level Text Extraction
+
+&#x20;   ↓
+
+Text Chunking
+
+&#x20;   ↓
+
+Multilingual Embedding Generation
+
+&#x20;   ↓
+
+FAISS Index Creation
+
+&#x20;   ↓
+
+Persistent Document ID
+
+&#x20;   ↓
+
+User Question
+
+&#x20;   ↓
+
+Question Embedding
+
+&#x20;   ↓
+
+Cosine Similarity Retrieval
+
+&#x20;   ↓
+
+Answerability Threshold
+
+&#x20;   ↓
+
+Dynamic Context Compression
+
+&#x20;   ↓
+
+Gemini Answer Generation
+
+&#x20;   ↓
+
+Citation Validation
+
+&#x20;   ↓
+
+Grounded Final Response
+
+
+
+\## Multilingual Retrieval
+
+
+
+The platform uses the following embedding model:
+
+
+
+sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2
+
+
+
+The model generates 384-dimensional embeddings and supports multilingual semantic similarity.
+
+
+
+This enables scenarios such as:
+
+
+
+\- Turkish question against an English document
+
+\- English question against a Turkish document
+
+\- Turkish questions across multiple English documents
+
+\- same-language answer generation after cross-language retrieval
+
+
+
+Both indexed chunk embeddings and query embeddings are normalized before retrieval.
+
+
+
+FAISS IndexFlatIP is used because the inner product of normalized vectors is equivalent to cosine similarity.
+
+
+
+\## Persistent Document Indexing
+
+
+
+Documents are indexed once through:
+
+
+
+POST /documents/index
+
+
+
+The response contains a persistent document identifier:
+
+
+
+document\_id
+
+
+
+This identifier can be reused for unlimited question-answering requests.
+
+
+
+The user does not need to upload the same PDF again for every question.
+
+
+
+Persisted document artifacts are stored under:
+
+
+
+backend/storage/vector\_indexes/
+
+
+
+Each indexed document produces:
+
+
+
+<document\_id>.faiss
+
+<document\_id>.json
+
+
+
+The FAISS file stores vector data.
+
+
+
+The JSON file stores:
+
+
+
+\- document metadata,
+
+\- text chunks,
+
+\- page numbers,
+
+\- embedding model information,
+
+\- metric information,
+
+\- storage schema version.
+
+
+
+\## Automatic Index Migration
+
+
+
+The vector storage layer records:
+
+
+
+\- schema version,
+
+\- similarity metric,
+
+\- embedding model,
+
+\- embedding dimension.
+
+
+
+When an older index is loaded, the system verifies whether it is compatible with the current retrieval configuration.
+
+
+
+If the schema, metric, or embedding model has changed, the stored chunks are automatically embedded again and the index is rebuilt using the current architecture.
+
+
+
+This prevents incompatible embedding spaces from being searched together.
+
+
+
+\## Unified Question-Answering Endpoint
+
+
+
+Question answering is handled through one endpoint:
+
+
+
+POST /documents/ask
+
+
+
+The endpoint supports both one document and multiple documents.
+
+
+
+\### Single-Document Request
+
+
+
+{
+
+&#x20; "document\_ids": \[
+
+&#x20;   "5ab7013b-6a38-4494-8bd7-0cef072f5f04"
+
+&#x20; ],
+
+&#x20; "question": "Belge disiplin hakkında ne söylüyor?"
+
+}
+
+
+
+\### Multi-Document Request
+
+
+
+{
+
+&#x20; "document\_ids": \[
+
+&#x20;   "5ab7013b-6a38-4494-8bd7-0cef072f5f04",
+
+&#x20;   "13fc76f1-51c6-40cf-934b-3892fc421f0c"
+
+&#x20; ],
+
+&#x20; "question": "Neden UDP yerine TCP tercih edildi?"
+
+}
+
+
+
+The same backend path is used in both cases.
+
+
+
+The document ID list is validated, cleaned, and deduplicated before retrieval.
+
+
+
+\## Citation-Grounded Answers
+
+
+
+Each context item sent to Gemini receives a source identifier:
+
+
+
+S1
+
+S2
+
+S3
+
+
+
+Gemini is instructed to support factual claims using inline citations.
+
+
+
+Example:
+
+
+
+TCP provides reliable and ordered delivery \[S1].
+
+
+
+The API response separates two concepts:
+
+
+
+sources
+
+
+
+These are the retrieved chunks supplied to Gemini.
+
+
+
+citations
+
+
+
+These are only the sources actually referenced in the final answer.
+
+
+
+Example response structure:
+
+
+
+{
+
+&#x20; "question": "Neden UDP yerine TCP tercih edildi?",
+
+&#x20; "documents": \[
+
+&#x20;   {
+
+&#x20;     "document\_id": "13fc76f1-51c6-40cf-934b-3892fc421f0c",
+
+&#x20;     "filename": "Presentation\_Study\_Guide.pdf"
+
+&#x20;   }
+
+&#x20; ],
+
+&#x20; "answer": "TCP güvenilir ve sıralı teslimat sağladığı için tercih edilmiştir \[S1].",
+
+&#x20; "citations": \[
+
+&#x20;   {
+
+&#x20;     "source\_id": "S1",
+
+&#x20;     "filename": "Presentation\_Study\_Guide.pdf",
+
+&#x20;     "page\_number": 7,
+
+&#x20;     "chunk\_index": 5
+
+&#x20;   }
+
+&#x20; ],
+
+&#x20; "sources": \[
+
+&#x20;   {
+
+&#x20;     "rank": 1,
+
+&#x20;     "source\_id": "S1",
+
+&#x20;     "filename": "Presentation\_Study\_Guide.pdf",
+
+&#x20;     "page\_number": 7,
+
+&#x20;     "similarity": 0.5975
+
+&#x20;   }
+
+&#x20; ]
+
+}
+
+
+
+\## Citation Validation
+
+
+
+The backend validates AI-generated citation output after answer generation.
+
+
+
+Validation rules include:
+
+
+
+\- every citation must correspond to a retrieved source,
+
+\- fabricated source identifiers are rejected,
+
+\- duplicate citations are removed,
+
+\- supported answers must include at least one citation,
+
+\- explicit no-answer messages may contain no citations.
+
+
+
+Invalid citation output raises:
+
+
+
+CitationValidationError
+
+
+
+The API returns HTTP 502 when the AI service produces malformed or unsupported citation output.
+
+
+
+\## Answerability Detection
+
+
+
+The platform checks the strongest cosine similarity score before calling Gemini.
+
+
+
+The current production threshold is:
+
+
+
+0.445
+
+
+
+When the strongest result is below the threshold, the request is rejected before answer generation.
+
+
+
+Example unsupported request:
+
+
+
+{
+
+&#x20; "document\_ids": \[
+
+&#x20;   "5ab7013b-6a38-4494-8bd7-0cef072f5f04"
+
+&#x20; ],
+
+&#x20; "question": "Yarın hangi hava koşulları bekleniyor?"
+
+}
+
+
+
+Expected response:
+
+
+
+HTTP 422 Unprocessable Entity
+
+
+
+{
+
+&#x20; "detail": "The indexed documents do not contain enough relevant information to answer this question reliably."
+
+}
+
+
+
+This mechanism reduces hallucination risk and avoids unnecessary AI service calls.
+
+
+
+\## Dynamic Context Compression
+
+
+
+The platform retrieves a larger candidate pool but does not automatically send every result to Gemini.
+
+
+
+Only chunks whose similarity score is sufficiently close to the strongest result are retained.
+
+
+
+The current relative score ratio is:
+
+
+
+0.75
+
+
+
+For example:
+
+
+
+Strongest result: 0.60
+
+Relative threshold: 0.60 × 0.75 = 0.45
+
+
+
+Only chunks with similarity scores of at least 0.45 are forwarded to Gemini.
+
+
+
+This reduces:
+
+
+
+\- token usage,
+
+\- irrelevant context,
+
+\- unnecessary citations,
+
+\- latency,
+
+\- hallucination risk.
+
+
+
+\## Retrieval Configuration
+
+
+
+The current production configuration is:
+
+
+
+CANDIDATE\_TOP\_K = 10
+
+FINAL\_TOP\_K = 5
+
+MIN\_ANSWER\_SIMILARITY = 0.445
+
+CONTEXT\_RELATIVE\_SCORE\_RATIO = 0.75
+
+USE\_RERANKER = False
+
+
+
+The Cross-Encoder reranker remains in the codebase for experimentation but is disabled in the production path.
+
+
+
+\## Why the Cross-Encoder Is Disabled
+
+
+
+The reranker was evaluated using a bilingual benchmark.
+
+
+
+It improved some English retrieval metrics but reduced Turkish retrieval quality.
+
+
+
+The Turkish benchmark showed:
+
+
+
+\- lower precision,
+
+\- lower recall,
+
+\- lower Mean Reciprocal Rank,
+
+\- higher false-positive document rate,
+
+\- significantly higher false-reject rate.
+
+
+
+Because multilingual support is a primary platform requirement, cosine retrieval was selected as the production configuration.
+
+
+
+The reranker implementation remains available for future multilingual reranker experiments.
+
+
+
+\## Retrieval Evaluation
+
+
+
+The project includes an automated bilingual retrieval evaluation framework under:
+
+
+
+backend/evaluation/
+
+
+
+The benchmark currently contains 36 queries:
+
+
+
+\- 12 English answerable queries
+
+\- 6 English no-answer queries
+
+\- 12 Turkish answerable queries
+
+\- 6 Turkish no-answer queries
+
+
+
+Run the evaluator from the backend directory:
+
+
+
+python evaluation\\retrieval\_evaluator.py
+
+
+
+The evaluator compares:
+
+
+
+\- cosine retrieval,
+
+\- cosine retrieval with Cross-Encoder reranking.
+
+
+
+Measured metrics include:
+
+
+
+\- Hit Rate@5
+
+\- Document Hit Rate@5
+
+\- Precision@5
+
+\- Recall@5
+
+\- Mean Reciprocal Rank
+
+\- False Positive Document Rate
+
+\- Answerable top-1 score distribution
+
+\- No-answer top-1 score distribution
+
+\- Threshold optimization
+
+\- Balanced Accuracy
+
+\- False Reject Rate
+
+\- False Accept Rate
+
+
+
+\## Current Retrieval Performance
+
+
+
+The bilingual cosine retrieval benchmark achieved:
+
+
+
+Hit Rate@5: 1.000
+
+Document Hit Rate@5: 1.000
+
+Mean Precision@5: 0.358
+
+Mean Recall@5: 0.705
+
+Mean Reciprocal Rank: 0.856
+
+False Positive Document Rate: 0.058
+
+Balanced Accuracy: 0.896
+
+False Reject Rate: 0.125
+
+False Accept Rate: 0.083
+
+
+
+The selected overall bilingual threshold is:
+
+
+
+0.445
+
+
+
+\## API Endpoints
+
+
+
+\### Document Processing
+
+
+
+POST /documents/upload
+
+
+
+Validates and receives a PDF upload.
+
+
+
+POST /documents/extract-text
+
+
+
+Extracts text and basic document information.
+
+
+
+POST /documents/summarize
+
+
+
+Generates a document summary.
+
+
+
+POST /documents/analyze
+
+
+
+Produces structured document analysis.
+
+
+
+POST /documents/index
+
+
+
+Creates a persistent multilingual FAISS index.
+
+
+
+POST /documents/retrieve
+
+
+
+Performs direct retrieval testing against an uploaded PDF.
+
+
+
+\### Question Answering
+
+
+
+POST /documents/ask
+
+
+
+Answers questions across one or multiple indexed documents.
+
+
+
+\### Document Management
+
+
+
+GET /documents
+
+
+
+Lists indexed documents.
+
+
+
+GET /documents/{document\_id}
+
+
+
+Returns metadata for one indexed document.
+
+
+
+DELETE /documents/{document\_id}
+
+
+
+Deletes the database record, in-memory session, FAISS index, and metadata file.
+
+
+
+\### Diagnostic Endpoints
+
+
+
+GET /documents/test-ai
+
+
+
+Tests the Gemini connection.
+
+
+
+POST /documents/test-chunks
+
+
+
+Tests text chunking.
+
+
+
+POST /documents/test-embedding
+
+
+
+Tests embedding generation, dimension, and vector norm.
+
+
+
+\## HTTP Status Codes
+
+
+
+400 – Invalid input or unsupported PDF
+
+404 – Indexed document not found
+
+422 – Insufficient document evidence
+
+502 – Invalid AI citation output
+
+503 – Gemini or network service unavailable
+
+
+
+\## Project Structure
+
+
+
+AI-Document-Intelligence-Platform/
+
+├── README.md
+
+├── backend/
+
+│   ├── app/
+
+│   │   ├── config/
+
+│   │   ├── models/
+
+│   │   ├── routes/
+
+│   │   └── services/
+
+│   ├── evaluation/
+
+│   ├── storage/
+
+│   └── requirements.txt
+
+└── docs/
+
+&#x20;   └── development-reports/
+
+
+
+\## Installation
+
+
+
+\### 1. Clone the repository
+
+
+
+git clone <repository-url>
+
+
+
+cd AI-Document-Intelligence-Platform
+
+
+
+\### 2. Enter the backend directory
+
+
+
+cd backend
+
+
+
+\### 3. Create a virtual environment
+
+
+
+python -m venv venv
+
+
+
+\### 4. Activate the virtual environment on Windows
+
+
+
+venv\\Scripts\\activate
+
+
+
+\### 5. Install dependencies
+
+
+
+pip install -r requirements.txt
+
+
+
+\### 6. Configure environment variables
+
+
+
+Create a .env file inside the backend directory.
+
+
+
+Example:
+
+
+
+GEMINI\_API\_KEY=your\_api\_key
+
+GEMINI\_MODEL=your\_model\_name
+
+
+
+Do not commit the .env file.
+
+
+
+\### 7. Start the API
+
+
+
+uvicorn app.main:app --reload
+
+
+
+\### 8. Open Swagger
+
+
+
+http://127.0.0.1:8000/docs
+
+
+
+\## Basic Usage
+
+
+
+\### Step 1: Index a PDF
+
+
+
+Use:
+
+
+
+POST /documents/index
+
+
+
+Upload a PDF through multipart form data.
+
+
+
+The response includes a document\_id.
+
+
+
+\### Step 2: Ask a Question
+
+
+
+Use:
+
+
+
+POST /documents/ask
+
+
+
+Request:
+
+
+
+{
+
+&#x20; "document\_ids": \[
+
+&#x20;   "your-document-id"
+
+&#x20; ],
+
+&#x20; "question": "Your question"
+
+}
+
+
+
+\### Step 3: Ask Across Multiple Documents
+
+
+
+Add additional IDs to document\_ids.
+
+
+
+{
+
+&#x20; "document\_ids": \[
+
+&#x20;   "document-id-1",
+
+&#x20;   "document-id-2"
+
+&#x20; ],
+
+&#x20; "question": "Your question"
+
+}
+
+
+
+\## Development Reports
+
+
+
+Detailed sprint reports are stored under:
+
+
+
+docs/development-reports/
+
+
+
+The reports document the project's incremental development, architectural decisions, implementation changes, tests, and technical outcomes.
+
+
+
+Current reports include:
+
+
+
+\- Sprint 05 – Page-Level Citations
+
+\- Sprint 06 – Multi-Document RAG
+
+\- Sprint 07 – Retrieval Evaluation and Reranking
+
+\- Sprint 08 – Production-Ready Multilingual RAG Pipeline
+
+
+
+\## Current Backend Workflow
+
+
+
+A typical user flow is:
+
+
+
+1\. Upload a PDF to POST /documents/index.
+
+2\. Receive a persistent document\_id.
+
+3\. Send one or more document IDs to POST /documents/ask.
+
+4\. Ask questions in Turkish or English.
+
+5\. Receive a same-language answer with inline citations.
+
+6\. Inspect returned source metadata and page numbers.
+
+7\. Reuse the indexed documents for additional questions.
+
+
+
+\## Current Limitations
+
+
+
+\- The project currently focuses on backend functionality.
+
+\- There is no frontend interface yet.
+
+\- The current answerability threshold was calibrated using a limited benchmark dataset.
+
+\- The active reranker is not multilingual.
+
+\- FAISS storage is local and intended for single-instance deployment.
+
+\- Authentication and authorization have not yet been implemented.
+
+\- Conversation memory is not currently supported.
+
+\- Automated unit and integration test coverage is still limited.
+
+\- Gemini availability depends on external network and DNS reliability.
+
+
+
+\## Planned Improvements
+
+
+
+Potential future improvements include:
+
+
+
+\- automated unit tests,
+
+\- integration tests,
+
+\- API contract tests,
+
+\- structured logging,
+
+\- retrieval and generation latency metrics,
+
+\- request identifiers,
+
+\- Docker and Docker Compose,
+
+\- environment-specific configuration,
+
+\- authentication,
+
+\- rate limiting,
+
+\- document ownership,
+
+\- document collections,
+
+\- metadata filters,
+
+\- hybrid dense and lexical retrieval,
+
+\- multilingual reranker evaluation,
+
+\- conversational memory,
+
+\- follow-up questions,
+
+\- streaming responses,
+
+\- frontend development,
+
+\- production deployment.
+
+
+
+\## Development Approach
+
+
+
+The platform is developed incrementally through documented sprints.
+
+
+
+Each sprint focuses on a specific architectural or product capability.
+
+
+
+Major changes are benchmarked and tested before being accepted into the production configuration.
+
+
+
+This approach makes technical decisions traceable and prevents retrieval components from being adopted solely because they appear theoretically stronger.
+
+
+
+\## License
+
+
+
+A license has not yet been selected.
+
