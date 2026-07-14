@@ -112,4 +112,19 @@ class DatabaseService:
 
         return cursor.rowcount > 0
 
+    @classmethod
+    def get_latest_document_by_filename(cls, filename: str) -> Optional[dict]:
+        with cls.get_connection() as connection:
+            row = connection.execute(
+                """
+                SELECT *
+                FROM documents
+                WHERE filename = ?
+                ORDER BY created_at DESC
+                LIMIT 1
+                """,
+                (filename,),
+            ).fetchone()
+
+        return dict(row) if row else None
 

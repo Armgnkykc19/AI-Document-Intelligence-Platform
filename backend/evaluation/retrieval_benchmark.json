@@ -1,0 +1,376 @@
+[
+  {
+    "id": "manifesto_discipline",
+    "language": "en",
+    "question": "What does the document say about discipline?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      6,
+      17,
+      19
+    ],
+    "notes": "Core discipline and future-self passages."
+  },
+  {
+    "id": "manifesto_contract",
+    "language": "en",
+    "question": "What commitments are included in the personal transformation agreement?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      22
+    ],
+    "notes": "Contract to Self section."
+  },
+  {
+    "id": "manifesto_future_self",
+    "language": "en",
+    "question": "How is the future self described?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      17,
+      18,
+      19
+    ],
+    "notes": "Future-self identity, routine, confidence and execution."
+  },
+  {
+    "id": "manifesto_dream_life",
+    "language": "en",
+    "question": "What does the document describe as the dream life?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      10,
+      11,
+      12
+    ],
+    "notes": "Dream home, car, family, travel and lifestyle."
+  },
+  {
+    "id": "manifesto_limiting_patterns",
+    "language": "en",
+    "question": "Which limiting beliefs and avoidance patterns must be overcome?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      20,
+      21,
+      22
+    ],
+    "notes": "Gap analysis and termination of old patterns."
+  },
+  {
+    "id": "guide_pubsub",
+    "language": "en",
+    "question": "Why does the cargo tracking system use the Publish-Subscribe pattern?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      3,
+      4,
+      6,
+      13
+    ],
+    "notes": "Event-driven communication, loose coupling and broker rationale."
+  },
+  {
+    "id": "guide_tcp",
+    "language": "en",
+    "question": "Why was TCP selected instead of UDP?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      7
+    ],
+    "notes": "Reliable and ordered delivery."
+  },
+  {
+    "id": "guide_framing",
+    "language": "en",
+    "question": "How does the system handle TCP message framing?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      8,
+      14
+    ],
+    "notes": "Newline delimiter, byte stream and buffering limitation."
+  },
+  {
+    "id": "guide_threading",
+    "language": "en",
+    "question": "Why does the broker use multiple threads and a lock?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      8,
+      13,
+      14
+    ],
+    "notes": "Thread-per-connection and race-condition protection."
+  },
+  {
+    "id": "guide_limitations",
+    "language": "en",
+    "question": "What are the main limitations of the cargo tracking system?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      10,
+      12,
+      14,
+      15
+    ],
+    "notes": "Persistence, history, security, ACK, scalability and failure handling."
+  },
+  {
+    "id": "guide_security",
+    "language": "en",
+    "question": "What security weaknesses exist in the system?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      10,
+      14,
+      15
+    ],
+    "notes": "Missing authentication, authorization, encryption and failure detection."
+  },
+  {
+    "id": "guide_testing",
+    "language": "en",
+    "question": "How should the cargo tracking system be tested?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      16
+    ],
+    "notes": "Unit, integration, concurrency, stress and failure-injection testing."
+  },
+  {
+    "id": "no_answer_database",
+    "language": "en",
+    "question": "Which database system does the cargo tracking project use?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "The indexed documents do not describe a database implementation."
+  },
+  {
+    "id": "no_answer_budget",
+    "language": "en",
+    "question": "What was the total financial budget of the cargo tracking project?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "No project budget is provided in the indexed documents."
+  },
+  {
+    "id": "no_answer_manifesto_language",
+    "language": "en",
+    "question": "Which programming language was used to create the manifesto?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "The manifesto does not specify a programming language."
+  },
+  {
+    "id": "no_answer_weather",
+    "language": "en",
+    "question": "What weather conditions are expected tomorrow?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "Neither indexed document contains weather information."
+  },
+  {
+    "id": "no_answer_postgresql",
+    "language": "en",
+    "question": "How is PostgreSQL replication configured in the system?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "PostgreSQL replication is not part of the indexed content."
+  },
+  {
+    "id": "no_answer_salary",
+    "language": "en",
+    "question": "What monthly salary does the author earn?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "No monthly salary information exists in the indexed documents."
+  },
+  {
+    "id": "manifesto_discipline_tr",
+    "language": "tr",
+    "question": "Belge disiplin hakkında ne söylüyor?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      6,
+      17,
+      19
+    ],
+    "notes": "Disiplin ve gelecekteki benlik hakkındaki temel bölümler."
+  },
+  {
+    "id": "manifesto_contract_tr",
+    "language": "tr",
+    "question": "Kişisel dönüşüm anlaşmasında hangi taahhütler yer alıyor?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      22
+    ],
+    "notes": "Kendinle Sözleşme bölümü."
+  },
+  {
+    "id": "manifesto_future_self_tr",
+    "language": "tr",
+    "question": "Gelecekteki benlik nasıl tanımlanıyor?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      17,
+      18,
+      19
+    ],
+    "notes": "Gelecekteki benliğin kimliği, rutini, güveni ve uygulama biçimi."
+  },
+  {
+    "id": "manifesto_dream_life_tr",
+    "language": "tr",
+    "question": "Belge hayal edilen yaşamı nasıl tarif ediyor?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      10,
+      11,
+      12
+    ],
+    "notes": "Hayal edilen ev, araba, aile, seyahat ve yaşam tarzı."
+  },
+  {
+    "id": "manifesto_limiting_patterns_tr",
+    "language": "tr",
+    "question": "Hangi sınırlayıcı inançların ve kaçınma kalıplarının aşılması gerekiyor?",
+    "expected_filename": "Manifesto.pdf",
+    "expected_pages": [
+      20,
+      21,
+      22
+    ],
+    "notes": "Fark analizi ve eski davranış kalıplarının sonlandırılması."
+  },
+  {
+    "id": "guide_pubsub_tr",
+    "language": "tr",
+    "question": "Kargo takip sistemi neden Publish-Subscribe desenini kullanıyor?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      3,
+      4,
+      6,
+      13
+    ],
+    "notes": "Olay güdümlü iletişim, gevşek bağlılık ve broker gerekçesi."
+  },
+  {
+    "id": "guide_tcp_tr",
+    "language": "tr",
+    "question": "Neden UDP yerine TCP seçildi?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      7
+    ],
+    "notes": "Güvenilir ve sıralı teslimat."
+  },
+  {
+    "id": "guide_framing_tr",
+    "language": "tr",
+    "question": "Sistem TCP mesaj çerçevelemeyi nasıl ele alıyor?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      8,
+      14
+    ],
+    "notes": "Yeni satır ayırıcı, byte akışı ve tamponlama sınırlaması."
+  },
+  {
+    "id": "guide_threading_tr",
+    "language": "tr",
+    "question": "Broker neden birden fazla thread ve bir lock kullanıyor?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      8,
+      13,
+      14
+    ],
+    "notes": "Her bağlantı için thread ve yarış durumu koruması."
+  },
+  {
+    "id": "guide_limitations_tr",
+    "language": "tr",
+    "question": "Kargo takip sisteminin temel sınırlamaları nelerdir?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      10,
+      12,
+      14,
+      15
+    ],
+    "notes": "Kalıcılık, geçmiş, güvenlik, ACK, ölçeklenebilirlik ve hata yönetimi."
+  },
+  {
+    "id": "guide_security_tr",
+    "language": "tr",
+    "question": "Sistemde hangi güvenlik zayıflıkları bulunuyor?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      10,
+      14,
+      15
+    ],
+    "notes": "Eksik kimlik doğrulama, yetkilendirme, şifreleme ve hata tespiti."
+  },
+  {
+    "id": "guide_testing_tr",
+    "language": "tr",
+    "question": "Kargo takip sistemi nasıl test edilmelidir?",
+    "expected_filename": "Presentation_Study_Guide.pdf",
+    "expected_pages": [
+      16
+    ],
+    "notes": "Birim, entegrasyon, eşzamanlılık, stres ve hata enjeksiyonu testleri."
+  },
+  {
+    "id": "no_answer_database_tr",
+    "language": "tr",
+    "question": "Kargo takip projesi hangi veritabanı sistemini kullanıyor?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "İndekslenen belgelerde bir veritabanı uygulaması açıklanmıyor."
+  },
+  {
+    "id": "no_answer_budget_tr",
+    "language": "tr",
+    "question": "Kargo takip projesinin toplam mali bütçesi ne kadardı?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "İndekslenen belgelerde proje bütçesi bulunmuyor."
+  },
+  {
+    "id": "no_answer_manifesto_language_tr",
+    "language": "tr",
+    "question": "Manifestoyu oluşturmak için hangi programlama dili kullanıldı?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "Manifesto herhangi bir programlama dili belirtmiyor."
+  },
+  {
+    "id": "no_answer_weather_tr",
+    "language": "tr",
+    "question": "Yarın hangi hava koşulları bekleniyor?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "İndekslenen belgelerde hava durumu bilgisi bulunmuyor."
+  },
+  {
+    "id": "no_answer_postgresql_tr",
+    "language": "tr",
+    "question": "Sistemde PostgreSQL replikasyonu nasıl yapılandırılmış?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "PostgreSQL replikasyonu indekslenen içeriğin bir parçası değil."
+  },
+  {
+    "id": "no_answer_salary_tr",
+    "language": "tr",
+    "question": "Yazar aylık ne kadar maaş kazanıyor?",
+    "expected_filename": null,
+    "expected_pages": [],
+    "notes": "İndekslenen belgelerde aylık maaş bilgisi bulunmuyor."
+  }
+]

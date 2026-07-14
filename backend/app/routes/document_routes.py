@@ -1,41 +1,50 @@
-from fastapi import APIRouter, UploadFile, File, HTTPException
-from app.models.document_models import MultiDocumentQuestionRequest
-
-from app.services.document_service import (
-    analyze_uploaded_pdf,
-    summarize_uploaded_pdf,
-    analyze_uploaded_pdf_structure,
-    index_uploaded_pdf,
-    retrieve_from_uploaded_pdf,
-    answer_question_from_uploaded_pdf,
-    answer_question_from_session,
-    list_indexed_documents,
-    get_indexed_document,
-    delete_indexed_document,
-    answer_question_from_multiple_documents,
+from fastapi import (
+    APIRouter,
+    File,
+    Form,
+    HTTPException,
+    UploadFile,
 )
-from app.services.gemini_service import GeminiService, AIServiceError
-from app.services.text_chunk_service import TextChunkService
+
+from app.models.document_models import DocumentQuestionRequest
+from app.services.document_service import (
+    CitationValidationError,
+    analyze_uploaded_pdf,
+    analyze_uploaded_pdf_structure,
+    answer_question_from_multiple_documents,
+    delete_indexed_document,
+    get_indexed_document,
+    index_uploaded_pdf,
+    list_indexed_documents,
+    retrieve_from_uploaded_pdf,
+    summarize_uploaded_pdf,
+)
 from app.services.embedding_service import EmbeddingService
-from fastapi import Form
+from app.services.gemini_service import (
+    AIServiceError,
+    GeminiService,
+)
+from app.services.text_chunk_service import TextChunkService
 
 
 router = APIRouter(
     prefix="/documents",
-    tags=["Documents"]
+    tags=["Documents"],
 )
 
 
-def validate_pdf(file: UploadFile):
+def validate_pdf(file: UploadFile) -> None:
     if file.content_type != "application/pdf":
         raise HTTPException(
             status_code=400,
-            detail="Only PDF files are supported."
+            detail="Only PDF files are supported.",
         )
 
 
 @router.post("/upload")
-async def upload_document(file: UploadFile = File(...)):
+async def upload_document(
+    file: UploadFile = File(...),
+):
     validate_pdf(file)
 
     file_content = await file.read()
@@ -45,12 +54,14 @@ async def upload_document(file: UploadFile = File(...)):
         "filename": file.filename,
         "content_type": file.content_type,
         "size_bytes": file_size,
-        "message": "PDF file uploaded successfully."
+        "message": "PDF file uploaded successfully.",
     }
 
 
 @router.post("/extract-text")
-async def extract_text(file: UploadFile = File(...)):
+async def extract_text(
+    file: UploadFile = File(...),
+):
     validate_pdf(file)
 
     file_content = await file.read()
@@ -60,7 +71,7 @@ async def extract_text(file: UploadFile = File(...)):
         "filename": file.filename,
         "page_count": result["page_count"],
         "text_preview": result["text_preview"],
-        "text_length": result["text_length"]
+        "text_length": result["text_length"],
     }
 
 
@@ -68,13 +79,22 @@ async def extract_text(file: UploadFile = File(...)):
 def test_ai_connection():
     gemini_service = GeminiService()
 
-    return {
-        "message": gemini_service.test_connection()
-    }
+    try:
+        return {
+            "message": gemini_service.test_connection(),
+        }
+
+    except AIServiceError as error:
+        raise HTTPException(
+            status_code=503,
+            detail=str(error),
+        ) from error
 
 
 @router.post("/summarize")
-async def summarize_document(file: UploadFile = File(...)):
+async def summarize_document(
+    file: UploadFile = File(...),
+):
     validate_pdf(file)
 
     try:
@@ -86,310 +106,368 @@ async def summarize_document(file: UploadFile = File(...)):
             "page_count": result["page_count"],
             "text_length": result["text_length"],
             "chunk_count": result["chunk_count"],
-            "summary": result["summary"]
+            "summary": result["summary"],
         }
 
     except AIServiceError as error:
         raise HTTPException(
             status_code=503,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
 
     except ValueError as error:
         raise HTTPException(
             status_code=400,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
 
 
 @router.post("/analyze")
-async def analyze_document(file: UploadFile = File(...)):
+async def analyze_document(
+    file: UploadFile = File(...),
+):
     validate_pdf(file)
 
     try:
         file_bytes = await file.read()
-        result = analyze_uploaded_pdf_structure(file_bytes)
+        result = analyze_uploaded_pdf_structure(
+            file_bytes
+        )
 
         return {
             "filename": file.filename,
             "page_count": result["page_count"],
             "text_length": result["text_length"],
-            "analysis": result["analysis"]
+            "analysis": result["analysis"],
         }
 
     except AIServiceError as error:
         raise HTTPException(
             status_code=503,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
 
     except ValueError as error:
         raise HTTPException(
             status_code=400,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
 
 
 @router.post("/test-chunks")
-async def test_chunks(file: UploadFile = File(...)):
-    validate_pdf(file)
-
-    file_bytes = await file.read()
-    extracted_data = analyze_uploaded_pdf(file_bytes)
-
-    chunks = TextChunkService.split_text(
-        extracted_data["text"]
-    )
-
-    return {
-        "page_count": extracted_data["page_count"],
-        "text_length": extracted_data["text_length"],
-        "chunk_count": len(chunks),
-        "first_chunk_preview": chunks[0][:500],
-        "last_chunk_preview": chunks[-1][:500]
-    }
-
-
-@router.post("/test-embedding")
-async def test_embedding(file: UploadFile = File(...)):
-    validate_pdf(file)
-
-    file_bytes = await file.read()
-    extracted_data = analyze_uploaded_pdf(file_bytes)
-
-    text = extracted_data["text"]
-
-    embedding_service = EmbeddingService()
-    embedding = embedding_service.embed_text(text[:1000])
-
-    return {
-        "filename": file.filename,
-        "text_length": extracted_data["text_length"],
-        "embedding_dimension": len(embedding),
-        "embedding_preview": embedding[:10].tolist()
-    }
-
-
-@router.post("/index")
-async def index_document(file: UploadFile = File(...)):
+async def test_chunks(
+    file: UploadFile = File(...),
+):
     validate_pdf(file)
 
     try:
         file_bytes = await file.read()
-        result = index_uploaded_pdf(
-            file_bytes=file_bytes,
-            filename=file.filename
+        extracted_data = analyze_uploaded_pdf(
+            file_bytes
         )
 
+        chunks = TextChunkService.split_text(
+            extracted_data["text"]
+        )
+
+        if not chunks:
+            raise ValueError(
+                "No text chunks were created."
+            )
+
         return {
-            "document_id": result["document_id"],
-            "filename": file.filename,
-            "page_count": result["page_count"],
-            "text_length": result["text_length"],
-            "chunk_count": result["chunk_count"],
-            "embedding_dimension": result["embedding_dimension"],
-            "index_size": result["index_size"],
-            "status": result["status"],
-            "index_path": result["index_path"],
-            "metadata_path": result["metadata_path"],
+            "page_count": extracted_data[
+                "page_count"
+            ],
+            "text_length": extracted_data[
+                "text_length"
+            ],
+            "chunk_count": len(chunks),
+            "first_chunk_preview": (
+                chunks[0][:500]
+            ),
+            "last_chunk_preview": (
+                chunks[-1][:500]
+            ),
         }
 
     except ValueError as error:
         raise HTTPException(
             status_code=400,
-            detail=str(error)
+            detail=str(error),
+        ) from error
+
+
+@router.post("/test-embedding")
+async def test_embedding(
+    file: UploadFile = File(...),
+):
+    validate_pdf(file)
+
+    try:
+        file_bytes = await file.read()
+        extracted_data = analyze_uploaded_pdf(
+            file_bytes
         )
+
+        text = extracted_data["text"]
+
+        embedding_service = EmbeddingService()
+        embedding = embedding_service.embed_text(
+            text[:1000]
+        )
+
+        embedding_norm = float(
+            (embedding ** 2).sum() ** 0.5
+        )
+
+        return {
+            "filename": file.filename,
+            "text_length": extracted_data[
+                "text_length"
+            ],
+            "embedding_model": (
+                EmbeddingService.MODEL_NAME
+            ),
+            "embedding_dimension": len(
+                embedding
+            ),
+            "embedding_norm": embedding_norm,
+            "embedding_preview": (
+                embedding[:10].tolist()
+            ),
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
+
+
+@router.post("/index")
+async def index_document(
+    file: UploadFile = File(...),
+):
+    validate_pdf(file)
+
+    try:
+        file_bytes = await file.read()
+
+        result = index_uploaded_pdf(
+            file_bytes=file_bytes,
+            filename=file.filename,
+        )
+
+        return {
+            "document_id": result[
+                "document_id"
+            ],
+            "filename": result["filename"],
+            "page_count": result[
+                "page_count"
+            ],
+            "text_length": result[
+                "text_length"
+            ],
+            "chunk_count": result[
+                "chunk_count"
+            ],
+            "embedding_dimension": result[
+                "embedding_dimension"
+            ],
+            "index_size": result[
+                "index_size"
+            ],
+            "status": result["status"],
+            "index_path": result[
+                "index_path"
+            ],
+            "metadata_path": result[
+                "metadata_path"
+            ],
+        }
+
+    except ValueError as error:
+        raise HTTPException(
+            status_code=400,
+            detail=str(error),
+        ) from error
 
 
 @router.post("/retrieve")
 async def retrieve_document(
     file: UploadFile = File(...),
-    question: str = Form(...)
-):
-    validate_pdf(file)
-
-    file_bytes = await file.read()
-
-    result = retrieve_from_uploaded_pdf(
-        file_bytes=file_bytes,
-        question=question
-    )
-
-    clean_results = []
-
-    for rank, item in enumerate(result["retrieved_chunks"], start=1):
-        clean_results.append({
-            "rank": rank,
-            "chunk_index": item["index"],
-            "page_number": item.get("page_number"),
-            "distance": item["distance"],
-            "preview": item["chunk"][:700]
-        })
-
-    return {
-        "filename": file.filename,
-        "retrieved_count": len(clean_results),
-        "retrieved_chunks": clean_results
-    }
-
-
-@router.post("/ask")
-async def ask_document(
-    file: UploadFile = File(...),
-    question: str = Form(...)
+    question: str = Form(...),
 ):
     validate_pdf(file)
 
     try:
         file_bytes = await file.read()
-        result = answer_question_from_uploaded_pdf(
+
+        result = retrieve_from_uploaded_pdf(
             file_bytes=file_bytes,
-            question=question
+            question=question,
         )
 
-        clean_sources = []
+        clean_results = []
 
-        for rank, item in enumerate(result["retrieved_chunks"], start=1):
-            clean_sources.append({
+        for rank, item in enumerate(
+            result["retrieved_chunks"],
+            start=1,
+        ):
+            clean_results.append({
                 "rank": rank,
                 "chunk_index": item["index"],
-                "page_number": item.get("page_number"),
+                "page_number": item.get(
+                    "page_number"
+                ),
+                "similarity": item[
+                    "similarity"
+                ],
                 "distance": item["distance"],
-                "preview": item["chunk"][:500]
+                "preview": item["chunk"][
+                    :700
+                ],
             })
 
         return {
             "filename": file.filename,
-            "question": question,
-            "answer": result["answer"],
-            "sources": clean_sources
+            "metric": result["metric"],
+            "retrieved_count": len(
+                clean_results
+            ),
+            "retrieved_chunks": (
+                clean_results
+            ),
         }
-
-    except AIServiceError as error:
-        raise HTTPException(
-            status_code=503,
-            detail=str(error)
-        )
 
     except ValueError as error:
         raise HTTPException(
             status_code=400,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
 
 
-@router.post("/ask-session")
-async def ask_document_session(
-    document_id: str = Form(...),
-    question: str = Form(...)
+@router.post("/ask")
+async def ask_documents(
+    request: DocumentQuestionRequest,
 ):
     try:
-        result = answer_question_from_session(
-            document_id=document_id,
-            question=question
+        result = (
+            answer_question_from_multiple_documents(
+                document_ids=(
+                    request.document_ids
+                ),
+                question=request.question,
+            )
         )
 
         clean_sources = []
 
-        for rank, item in enumerate(result["retrieved_chunks"], start=1):
+        for rank, item in enumerate(
+            result["retrieved_chunks"],
+            start=1,
+        ):
             clean_sources.append({
                 "rank": rank,
+                "source_id": item[
+                    "source_id"
+                ],
+                "document_id": item[
+                    "document_id"
+                ],
+                "filename": item["filename"],
                 "chunk_index": item["index"],
-                "page_number": item.get("page_number"),
+                "page_number": item.get(
+                    "page_number"
+                ),
+                "similarity": item[
+                    "similarity"
+                ],
                 "distance": item["distance"],
-                "preview": item["chunk"][:500]
+                "reranker_score": item.get(
+                    "reranker_score"
+                ),
+                "preview": item["chunk"][
+                    :600
+                ],
             })
 
         return {
-            "document_id": document_id,
-            "filename": result["metadata"]["filename"],
-            "question": question,
+            "question": result["question"],
+            "documents": result[
+                "documents"
+            ],
             "answer": result["answer"],
-            "sources": clean_sources
+            "citations": result[
+                "citations"
+            ],
+            "sources": clean_sources,
         }
+
+    except CitationValidationError as error:
+        raise HTTPException(
+            status_code=502,
+            detail=str(error),
+        ) from error
 
     except AIServiceError as error:
         raise HTTPException(
             status_code=503,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
 
     except ValueError as error:
+        error_message = str(error)
+
+        if error_message.startswith(
+            "Document not found:"
+        ):
+            status_code = 404
+        else:
+            status_code = 422
+
         raise HTTPException(
-            status_code=404,
-            detail=str(error)
-        )
+            status_code=status_code,
+            detail=error_message,
+        ) from error
 
 
 @router.get("")
 def list_documents():
     return {
-        "documents": list_indexed_documents()
+        "documents": list_indexed_documents(),
     }
 
 
 @router.get("/{document_id}")
-def get_document(document_id: str):
+def get_document(
+    document_id: str,
+):
     try:
-        return get_indexed_document(document_id)
+        return get_indexed_document(
+            document_id
+        )
 
     except ValueError as error:
         raise HTTPException(
             status_code=404,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
 
 
 @router.delete("/{document_id}")
-def delete_document(document_id: str):
-    try:
-        return delete_indexed_document(document_id)
-
-    except ValueError as error:
-        raise HTTPException(
-            status_code=404,
-            detail=str(error)
-        )
-
-
-@router.post("/ask-multiple")
-async def ask_multiple_documents(
-    request: MultiDocumentQuestionRequest
+def delete_document(
+    document_id: str,
 ):
     try:
-        result = answer_question_from_multiple_documents(
-            document_ids=request.document_ids,
-            question=request.question
+        return delete_indexed_document(
+            document_id
         )
-
-        clean_sources = []
-
-        for rank, item in enumerate(result["retrieved_chunks"], start=1):
-            clean_sources.append({
-                "rank": rank,
-                "document_id": item["document_id"],
-                "filename": item["filename"],
-                "chunk_index": item["index"],
-                "page_number": item.get("page_number"),
-                "distance": item["distance"],
-                "preview": item["chunk"][:600]
-            })
-
-        return {
-            "question": result["question"],
-            "documents": result["documents"],
-            "answer": result["answer"],
-            "sources": clean_sources
-        }
 
     except ValueError as error:
         raise HTTPException(
             status_code=404,
-            detail=str(error)
-        )
-
-    except AIServiceError as error:
-        raise HTTPException(
-            status_code=503,
-            detail=str(error)
-        )
+            detail=str(error),
+        ) from error
