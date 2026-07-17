@@ -1,4 +1,4 @@
-\# AI Document Intelligence Platform
+# AI Document Intelligence Platform
 
 
 
@@ -10,7 +10,7 @@ The platform allows users to upload and index PDF documents once, then ask unlim
 
 
 
-\## Project Status
+## Project Status
 
 
 
@@ -18,147 +18,161 @@ The backend RAG infrastructure is currently functional and includes:
 
 
 
-\- persistent PDF indexing,
+- persistent PDF indexing,
 
-\- page-level text extraction,
+- page-level text extraction,
 
-\- multilingual semantic search,
+- multilingual semantic search,
 
-\- single-document and multi-document question answering,
+- single-document and multi-document question answering,
 
-\- citation-grounded answer generation,
+- citation-grounded answer generation,
 
-\- no-answer detection,
+- no-answer detection,
 
-\- benchmark-driven retrieval configuration,
+- benchmark-driven retrieval configuration,
 
-\- automatic legacy index migration,
+- automatic legacy index migration,
 
-\- document metadata persistence,
+- document metadata persistence,
 
-\- unified FastAPI endpoints.
+- unified FastAPI endpoints.
 
+- automated unit testing,
 
+- integration testing,
 
-The current implementation represents the core backend product. Future sprints will focus on production hardening, automated testing, deployment, observability, frontend development, and advanced retrieval features.
+- mock-based AI service testing,
 
+- coverage reporting.
 
+The current implementation represents the core backend product. Future sprints will focus on production hardening, deployment, observability, frontend development, authentication, and advanced retrieval features.
 
-\## Core Features
 
 
+## Core Features
 
-\- PDF file validation and upload handling
 
-\- Page-level PDF text extraction
 
-\- Long-document summarization
+- PDF file validation and upload handling
 
-\- AI-powered document structure analysis
+- Page-level PDF text extraction
 
-\- Overlapping text chunk generation
+- Long-document summarization
 
-\- Multilingual embedding generation
+- AI-powered document structure analysis
 
-\- Persistent FAISS vector indexes
+- Overlapping text chunk generation
 
-\- Cosine similarity retrieval
+- Multilingual embedding generation
 
-\- Turkish and English cross-language search
+- Persistent FAISS vector indexes
 
-\- Persistent document sessions
+- Cosine similarity retrieval
 
-\- Single-document question answering
+- Turkish and English cross-language search
 
-\- Multi-document question answering
+- Persistent document sessions
 
-\- Unified question-answering endpoint
+- Single-document question answering
 
-\- Same-language answer generation
+- Multi-document question answering
 
-\- Inline citation generation
+- Unified question-answering endpoint
 
-\- Citation validation
+- Same-language answer generation
 
-\- Unsupported-question rejection
+- Inline citation generation
 
-\- Dynamic context compression
+- Citation validation
 
-\- Document listing and deletion
+- Unsupported-question rejection
 
-\- Bilingual retrieval evaluation
+- Dynamic context compression
 
-\- Benchmark-driven threshold calibration
+- Document listing and deletion
 
-\- Experimental Cross-Encoder reranking support
+- Bilingual retrieval evaluation
 
+- Benchmark-driven threshold calibration
 
+- Experimental Cross-Encoder reranking support
 
-\## Technology Stack
 
 
+## Technology Stack
 
-\### Backend
 
 
+### Backend
 
-\- Python
 
-\- FastAPI
 
-\- Uvicorn
+- Python
 
-\- Pydantic
+- FastAPI
 
+- Uvicorn
 
+- Pydantic
 
-\### Artificial Intelligence
 
 
+### Artificial Intelligence
 
-\- Google Gemini
 
-\- SentenceTransformers
 
-\- Cross-Encoder experimentation
+- Google Gemini
 
+- SentenceTransformers
 
+- Cross-Encoder experimentation
 
-\### Retrieval
 
 
+### Retrieval
 
-\- FAISS
 
-\- Normalized vector embeddings
 
-\- Cosine similarity
+- FAISS
 
-\- Dynamic context filtering
+- Normalized vector embeddings
 
+- Cosine similarity
 
+- Dynamic context filtering
 
-\### Persistence
 
 
+### Persistence
 
-\- SQLite
 
-\- JSON metadata
 
-\- FAISS index files
+- SQLite
 
+- JSON metadata
 
+- FAISS index files
 
-\### PDF Processing
 
 
+### PDF Processing
 
-\- PyMuPDF
 
 
+- PyMuPDF
 
-\## High-Level Architecture
+
+### Testing
+
+- Pytest
+- pytest-cov
+- unittest.mock
+- FastAPI TestClient
+
+
+
+## High-Level Architecture
 
 
 
@@ -226,7 +240,7 @@ Grounded Final Response
 
 
 
-\## Multilingual Retrieval
+## Multilingual Retrieval
 
 
 
@@ -246,13 +260,13 @@ This enables scenarios such as:
 
 
 
-\- Turkish question against an English document
+- Turkish question against an English document
 
-\- English question against a Turkish document
+- English question against a Turkish document
 
-\- Turkish questions across multiple English documents
+- Turkish questions across multiple English documents
 
-\- same-language answer generation after cross-language retrieval
+- same-language answer generation after cross-language retrieval
 
 
 
@@ -264,7 +278,7 @@ FAISS IndexFlatIP is used because the inner product of normalized vectors is equ
 
 
 
-\## Persistent Document Indexing
+## Persistent Document Indexing
 
 
 
@@ -318,21 +332,21 @@ The JSON file stores:
 
 
 
-\- document metadata,
+- document metadata,
 
-\- text chunks,
+- text chunks,
 
-\- page numbers,
+- page numbers,
 
-\- embedding model information,
+- embedding model information,
 
-\- metric information,
+- metric information,
 
-\- storage schema version.
+- storage schema version.
 
 
 
-\## Automatic Index Migration
+## Automatic Index Migration
 
 
 
@@ -340,13 +354,13 @@ The vector storage layer records:
 
 
 
-\- schema version,
+- schema version,
 
-\- similarity metric,
+- similarity metric,
 
-\- embedding model,
+- embedding model,
 
-\- embedding dimension.
+- embedding dimension.
 
 
 
@@ -362,7 +376,7 @@ This prevents incompatible embedding spaces from being searched together.
 
 
 
-\## Unified Question-Answering Endpoint
+## Unified Question-Answering Endpoint
 
 
 
@@ -378,7 +392,7 @@ The endpoint supports both one document and multiple documents.
 
 
 
-\### Single-Document Request
+### Single-Document Request
 
 
 
@@ -424,7 +438,7 @@ The document ID list is validated, cleaned, and deduplicated before retrieval.
 
 
 
-\## Citation-Grounded Answers
+## Citation-Grounded Answers
 
 
 
@@ -532,7 +546,7 @@ Example response structure:
 
 
 
-\## Citation Validation
+## Citation Validation
 
 
 
@@ -544,15 +558,15 @@ Validation rules include:
 
 
 
-\- every citation must correspond to a retrieved source,
+- every citation must correspond to a retrieved source,
 
-\- fabricated source identifiers are rejected,
+- fabricated source identifiers are rejected,
 
-\- duplicate citations are removed,
+- duplicate citations are removed,
 
-\- supported answers must include at least one citation,
+- supported answers must include at least one citation,
 
-\- explicit no-answer messages may contain no citations.
+- explicit no-answer messages may contain no citations.
 
 
 
@@ -568,7 +582,7 @@ The API returns HTTP 502 when the AI service produces malformed or unsupported c
 
 
 
-\## Answerability Detection
+## Answerability Detection
 
 
 
@@ -626,7 +640,7 @@ This mechanism reduces hallucination risk and avoids unnecessary AI service call
 
 
 
-\## Dynamic Context Compression
+## Dynamic Context Compression
 
 
 
@@ -664,19 +678,19 @@ This reduces:
 
 
 
-\- token usage,
+- token usage,
 
-\- irrelevant context,
+- irrelevant context,
 
-\- unnecessary citations,
+- unnecessary citations,
 
-\- latency,
+- latency,
 
-\- hallucination risk.
+- hallucination risk.
 
 
 
-\## Retrieval Configuration
+## Retrieval Configuration
 
 
 
@@ -700,7 +714,7 @@ The Cross-Encoder reranker remains in the codebase for experimentation but is di
 
 
 
-\## Why the Cross-Encoder Is Disabled
+## Why the Cross-Encoder Is Disabled
 
 
 
@@ -716,15 +730,15 @@ The Turkish benchmark showed:
 
 
 
-\- lower precision,
+- lower precision,
 
-\- lower recall,
+- lower recall,
 
-\- lower Mean Reciprocal Rank,
+- lower Mean Reciprocal Rank,
 
-\- higher false-positive document rate,
+- higher false-positive document rate,
 
-\- significantly higher false-reject rate.
+- significantly higher false-reject rate.
 
 
 
@@ -736,7 +750,7 @@ The reranker implementation remains available for future multilingual reranker e
 
 
 
-\## Retrieval Evaluation
+## Retrieval Evaluation
 
 
 
@@ -752,13 +766,13 @@ The benchmark currently contains 36 queries:
 
 
 
-\- 12 English answerable queries
+- 12 English answerable queries
 
-\- 6 English no-answer queries
+- 6 English no-answer queries
 
-\- 12 Turkish answerable queries
+- 12 Turkish answerable queries
 
-\- 6 Turkish no-answer queries
+- 6 Turkish no-answer queries
 
 
 
@@ -774,9 +788,9 @@ The evaluator compares:
 
 
 
-\- cosine retrieval,
+- cosine retrieval,
 
-\- cosine retrieval with Cross-Encoder reranking.
+- cosine retrieval with Cross-Encoder reranking.
 
 
 
@@ -784,33 +798,33 @@ Measured metrics include:
 
 
 
-\- Hit Rate@5
+- Hit Rate@5
 
-\- Document Hit Rate@5
+- Document Hit Rate@5
 
-\- Precision@5
+- Precision@5
 
-\- Recall@5
+- Recall@5
 
-\- Mean Reciprocal Rank
+- Mean Reciprocal Rank
 
-\- False Positive Document Rate
+- False Positive Document Rate
 
-\- Answerable top-1 score distribution
+- Answerable top-1 score distribution
 
-\- No-answer top-1 score distribution
+- No-answer top-1 score distribution
 
-\- Threshold optimization
+- Threshold optimization
 
-\- Balanced Accuracy
+- Balanced Accuracy
 
-\- False Reject Rate
+- False Reject Rate
 
-\- False Accept Rate
+- False Accept Rate
 
 
 
-\## Current Retrieval Performance
+## Current Retrieval Performance
 
 
 
@@ -846,11 +860,11 @@ The selected overall bilingual threshold is:
 
 
 
-\## API Endpoints
+## API Endpoints
 
 
 
-\### Document Processing
+### Document Processing
 
 
 
@@ -902,7 +916,7 @@ Performs direct retrieval testing against an uploaded PDF.
 
 
 
-\### Question Answering
+### Question Answering
 
 
 
@@ -914,7 +928,7 @@ Answers questions across one or multiple indexed documents.
 
 
 
-\### Document Management
+### Document Management
 
 
 
@@ -942,7 +956,7 @@ Deletes the database record, in-memory session, FAISS index, and metadata file.
 
 
 
-\### Diagnostic Endpoints
+### Diagnostic Endpoints
 
 
 
@@ -970,7 +984,7 @@ Tests embedding generation, dimension, and vector norm.
 
 
 
-\## HTTP Status Codes
+## HTTP Status Codes
 
 
 
@@ -986,7 +1000,7 @@ Tests embedding generation, dimension, and vector norm.
 
 
 
-\## Project Structure
+## Project Structure
 
 
 
@@ -1018,11 +1032,11 @@ AI-Document-Intelligence-Platform/
 
 
 
-\## Installation
+## Installation
 
 
 
-\### 1. Clone the repository
+### 1. Clone the repository
 
 
 
@@ -1034,7 +1048,7 @@ cd AI-Document-Intelligence-Platform
 
 
 
-\### 2. Enter the backend directory
+### 2. Enter the backend directory
 
 
 
@@ -1042,7 +1056,7 @@ cd backend
 
 
 
-\### 3. Create a virtual environment
+### 3. Create a virtual environment
 
 
 
@@ -1050,7 +1064,7 @@ python -m venv venv
 
 
 
-\### 4. Activate the virtual environment on Windows
+### 4. Activate the virtual environment on Windows
 
 
 
@@ -1058,7 +1072,7 @@ venv\\Scripts\\activate
 
 
 
-\### 5. Install dependencies
+### 5. Install dependencies
 
 
 
@@ -1066,7 +1080,7 @@ pip install -r requirements.txt
 
 
 
-\### 6. Configure environment variables
+### 6. Configure environment variables
 
 
 
@@ -1088,7 +1102,7 @@ Do not commit the .env file.
 
 
 
-\### 7. Start the API
+### 7. Start the API
 
 
 
@@ -1096,7 +1110,7 @@ uvicorn app.main:app --reload
 
 
 
-\### 8. Open Swagger
+### 8. Open Swagger
 
 
 
@@ -1104,11 +1118,11 @@ http://127.0.0.1:8000/docs
 
 
 
-\## Basic Usage
+## Basic Usage
 
 
 
-\### Step 1: Index a PDF
+### Step 1: Index a PDF
 
 
 
@@ -1128,7 +1142,7 @@ The response includes a document\_id.
 
 
 
-\### Step 2: Ask a Question
+### Step 2: Ask a Question
 
 
 
@@ -1158,7 +1172,7 @@ Request:
 
 
 
-\### Step 3: Ask Across Multiple Documents
+### Step 3: Ask Across Multiple Documents
 
 
 
@@ -1182,7 +1196,7 @@ Add additional IDs to document\_ids.
 
 
 
-\## Development Reports
+## Development Reports
 
 
 
@@ -1200,19 +1214,26 @@ The reports document the project's incremental development, architectural decisi
 
 Current reports include:
 
+- Sprint 01 – Backend Foundation
+
+- Sprint 02 – RAG Foundation
+
+- Sprint 03 – Document Sessions
+
+- Sprint 04 – SQLite Document Registry
+
+- Sprint 05 – Page-Level Citations
+
+- Sprint 06 – Multi-Document RAG
+
+- Sprint 07 – Retrieval Evaluation and Reranking
+
+- Sprint 08 – Production-Ready Multilingual RAG Pipeline
+
+- Sprint 09 – Test Infrastructure and Code Quality
 
 
-\- Sprint 05 – Page-Level Citations
-
-\- Sprint 06 – Multi-Document RAG
-
-\- Sprint 07 – Retrieval Evaluation and Reranking
-
-\- Sprint 08 – Production-Ready Multilingual RAG Pipeline
-
-
-
-\## Current Backend Workflow
+## Current Backend Workflow
 
 
 
@@ -1236,31 +1257,31 @@ A typical user flow is:
 
 
 
-\## Current Limitations
+## Current Limitations
 
 
 
-\- The project currently focuses on backend functionality.
+- The project currently focuses on backend functionality.
 
-\- There is no frontend interface yet.
+- There is no frontend interface yet.
 
-\- The current answerability threshold was calibrated using a limited benchmark dataset.
+- The current answerability threshold was calibrated using a limited benchmark dataset.
 
-\- The active reranker is not multilingual.
+- The active reranker is not multilingual.
 
-\- FAISS storage is local and intended for single-instance deployment.
+- FAISS storage is local and intended for single-instance deployment.
 
-\- Authentication and authorization have not yet been implemented.
+- Authentication and authorization have not yet been implemented.
 
-\- Conversation memory is not currently supported.
+- Conversation memory is not currently supported.
 
-\- Automated unit and integration test coverage is still limited.
+- Overall test coverage is currently focused on the backend core services. Remaining coverage expansion is planned for DocumentService and API orchestration layers.
 
-\- Gemini availability depends on external network and DNS reliability.
+- Gemini availability depends on external network and DNS reliability.
 
 
 
-\## Planned Improvements
+## Planned Improvements
 
 
 
@@ -1268,49 +1289,53 @@ Potential future improvements include:
 
 
 
-\- automated unit tests,
+- Expanded DocumentService test coverage,
 
-\- integration tests,
+- Expanded API route coverage,
 
-\- API contract tests,
+- FastAPI lifespan migration,
 
-\- structured logging,
+- Modern httpx testing migration,
 
-\- retrieval and generation latency metrics,
+- API contract tests,
 
-\- request identifiers,
+- structured logging,
 
-\- Docker and Docker Compose,
+- retrieval and generation latency metrics,
 
-\- environment-specific configuration,
+- request identifiers,
 
-\- authentication,
+- Docker and Docker Compose,
 
-\- rate limiting,
+- environment-specific configuration,
 
-\- document ownership,
+- authentication,
 
-\- document collections,
+- rate limiting,
 
-\- metadata filters,
+- document ownership,
 
-\- hybrid dense and lexical retrieval,
+- document collections,
 
-\- multilingual reranker evaluation,
+- metadata filters,
 
-\- conversational memory,
+- hybrid dense and lexical retrieval,
 
-\- follow-up questions,
+- multilingual reranker evaluation,
 
-\- streaming responses,
+- conversational memory,
 
-\- frontend development,
+- follow-up questions,
 
-\- production deployment.
+- streaming responses,
+
+- frontend development,
+
+- production deployment.
 
 
 
-\## Development Approach
+## Development Approach
 
 
 
@@ -1330,9 +1355,62 @@ This approach makes technical decisions traceable and prevents retrieval compone
 
 
 
-\## License
+## License
 
 
 
 A license has not yet been selected.
 
+
+## Sprint 09 Update
+
+### Automated Testing
+
+Sprint 09 introduced a comprehensive automated testing infrastructure for the AI Document Intelligence Platform.
+
+The backend now includes:
+
+- Comprehensive unit testing
+- Integration testing
+- Mock-based testing for external AI services
+- Coverage reporting
+- Prompt validation
+- Error handling verification
+- Automated regression testing
+
+### Testing Summary
+
+| Metric | Result |
+|---------|--------|
+| Total Automated Tests | **153** |
+| Unit Tests | **145** |
+| Integration Tests | **8** |
+| Test Status | **153 Passed** |
+| Mock-Based Testing | **Implemented** |
+| Coverage Reporting | **Enabled** |
+
+### Coverage Highlights
+
+| Component | Coverage |
+|-----------|---------:|
+| Configuration Services | **100%** |
+| Database Service | **100%** |
+| Embedding Service | **100%** |
+| Indexing Service | **100%** |
+| PDF Service | **100%** |
+| Reranker Service | **100%** |
+| Hierarchical Summarizer | **100%** |
+| Gemini Service | **98%** |
+| Vector Store Service | **80%** |
+
+Overall project coverage currently stands at **68%**. The remaining uncovered code is primarily concentrated in **DocumentService** and **Document Routes (`document_routes.py`)**, which will be expanded in future development.
+
+### Sprint 09 Achievements
+
+- Established a complete pytest-based testing infrastructure.
+- Added comprehensive unit tests for the project's core backend services.
+- Implemented integration tests for the FastAPI routing layer.
+- Mocked external dependencies including Google Gemini, SentenceTransformers, CrossEncoder, and PyMuPDF.
+- Added automated coverage reporting.
+- Validated prompt generation and error handling across AI-related services.
+- Created a reliable regression testing foundation for future development.
