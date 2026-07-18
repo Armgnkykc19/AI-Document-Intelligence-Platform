@@ -585,13 +585,10 @@ def list_indexed_documents() -> list[dict]:
     return DatabaseService.list_documents()
 
 
-def get_indexed_document(
-    document_id: str,
-) -> dict:
+def get_indexed_document(document_id: str,) -> dict:
     document = DatabaseService.get_document(
         document_id
     )
-
     if document is None:
         raise ValueError("Document not found.")
 
@@ -636,10 +633,7 @@ def delete_indexed_document(
     }
 
 
-def answer_question_from_multiple_documents(
-    document_ids: list[str],
-    question: str,
-) -> dict:
+def answer_question_from_multiple_documents(document_ids: list[str],    question: str,) -> dict:
     if not document_ids:
         raise ValueError(
             "At least one document ID is required."

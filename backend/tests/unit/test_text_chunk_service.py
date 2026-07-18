@@ -1,3 +1,4 @@
+import pytest
 from app.services.text_chunk_service import (
     TextChunkService,
 )
@@ -68,3 +69,51 @@ def test_last_chunk_is_not_larger_than_chunk_size():
     )
 
     assert len(chunks[-1]) <= 200
+
+
+def test_split_text_rejects_non_positive_chunk_size():
+    with pytest.raises(
+        ValueError,
+        match="chunk_size must be greater than zero.",
+    ):
+        TextChunkService.split_text(
+            "Hello",
+            chunk_size=0,
+            overlap=0,
+        )
+
+
+def test_split_text_rejects_negative_overlap():
+    with pytest.raises(
+        ValueError,
+        match="overlap cannot be negative.",
+    ):
+        TextChunkService.split_text(
+            "Hello",
+            chunk_size=10,
+            overlap=-1,
+        )
+
+
+def test_split_text_rejects_overlap_not_smaller_than_chunk_size():
+    with pytest.raises(
+        ValueError,
+        match="overlap must be smaller than chunk_size.",
+    ):
+        TextChunkService.split_text(
+            "Hello",
+            chunk_size=10,
+            overlap=10,
+        )
+
+
+def test_split_text_rejects_overlap_larger_than_chunk_size():
+    with pytest.raises(
+        ValueError,
+        match="overlap must be smaller than chunk_size.",
+    ):
+        TextChunkService.split_text(
+            "Hello",
+            chunk_size=10,
+            overlap=15,
+        )

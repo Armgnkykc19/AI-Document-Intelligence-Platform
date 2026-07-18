@@ -295,3 +295,14 @@ def test_answer_question_with_citations_builds_prompt(
     assert "Citation rules" in captured["prompt"]
     assert "[S1]" in captured["prompt"]
     assert "Question" in captured["prompt"]
+
+
+def test_generate_with_zero_max_retries_raises_fallback_error(service):
+    with pytest.raises(
+        AIServiceError,
+        match="failed to produce a response",
+    ):
+        service.generate(
+            "prompt",
+            max_retries=0,
+        )
