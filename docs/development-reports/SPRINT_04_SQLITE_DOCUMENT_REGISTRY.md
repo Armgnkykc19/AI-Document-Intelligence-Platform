@@ -1,8 +1,8 @@
-\# Sprint 04 — SQLite Document Registry
+# Sprint 04 — SQLite Document Registry
 
 
 
-\## Goal
+## Goal
 
 
 
@@ -10,65 +10,65 @@ Introduce a persistent document registry so indexed documents can be listed, ins
 
 
 
-\## Implemented Features
+## Implemented Features
 
 
 
-\- SQLite database integration
+- SQLite database integration
 
-\- Automatic database initialization
+- Automatic database initialization
 
-\- Persistent document metadata storage
+- Persistent document metadata storage
 
-\- Document listing endpoint
+- Document listing endpoint
 
-\- Document detail endpoint
+- Document detail endpoint
 
-\- Document deletion endpoint
+- Document deletion endpoint
 
-\- Coordinated cleanup across SQLite, FAISS files, metadata files, and RAM sessions
-
-
-
-\## New Endpoints
+- Coordinated cleanup across SQLite, FAISS files, metadata files, and RAM sessions
 
 
 
-\- `GET /documents`
-
-\- `GET /documents/{document\_id}`
-
-\- `DELETE /documents/{document\_id}`
+## New Endpoints
 
 
 
-\## Stored Metadata
+- `GET /documents`
+
+- `GET /documents/{document\_id}`
+
+- `DELETE /documents/{document\_id}`
 
 
 
-\- document\_id
-
-\- filename
-
-\- page\_count
-
-\- text\_length
-
-\- chunk\_count
-
-\- embedding\_dimension
-
-\- index\_path
-
-\- metadata\_path
-
-\- status
-
-\- created\_at
+## Stored Metadata
 
 
 
-\## Architecture
+- document\_id
+
+- filename
+
+- page\_count
+
+- text\_length
+
+- chunk\_count
+
+- embedding\_dimension
+
+- index\_path
+
+- metadata\_path
+
+- status
+
+- created\_at
+
+
+
+## Architecture
 
 
 
@@ -88,11 +88,11 @@ PDF Upload
 
 
 
-\## Document Lifecycle
+## Document Lifecycle
 
 
 
-\### Create
+### Create
 
 
 
@@ -100,17 +100,17 @@ Indexing a document now creates:
 
 
 
-\- a FAISS index file
+- a FAISS index file
 
-\- a JSON metadata/chunk file
+- a JSON metadata/chunk file
 
-\- a SQLite document record
+- a SQLite document record
 
-\- an in-memory session
+- an in-memory session
 
 
 
-\### Read
+### Read
 
 
 
@@ -118,7 +118,7 @@ Documents can be listed and retrieved by `document\_id`.
 
 
 
-\### Delete
+### Delete
 
 
 
@@ -126,17 +126,17 @@ Deleting a document removes:
 
 
 
-\- the SQLite record
+- the SQLite record
 
-\- the FAISS index file
+- the FAISS index file
 
-\- the JSON metadata file
+- the JSON metadata file
 
-\- the RAM session
+- the RAM session
 
 
 
-\## Why SQLite?
+## Why SQLite?
 
 
 
@@ -144,29 +144,29 @@ SQLite was selected because it provides:
 
 
 
-\- zero-configuration local persistence
+- zero-configuration local persistence
 
-\- transactional metadata storage
+- transactional metadata storage
 
-\- simple integration with Python
+- simple integration with Python
 
-\- an appropriate foundation before moving to PostgreSQL in production
-
-
-
-\## Alternatives Considered
+- an appropriate foundation before moving to PostgreSQL in production
 
 
 
-\- JSON-only metadata storage
+## Alternatives Considered
 
-\- PostgreSQL
 
-\- MongoDB
 
-\- Qdrant metadata
+- JSON-only metadata storage
 
-\- ChromaDB persistence
+- PostgreSQL
+
+- MongoDB
+
+- Qdrant metadata
+
+- ChromaDB persistence
 
 
 
@@ -174,23 +174,23 @@ SQLite was chosen for the current stage because it is lightweight, reliable, and
 
 
 
-\## What I Learned
+## What I Learned
 
 
 
-\- SQLite integration in a FastAPI application
+- SQLite integration in a FastAPI application
 
-\- Database initialization during application startup
+- Database initialization during application startup
 
-\- Persistent document registries
+- Persistent document registries
 
-\- Coordinated resource deletion
+- Coordinated resource deletion
 
-\- Separation between vector storage and relational metadata
+- Separation between vector storage and relational metadata
 
 
 
-\## Interview Explanation
+## Interview Explanation
 
 
 
@@ -198,23 +198,23 @@ The FAISS index stores vectors efficiently, but it is not a complete document ma
 
 
 
-\## Current Limitations
+## Current Limitations
 
 
 
-\- No database migrations
+- No database migrations
 
-\- No user ownership or authentication
+- No user ownership or authentication
 
-\- No pagination
+- No pagination
 
-\- No PostgreSQL support
+- No PostgreSQL support
 
-\- No orphan-file cleanup automation yet
+- No orphan-file cleanup automation yet
 
 
 
-\## Status
+## Status
 
 
 

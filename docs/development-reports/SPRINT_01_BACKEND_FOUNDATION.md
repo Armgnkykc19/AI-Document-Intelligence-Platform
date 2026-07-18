@@ -1,8 +1,8 @@
-\# Sprint 01 — Backend Foundation
+# Sprint 01 — Backend Foundation
 
 
 
-\## Goal
+## Goal
 
 
 
@@ -10,43 +10,43 @@ Build the initial backend foundation for the AI Document Intelligence Platform.
 
 
 
-\## Implemented Features
+## Implemented Features
 
 
 
-\- FastAPI backend setup
+- FastAPI backend setup
 
-\- Modular project structure
+- Modular project structure
 
-\- PDF upload endpoint
+- PDF upload endpoint
 
-\- PDF validation
+- PDF validation
 
-\- PDF text extraction with PyMuPDF
+- PDF text extraction with PyMuPDF
 
-\- Swagger/OpenAPI documentation
+- Swagger/OpenAPI documentation
 
-\- Initial Git versioning
-
-
-
-\## Key Endpoints
+- Initial Git versioning
 
 
 
-\- `GET /`
-
-\- `POST /documents/upload`
-
-\- `POST /documents/extract-text`
+## Key Endpoints
 
 
 
-\## Technical Decisions
+- `GET /`
+
+- `POST /documents/upload`
+
+- `POST /documents/extract-text`
 
 
 
-\### Why FastAPI?
+## Technical Decisions
+
+
+
+### Why FastAPI?
 
 
 
@@ -54,7 +54,7 @@ FastAPI was selected because it provides automatic OpenAPI documentation, strong
 
 
 
-\### Why PyMuPDF?
+### Why PyMuPDF?
 
 
 
@@ -62,35 +62,35 @@ PyMuPDF was selected for PDF text extraction because it is lightweight, fast, an
 
 
 
-\## Alternatives Considered
+## Alternatives Considered
 
 
 
-\- Flask: Simpler, but less suitable for typed API development and automatic documentation.
+- Flask: Simpler, but less suitable for typed API development and automatic documentation.
 
-\- Django: More complete, but too heavy for this API-focused project.
+- Django: More complete, but too heavy for this API-focused project.
 
-\- pdfplumber: Good for table extraction, but PyMuPDF is faster and simpler for general text extraction.
-
-
-
-\## What I Learned
+- pdfplumber: Good for table extraction, but PyMuPDF is faster and simpler for general text extraction.
 
 
 
-\- How to structure a FastAPI backend
-
-\- How to handle file uploads
-
-\- How to validate uploaded documents
-
-\- How to extract text from PDF files
-
-\- How to expose and test endpoints through Swagger
+## What I Learned
 
 
 
-\## Interview Explanation
+- How to structure a FastAPI backend
+
+- How to handle file uploads
+
+- How to validate uploaded documents
+
+- How to extract text from PDF files
+
+- How to expose and test endpoints through Swagger
+
+
+
+## Interview Explanation
 
 
 
@@ -98,7 +98,7 @@ I built the backend foundation using FastAPI and separated routes, services, and
 
 
 
-\## Status
+## Status
 
 
 

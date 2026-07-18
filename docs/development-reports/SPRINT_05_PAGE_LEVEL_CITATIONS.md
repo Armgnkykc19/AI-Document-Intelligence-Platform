@@ -1,38 +1,37 @@
-\# Sprint 05 — Page-Level Citations
+# Sprint 05 — Page-Level Citations
 
 
 
-\## Goal
-
+## Goal
 
 
 Improve RAG answer transparency by connecting retrieved text chunks to their original PDF page numbers.
 
 
 
-\## Implemented Features
+## Implemented Features
 
 
 
-\- Page-aware PDF extraction
+- Page-aware PDF extraction
 
-\- Per-page text preservation
+- Per-page text preservation
 
-\- Page-based chunk generation
+- Page-based chunk generation
 
-\- Chunk metadata support
+- Chunk metadata support
 
-\- FAISS persistence with chunk metadata
+- FAISS persistence with chunk metadata
 
-\- Page numbers in retrieval responses
+- Page numbers in retrieval responses
 
-\- Page numbers in RAG answer sources
+- Page numbers in RAG answer sources
 
-\- Backward-compatible loading for older persisted indexes
+- Backward-compatible loading for older persisted indexes
 
 
 
-\## Architecture
+## Architecture
 
 
 
@@ -56,7 +55,7 @@ PDF
 
 
 
-\## Citation Structure
+## Citation Structure
 
 
 
@@ -64,19 +63,19 @@ Each retrieved source now contains:
 
 
 
-\- rank
+- rank
 
-\- chunk\_index
+- chunk\_index
 
-\- page\_number
+- page\_number
 
-\- distance
+- distance
 
-\- preview
+- preview
 
 
 
-\## Why Page-Level Citations Matter
+## Why Page-Level Citations Matter
 
 
 
@@ -88,23 +87,23 @@ They also prepare the platform for future features such as:
 
 
 
-\- PDF page navigation
+- PDF page navigation
 
-\- source highlighting
+- source highlighting
 
-\- citation links
+- citation links
 
-\- answer verification
+- answer verification
 
-\- evidence panels
-
-
-
-\## Technical Decisions
+- evidence panels
 
 
 
-\### Why preserve page boundaries before chunking?
+## Technical Decisions
+
+
+
+### Why preserve page boundaries before chunking?
 
 
 
@@ -112,7 +111,7 @@ Chunking the full document text would lose the relationship between a chunk and 
 
 
 
-\### Why store chunk metadata separately?
+### Why store chunk metadata separately?
 
 
 
@@ -120,7 +119,7 @@ FAISS stores vectors but does not manage application-level metadata. Chunk metad
 
 
 
-\## Backward Compatibility
+## Backward Compatibility
 
 
 
@@ -128,23 +127,23 @@ Older FAISS indexes without page metadata can still be loaded. Their `page\_numb
 
 
 
-\## What I Learned
+## What I Learned
 
 
 
-\- Page-aware document parsing
+- Page-aware document parsing
 
-\- Metadata preservation through a RAG pipeline
+- Metadata preservation through a RAG pipeline
 
-\- Citation-oriented retrieval design
+- Citation-oriented retrieval design
 
-\- Backward-compatible storage evolution
+- Backward-compatible storage evolution
 
-\- Separation between vectors, text, and metadata
+- Separation between vectors, text, and metadata
 
 
 
-\## Interview Explanation
+## Interview Explanation
 
 
 
@@ -152,23 +151,23 @@ I extended the RAG pipeline to preserve PDF page boundaries before chunking. Eac
 
 
 
-\## Current Limitations
+## Current Limitations
 
 
 
-\- Citations identify pages but not exact bounding boxes
+- Citations identify pages but not exact bounding boxes
 
-\- No highlighted text in a PDF viewer
+- No highlighted text in a PDF viewer
 
-\- No sentence-level citation mapping
+- No sentence-level citation mapping
 
-\- Retrieval confidence is still represented using raw L2 distance
+- Retrieval confidence is still represented using raw L2 distance
 
-\- Older indexes may return null page numbers
+- Older indexes may return null page numbers
 
 
 
-\## Status
+## Status
 
 
 

@@ -1,8 +1,8 @@
-\# Sprint 03 — Persistent Document Sessions
+# Sprint 03 — Persistent Document Sessions
 
 
 
-\## Goal
+## Goal
 
 
 
@@ -20,15 +20,15 @@ storing FAISS indexes on disk and automatically restoring them whenever needed.
 
 
 
-\---
+---
 
 
 
-\# Features Implemented
+# Features Implemented
 
 
 
-\## 1. Document Session Manager
+## 1. Document Session Manager
 
 
 
@@ -40,13 +40,13 @@ Responsibilities:
 
 
 
-\- Generate unique document IDs
+- Generate unique document IDs
 
-\- Store active document sessions in memory
+- Store active document sessions in memory
 
-\- Retrieve existing sessions
+- Retrieve existing sessions
 
-\- Restore previously saved sessions
+- Restore previously saved sessions
 
 
 
@@ -54,11 +54,11 @@ This service acts as the session manager for indexed documents.
 
 
 
-\---
+---
 
 
 
-\## 2. Persistent FAISS Storage
+## 2. Persistent FAISS Storage
 
 
 
@@ -92,17 +92,17 @@ The JSON file stores:
 
 
 
-\- document metadata
+- document metadata
 
-\- text chunks
-
-
-
-\---
+- text chunks
 
 
 
-\## 3. Automatic Session Restoration
+---
+
+
+
+## 3. Automatic Session Restoration
 
 
 
@@ -110,11 +110,11 @@ When a question arrives:
 
 
 
-1\. Check whether the document exists in memory.
+1. Check whether the document exists in memory.
 
 
 
-2\. If yes:
+2. If yes:
 
 
 
@@ -122,7 +122,7 @@ When a question arrives:
 
 
 
-3\. Otherwise:
+3. Otherwise:
 
 
 
@@ -146,11 +146,11 @@ The user does not need to upload the document again after restarting the API.
 
 
 
-\---
+---
 
 
 
-\## 4. Improved Index Endpoint
+## 4. Improved Index Endpoint
 
 
 
@@ -158,11 +158,11 @@ The `/documents/index` endpoint now returns:
 
 
 
-\- document\_id
+- document\_id
 
-\- FAISS storage path
+- FAISS storage path
 
-\- metadata storage path
+- metadata storage path
 
 
 
@@ -182,11 +182,11 @@ Example:
 
 
 
-\---
+---
 
 
 
-\# Architecture Evolution
+# Architecture Evolution
 
 
 
@@ -230,7 +230,7 @@ Question Answering
 
 
 
-\---
+---
 
 
 
@@ -298,33 +298,33 @@ Question Answering
 
 
 
-\---
+---
 
 
 
-\# Technologies Used
+# Technologies Used
 
 
 
-\- FAISS
+- FAISS
 
-\- Sentence Transformers
+- Sentence Transformers
 
-\- FastAPI
+- FastAPI
 
-\- UUID
+- UUID
 
-\- JSON
+- JSON
 
-\- Local File Storage
-
-
-
-\---
+- Local File Storage
 
 
 
-\# Why This Matters
+---
+
+
+
+# Why This Matters
 
 
 
@@ -336,7 +336,7 @@ Previously:
 
 
 
-\- Restart = all indexed documents lost.
+- Restart = all indexed documents lost.
 
 
 
@@ -344,13 +344,13 @@ Now:
 
 
 
-\- Documents survive server restarts.
+- Documents survive server restarts.
 
-\- Existing document IDs remain usable.
+- Existing document IDs remain usable.
 
-\- Users avoid repeated embedding generation.
+- Users avoid repeated embedding generation.
 
-\- Retrieval becomes significantly more practical.
+- Retrieval becomes significantly more practical.
 
 
 
@@ -358,11 +358,11 @@ This persistence layer also prepares the project for future database integration
 
 
 
-\---
+---
 
 
 
-\# Lessons Learned
+# Lessons Learned
 
 
 
@@ -370,23 +370,23 @@ During this sprint we learned:
 
 
 
-\- How FAISS indexes can be serialized.
+- How FAISS indexes can be serialized.
 
-\- How vector stores can be restored after application restart.
+- How vector stores can be restored after application restart.
 
-\- How session management works in backend systems.
+- How session management works in backend systems.
 
-\- The difference between transient memory and persistent storage.
+- The difference between transient memory and persistent storage.
 
-\- How retrieval systems are structured before introducing databases such as SQLite or PostgreSQL.
-
-
-
-\---
+- How retrieval systems are structured before introducing databases such as SQLite or PostgreSQL.
 
 
 
-\# Next Sprint
+---
+
+
+
+# Next Sprint
 
 
 
@@ -398,13 +398,13 @@ Planned improvements include:
 
 
 
-\- SQLite integration
+- SQLite integration
 
-\- Document history
+- Document history
 
-\- Multiple uploaded documents
+- Multiple uploaded documents
 
-\- Metadata search
+- Metadata search
 
-\- Better document lifecycle management
+- Better document lifecycle management
 

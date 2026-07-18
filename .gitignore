@@ -4,6 +4,7 @@
 __pycache__/
 *.py[cod]
 *.pyo
+*.egg-info/
 
 # ==========================
 # Virtual Environment
@@ -35,6 +36,8 @@ Thumbs.db
 # ==========================
 .pytest_cache/
 .mypy_cache/
+.ruff_cache/
+.pyright/
 
 # ==========================
 # Logs
@@ -51,6 +54,7 @@ build/
 # Coverage
 # ==========================
 .coverage
+coverage.xml
 htmlcov/
 
 # ==========================
