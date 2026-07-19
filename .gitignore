@@ -5,6 +5,7 @@ __pycache__/
 *.py[cod]
 *.pyo
 *.egg-info/
+__pypackages__/
 
 # ==========================
 # Virtual Environment
@@ -24,11 +25,13 @@ backend/venv/
 # ==========================
 .idea/
 .vscode/
+*.iml
 
 # ==========================
 # Operating System
 # ==========================
 .DS_Store
+.AppleDouble
 Thumbs.db
 
 # ==========================
@@ -38,6 +41,7 @@ Thumbs.db
 .mypy_cache/
 .ruff_cache/
 .pyright/
+.history/
 
 # ==========================
 # Logs
@@ -54,6 +58,7 @@ build/
 # Coverage
 # ==========================
 .coverage
+.coverage.*
 coverage.xml
 htmlcov/
 

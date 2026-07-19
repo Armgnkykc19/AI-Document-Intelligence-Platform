@@ -14,7 +14,7 @@ The platform allows users to upload and index PDF documents once, then ask unlim
 
 
 
-The backend RAG infrastructure is currently functional and includes:
+The backend currently provides the following capabilities:
 
 
 
@@ -36,7 +36,7 @@ The backend RAG infrastructure is currently functional and includes:
 
 - document metadata persistence,
 
-- unified FastAPI endpoints.
+- unified FastAPI endpoints,
 
 - automated unit testing,
 
@@ -44,10 +44,17 @@ The backend RAG infrastructure is currently functional and includes:
 
 - mock-based AI service testing,
 
-- coverage reporting.
+- coverage reporting,
 
-The current implementation represents the core backend product. Future sprints will focus on production hardening, deployment, observability, frontend development, authentication, and advanced retrieval features.
+- centralized logging,
 
+- request tracing,
+
+- global exception handling,
+
+- warning-free test execution.
+
+The current implementation represents a comprehensively tested backend foundation with initial production-readiness improvements. Future work will focus on deployment, continuous integration, health monitoring, frontend development, authentication, and advanced retrieval features.
 
 
 ## Core Features
@@ -98,6 +105,21 @@ The current implementation represents the core backend product. Future sprints w
 
 - Experimental Cross-Encoder reranking support
 
+- FastAPI lifespan-based application lifecycle
+
+- Centralized logging configuration
+
+- Request logging and duration measurement
+
+- Request ID generation and propagation
+
+- Global unhandled exception handling
+
+- Structured internal server error responses
+
+- Separate production and development dependency files
+
+- Warning-free automated test execution
 
 
 ## Technology Stack
@@ -166,9 +188,16 @@ The current implementation represents the core backend product. Future sprints w
 ### Testing
 
 - Pytest
+
+- pytest-asyncio
+
 - pytest-cov
+
 - unittest.mock
+
 - FastAPI TestClient
+
+- Modernized HTTP client testing infrastructure
 
 
 
@@ -410,7 +439,7 @@ The endpoint supports both one document and multiple documents.
 
 
 
-\### Multi-Document Request
+### Multi-Document Request
 
 
 
@@ -1014,6 +1043,10 @@ AI-Document-Intelligence-Platform/
 
 │   │   ├── config/
 
+│   │   ├── core/
+
+│   │   ├── middleware/
+
 │   │   ├── models/
 
 │   │   ├── routes/
@@ -1024,7 +1057,13 @@ AI-Document-Intelligence-Platform/
 
 │   ├── storage/
 
-│   └── requirements.txt
+│   ├── tests/
+
+│   ├── pytest.ini
+
+│   ├── requirements.txt
+
+│   └── requirements-dev.txt
 
 └── docs/
 
@@ -1072,11 +1111,21 @@ venv\\Scripts\\activate
 
 
 
-### 5. Install dependencies
+### 5. Install Dependencies
 
+For production runtime dependencies:
 
-
+```bash
 pip install -r requirements.txt
+```
+
+For local development and testing (recommended):
+
+```bash
+pip install -r requirements-dev.txt
+```
+
+The `requirements-dev.txt` file automatically includes all production dependencies in addition to the testing and development tools.
 
 
 
@@ -1226,6 +1275,7 @@ Current reports include:
 
 - Sprint 10 – Complete Backend Test Coverage
 
+- Sprint 11 – Production Readiness Foundation
 
 ## Current Backend Workflow
 
@@ -1263,7 +1313,7 @@ A typical user flow is:
 
 - Conversation memory is not currently supported.
 
-- The backend currently has a comprehensive automated testing suite consisting of 272 automated tests with 100% statement coverage. Future testing efforts will focus on API contract testing, performance testing, end-to-end scenarios, and continuous integration.
+- API contract testing, performance and load testing, end-to-end testing, and continuous integration have not yet been implemented.
 
 - Gemini availability depends on external network and DNS reliability.
 
@@ -1273,19 +1323,15 @@ A typical user flow is:
 
 Potential future improvements include:
 
-- FastAPI lifespan migration,
+- API contract testing,
 
-- Modern httpx testing migration,
-
-- API contract tests,
+- performance and load testing,
 
 - Continuous Integration (GitHub Actions),
 
-- structured logging,
+- health and readiness endpoints,
 
 - retrieval and generation latency metrics,
-
-- request identifiers,
 
 - Docker and Docker Compose,
 
@@ -1314,7 +1360,6 @@ Potential future improvements include:
 - frontend development,
 
 - production deployment.
-
 
 
 ## Development Approach
@@ -1362,15 +1407,15 @@ The backend now includes:
 
 ### Testing Summary
 
-| Metric | Result |
-|---------|--------|
-| Total Automated Tests | **272** |
-| Unit Tests | **264** |
-| Integration Tests | **8** |
-| Test Status | **272 Passed** |
-| Statement Coverage | **100%** |
+| Metric | Result          |
+|---------|-----------------|
+| Total Automated Tests | **272**         |
+| Unit Tests | **264**         |
+| Integration Tests | **8**           |
+| Test Status | **272 Passed**  |
+| Statement Coverage | **100%**        |
 | Mock-Based Testing | **Implemented** |
-| Coverage Reporting | **Enabled** |
+| Coverage Reporting | **Enabled**     |
 
 ### Coverage Highlights
 
@@ -1394,9 +1439,9 @@ The backend now includes:
 | Text Chunk Service | **100%** |
 | Vector Store Service | **100%** |
 
-The backend test suite now consists of **272 automated tests** with **100% statement coverage** across all backend modules included in the coverage scope.
+At the end of Sprint 10, the backend test suite consisted of **272 automated tests** with **100% statement coverage** across all backend modules included in the coverage scope.
 
-The suite combines:
+The suite combined:
 
 - comprehensive unit testing,
 - integration testing,
@@ -1416,3 +1461,56 @@ This testing strategy provides a reliable safety net for future development and 
 - Added regression tests covering retrieval, indexing, AI integration, document management, and error handling.
 - Verified the complete backend through both unit and integration testing.
 - Eliminated duplicated test utilities by introducing shared pytest fixtures.
+
+
+## Sprint 11 Update
+
+### Production Readiness
+
+Sprint 11 focused on improving the backend's production readiness without introducing new end-user functionality.
+
+The primary objective was to modernize the application lifecycle, improve observability, strengthen error handling, and prepare the project for future deployment and operational monitoring.
+
+### Infrastructure Improvements
+
+Sprint 11 introduced several architectural improvements across the backend:
+
+- FastAPI Lifespan API replaced the deprecated startup event mechanism.
+- Centralized logging configuration was introduced across the application.
+- Request logging middleware was implemented for every incoming HTTP request.
+- Automatic Request ID generation and propagation were added.
+- Request duration measurement and response logging were implemented.
+- A global exception handler now captures unexpected server errors.
+- Internal server error responses now include request metadata for easier debugging.
+- Production and development dependencies were separated into dedicated requirement files.
+- The testing infrastructure was modernized to eliminate framework deprecation warnings.
+
+### Testing Summary
+
+| Metric | Result |
+|---------|--------|
+| Total Automated Tests | **283** |
+| Test Status | **283 Passed** |
+| Statement Coverage | **100%** |
+| Warning-Free Test Execution | **Yes** |
+| Centralized Logging | **Implemented** |
+| Request Logging Middleware | **Implemented** |
+| Global Exception Handler | **Implemented** |
+| Application Lifecycle Modernization | **Completed** |
+
+The backend test suite now consists of **283 automated tests** with **100% statement coverage** across all backend modules included in the coverage scope.
+
+All automated tests execute successfully without framework deprecation warnings.
+
+### Sprint 11 Achievements
+
+- Migrated the application lifecycle to the FastAPI Lifespan API.
+- Added centralized logging configuration.
+- Implemented request logging middleware.
+- Added automatic Request ID generation and propagation.
+- Added request duration measurement.
+- Implemented a global exception handler for unexpected server errors.
+- Standardized internal server error responses.
+- Separated production and development dependencies.
+- Modernized the testing infrastructure to ensure compatibility with current FastAPI, Starlette, and HTTP client versions.
+- Achieved **283 passing automated tests** with **100% statement coverage**.
