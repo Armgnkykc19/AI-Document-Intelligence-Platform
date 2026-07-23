@@ -128,3 +128,17 @@ class DatabaseService:
 
         return dict(row) if row else None
 
+
+    @classmethod
+    def is_database_available(cls) -> bool:
+        """
+        Check whether the database can be reached and queried successfully.
+        """
+        try:
+            with cls.get_connection() as connection:
+                connection.execute("SELECT 1").fetchone()
+
+            return True
+
+        except sqlite3.Error:
+            return False

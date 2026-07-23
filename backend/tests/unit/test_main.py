@@ -19,18 +19,19 @@ def test_root_endpoint():
     assert response.headers["X-Request-ID"]
 
 
-def test_lifespan_initializes_database(monkeypatch):
+def test_lifespan_runs_startup_validation(monkeypatch):
     called = {}
 
     monkeypatch.setattr(
-        main_module.DatabaseService,
-        "initialize_database",
-        lambda: called.setdefault("initialized", True),
+        main_module,
+        "validate_startup",
+        lambda: called.setdefault("validated", True),
     )
 
     with TestClient(main_module.app):
         pass
 
-    assert called["initialized"] is True
-
+    assert called == {
+        "validated": True,
+    }
 
