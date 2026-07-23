@@ -5,6 +5,7 @@ from typing import Optional
 import faiss
 import numpy as np
 
+from app.core.settings import VECTOR_INDEX_DIR
 from app.services.embedding_service import EmbeddingService
 
 
@@ -183,9 +184,7 @@ class VectorStoreService:
         self,
         document_id: str,
         metadata: dict,
-        storage_dir: str = (
-            "storage/vector_indexes"
-        )
+        storage_dir: Path | str = VECTOR_INDEX_DIR
     ) -> dict:
         storage_path = Path(
             storage_dir
@@ -253,9 +252,7 @@ class VectorStoreService:
     def load_from_disk(
         cls,
         document_id: str,
-        storage_dir: str = (
-            "storage/vector_indexes"
-        )
+        storage_dir: Path | str = VECTOR_INDEX_DIR
     ):
         storage_path = Path(
             storage_dir

@@ -79,3 +79,24 @@ backend/storage/database/*.db
 # ==========================
 backend/evaluation/results/*
 !backend/evaluation/results/.gitkeep
+
+# ==========================
+# FAISS Index Files
+# ==========================
+*.faiss
+
+# ==========================
+# Jupyter
+# ==========================
+.ipynb_checkpoints/
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.temp
+
+# ==========================
+# Python Packaging
+# ==========================
+*.egg

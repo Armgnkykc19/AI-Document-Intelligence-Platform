@@ -14,8 +14,7 @@ The platform allows users to upload and index PDF documents once, then ask unlim
 
 
 
-The backend currently provides the following capabilities:
-
+The backend currently provides a comprehensively tested and operationally prepared document intelligence foundation with the following capabilities:
 
 
 - persistent PDF indexing,
@@ -52,9 +51,15 @@ The backend currently provides the following capabilities:
 
 - global exception handling,
 
-- warning-free test execution.
+- warning-free test execution,
 
-The current implementation represents a comprehensively tested backend foundation with initial production-readiness improvements. Future work will focus on deployment, continuous integration, health monitoring, frontend development, authentication, and advanced retrieval features.
+- startup dependency validation,
+
+- centralized application filesystem configuration,
+
+- database and vector storage readiness validation.
+
+The current implementation combines multilingual retrieval, persistent document storage, centralized configuration, startup validation, and comprehensive automated testing. Future work will continue with deployment infrastructure, continuous integration, operational health monitoring, security, and frontend development.
 
 
 ## Core Features
@@ -120,6 +125,10 @@ The current implementation represents a comprehensively tested backend foundatio
 - Separate production and development dependency files
 
 - Warning-free automated test execution
+
+- Startup validation for critical operational dependencies
+
+- Centralized filesystem configuration for database and vector index storage
 
 
 ## Technology Stack
@@ -1031,87 +1040,73 @@ Tests embedding generation, dimension, and vector norm.
 
 ## Project Structure
 
-
-
+```text
 AI-Document-Intelligence-Platform/
-
 ├── README.md
-
 ├── backend/
-
 │   ├── app/
-
 │   │   ├── config/
-
 │   │   ├── core/
-
+│   │   │   ├── logging_config.py
+│   │   │   ├── settings.py
+│   │   │   └── startup_validation.py
 │   │   ├── middleware/
-
 │   │   ├── models/
-
 │   │   ├── routes/
-
 │   │   └── services/
-
 │   ├── evaluation/
-
 │   ├── storage/
-
+│   │   ├── database/
+│   │   └── vector_indexes/
 │   ├── tests/
-
 │   ├── pytest.ini
-
 │   ├── requirements.txt
-
 │   └── requirements-dev.txt
-
 └── docs/
-
-&#x20;   └── development-reports/
+    └── development-reports/
+```
 
 
 
 ## Installation
 
-
-
 ### 1. Clone the repository
 
-
-
+```bash
 git clone <repository-url>
+```
 
-
-
+```bash
 cd AI-Document-Intelligence-Platform
+```
 
-
+---
 
 ### 2. Enter the backend directory
 
-
-
+```bash
 cd backend
+```
 
-
+---
 
 ### 3. Create a virtual environment
 
-
-
+```bash
 python -m venv venv
+```
 
+---
 
+### 4. Activate the virtual environment (Windows)
 
-### 4. Activate the virtual environment on Windows
+```bash
+venv\Scripts\activate
+```
 
+---
 
-
-venv\\Scripts\\activate
-
-
-
-### 5. Install Dependencies
+### 5. Install dependencies
 
 For production runtime dependencies:
 
@@ -1125,45 +1120,58 @@ For local development and testing (recommended):
 pip install -r requirements-dev.txt
 ```
 
-The `requirements-dev.txt` file automatically includes all production dependencies in addition to the testing and development tools.
+`requirements-dev.txt` automatically installs all production dependencies together with the testing and development tools.
 
-
+---
 
 ### 6. Configure environment variables
 
-
-
-Create a .env file inside the backend directory.
-
-
+Create a `.env` file inside the `backend` directory.
 
 Example:
 
+```env
+GEMINI_API_KEY=your_api_key
+GEMINI_MODEL=your_model_name
+```
 
+Do **not** commit the `.env` file.
 
-GEMINI\_API\_KEY=your\_api\_key
+---
 
-GEMINI\_MODEL=your\_model\_name
+### 7. Application Storage
 
+Application data is stored automatically under:
 
+```text
+backend/storage/
+├── database/
+└── vector_indexes/
+```
 
-Do not commit the .env file.
+Filesystem paths are centrally managed through:
 
+```text
+backend/app/core/settings.py
+```
 
+The required storage directories are created automatically when needed.
 
-### 7. Start the API
+---
 
+### 8. Start the API
 
-
+```bash
 uvicorn app.main:app --reload
+```
 
+---
 
+### 9. Open Swagger UI
 
-### 8. Open Swagger
-
-
-
+```
 http://127.0.0.1:8000/docs
+```
 
 
 
@@ -1276,6 +1284,8 @@ Current reports include:
 - Sprint 10 – Complete Backend Test Coverage
 
 - Sprint 11 – Production Readiness Foundation
+
+- Sprint 12 – Operational Readiness and Configuration Centralization
 
 ## Current Backend Workflow
 
@@ -1514,3 +1524,84 @@ All automated tests execute successfully without framework deprecation warnings.
 - Separated production and development dependencies.
 - Modernized the testing infrastructure to ensure compatibility with current FastAPI, Starlette, and HTTP client versions.
 - Achieved **283 passing automated tests** with **100% statement coverage**.
+
+## Sprint 12 Update
+
+### Operational Readiness and Configuration Centralization
+
+Sprint 12 focused on improving application startup reliability and centralizing filesystem-related configuration without changing existing storage behavior.
+
+The primary objective was to detect critical operational problems during application startup and eliminate duplicated database and vector index paths across backend services.
+
+### Startup Validation
+
+Sprint 12 introduced startup validation for critical application dependencies.
+
+The validation process now checks:
+
+- Gemini API configuration
+- SQLite database availability
+- Database storage directory readiness
+- Vector index storage directory readiness
+
+Critical configuration and storage problems are detected during application startup instead of appearing later during request processing.
+
+### Centralized Application Settings
+
+A dedicated application settings module was introduced at:
+
+```text
+backend/app/core/settings.py
+```
+
+The module centralizes filesystem-related application configuration:
+
+- BACKEND_DIR
+- STORAGE_DIR
+- DATABASE_DIR
+- DATABASE_PATH
+- VECTOR_INDEX_DIR
+
+API keys, secrets, and environment-specific credentials remain managed separately through environment variables and ConfigService.
+
+### Service Refactoring
+
+The following services were migrated to centralized filesystem configuration:
+
+- DatabaseService
+- VectorStoreService
+
+The refactoring removed duplicated hardcoded storage paths while preserving the existing runtime locations:
+
+```text 
+backend/storage/database/
+backend/storage/vector_indexes/
+```
+
+VectorStoreService continues to support custom storage directories when explicitly provided.
+
+### Testing Summary
+| Metric | Result |
+|--------|--------|
+| Total Automated Tests | **294** |
+| Test Status | **294 Passed** |
+| Startup Validation | **Implemented** |
+| Centralized Application Settings | **Implemented** |
+| Database Path Migration | **Completed** |
+| Vector Storage Path Migration | **Completed** |
+| Existing Storage Behavior | **Preserved** |
+
+The complete backend test suite passed successfully after the configuration and storage refactoring.
+
+### Sprint 12 Achievements
+
+- Added startup validation for critical operational dependencies.
+- Introduced centralized application filesystem configuration.
+- Added centralized database and vector index paths.
+- Removed duplicated hardcoded storage paths from backend services.
+- Migrated `DatabaseService` to use `DATABASE_PATH`.
+- Migrated `VectorStoreService` to use `VECTOR_INDEX_DIR`.
+- Preserved support for explicitly supplied custom vector storage paths.
+- Preserved the existing `backend/storage/` runtime structure.
+- Updated settings and service tests for the new configuration architecture.
+- Verified the complete backend with **294 passing automated tests**.

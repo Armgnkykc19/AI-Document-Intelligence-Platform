@@ -1,10 +1,10 @@
 import sqlite3
-from pathlib import Path
+from app.core.settings import DATABASE_PATH as SETTINGS_DATABASE_PATH
 from typing import Optional
 
 
 class DatabaseService:
-    DATABASE_PATH = Path("storage/database/documents.db")
+    DATABASE_PATH = SETTINGS_DATABASE_PATH
 
     @classmethod
     def get_connection(cls) -> sqlite3.Connection:
