@@ -4,8 +4,10 @@
 __pycache__/
 *.py[cod]
 *.pyo
+*.egg
 *.egg-info/
 __pypackages__/
+.python-version
 
 # ==========================
 # Virtual Environment
@@ -73,6 +75,10 @@ backend/storage/vector_indexes/*
 # ==========================
 backend/storage/database/*.db
 !backend/storage/database/.gitkeep
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
 
 # ==========================
 # Retrieval Evaluation Outputs
@@ -97,11 +103,11 @@ backend/evaluation/results/*
 *.temp
 
 # ==========================
-# Python Packaging
-# ==========================
-*.egg
-
-# ==========================
 # Accidental Root Storage
 # ==========================
 /storage/
+
+# ==========================
+# Tooling
+# ==========================
+.cache/

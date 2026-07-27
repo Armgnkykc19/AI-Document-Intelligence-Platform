@@ -6,7 +6,17 @@ from fastapi import (
     UploadFile,
 )
 
-from app.models.document_models import DocumentQuestionRequest
+from app.models.document_models import (
+    AskDocumentsResponse,
+    DocumentDeleteResponse,
+    DocumentListResponse,
+    DocumentQuestionRequest,
+    DocumentResponse,
+    ErrorResponse,
+    IndexDocumentResponse,
+    RetrieveDocumentResponse,
+)
+
 from app.services.document_service import (
     CitationValidationError,
     analyze_uploaded_pdf,
@@ -245,7 +255,16 @@ async def test_embedding(
         ) from error
 
 
-@router.post("/index")
+@router.post(
+    "/index",
+    response_model=IndexDocumentResponse,
+    responses={
+        400: {
+            "model": ErrorResponse,
+            "description": "Invalid document.",
+        },
+    },
+)
 async def index_document(
     file: UploadFile = File(...),
 ):
@@ -295,7 +314,16 @@ async def index_document(
         ) from error
 
 
-@router.post("/retrieve")
+@router.post(
+    "/retrieve",
+    response_model=RetrieveDocumentResponse,
+    responses={
+        400: {
+            "description": "Invalid retrieval request.",
+            "model": ErrorResponse,
+        },
+    },
+)
 async def retrieve_document(
     file: UploadFile = File(...),
     question: str = Form(...),
@@ -349,7 +377,24 @@ async def retrieve_document(
         ) from error
 
 
-@router.post("/ask")
+@router.post(
+    "/ask",
+    response_model=AskDocumentsResponse,
+    responses={
+        404: {
+            "model": ErrorResponse,
+            "description": "Document not found.",
+        },
+        502: {
+            "model": ErrorResponse,
+            "description": "Citation validation failed.",
+        },
+        503: {
+            "model": ErrorResponse,
+            "description": "AI service unavailable.",
+        },
+    },
+)
 async def ask_documents(
     request: DocumentQuestionRequest,
 ):
@@ -434,14 +479,26 @@ async def ask_documents(
         ) from error
 
 
-@router.get("")
+@router.get(
+    "",
+    response_model=DocumentListResponse,
+)
 def list_documents():
     return {
         "documents": list_indexed_documents(),
     }
 
 
-@router.get("/{document_id}")
+@router.get(
+    "/{document_id}",
+    response_model=DocumentResponse,
+    responses={
+        404: {
+            "description": "Document not found.",
+            "model": ErrorResponse,
+        },
+    },
+)
 def get_document(
     document_id: str,
 ):
@@ -457,7 +514,16 @@ def get_document(
         ) from error
 
 
-@router.delete("/{document_id}")
+@router.delete(
+    "/{document_id}",
+    response_model=DocumentDeleteResponse,
+    responses={
+        404: {
+            "description": "Document not found.",
+            "model": ErrorResponse,
+        },
+    },
+)
 def delete_document(
     document_id: str,
 ):

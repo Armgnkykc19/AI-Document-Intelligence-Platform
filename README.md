@@ -57,14 +57,22 @@ The backend currently provides a comprehensively tested and operationally prepar
 
 - centralized application filesystem configuration,
 
-- database and vector storage readiness validation.
+- database and vector storage readiness validation,
 
-The current implementation combines multilingual retrieval, persistent document storage, centralized configuration, startup validation, and comprehensive automated testing. Future work will continue with deployment infrastructure, continuous integration, operational health monitoring, security, and frontend development.
+- typed API response models,
+
+- OpenAPI specification export,
+
+- API contract verification,
+
+- automated contract testing,
+
+- GitHub Actions continuous integration.
+
+The current implementation combines multilingual retrieval, persistent document storage, centralized configuration, startup validation, and comprehensive automated testing. Future work will continue with deployment infrastructure, operational health monitoring, security, performance testing, and frontend development.
 
 
 ## Core Features
-
-
 
 - PDF file validation and upload handling
 
@@ -130,6 +138,13 @@ The current implementation combines multilingual retrieval, persistent document 
 
 - Centralized filesystem configuration for database and vector index storage
 
+- Typed API response models
+
+- OpenAPI specification generation
+
+- API contract validation
+
+- GitHub Actions continuous integration workflow.
 
 ## Technology Stack
 
@@ -208,15 +223,21 @@ The current implementation combines multilingual retrieval, persistent document 
 
 - Modernized HTTP client testing infrastructure
 
+### Automated Testing
 
+The backend test suite currently includes:
+
+- Unit Tests
+
+- Integration Tests
+
+- OpenAPI Contract Tests
+
+The complete backend test suite currently contains **305 automated tests**, all passing successfully.
 
 ## High-Level Architecture
 
-
-
 The primary workflow is:
-
-
 
 PDF Upload
 
@@ -900,8 +921,7 @@ The selected overall bilingual threshold is:
 
 ## API Endpoints
 
-
-
+The core indexing, retrieval, question-answering, and document-management endpoints expose explicit request and response models through FastAPI.
 ### Document Processing
 
 
@@ -1042,6 +1062,9 @@ Tests embedding generation, dimension, and vector norm.
 
 ```text
 AI-Document-Intelligence-Platform/
+├── .github/
+│   └── workflows/
+│       └── backend-tests.yml
 ├── README.md
 ├── backend/
 │   ├── app/
@@ -1054,7 +1077,13 @@ AI-Document-Intelligence-Platform/
 │   │   ├── models/
 │   │   ├── routes/
 │   │   └── services/
+│   ├── docs/
+│   │   ├── api-contracts.md
+│   │   ├── architecture.md
+│   │   └── openapi.json
 │   ├── evaluation/
+│   ├── scripts/
+│   │   └── export_openapi.py
 │   ├── storage/
 │   │   ├── database/
 │   │   └── vector_indexes/
@@ -1287,6 +1316,8 @@ Current reports include:
 
 - Sprint 12 – Operational Readiness and Configuration Centralization
 
+- Sprint 13 – API Contracts and Continuous Integration
+
 ## Current Backend Workflow
 
 A typical user flow is:
@@ -1323,7 +1354,9 @@ A typical user flow is:
 
 - Conversation memory is not currently supported.
 
-- API contract testing, performance and load testing, end-to-end testing, and continuous integration have not yet been implemented.
+- Performance and load testing have not yet been implemented.
+
+- End-to-end testing has not yet been implemented.
 
 - Gemini availability depends on external network and DNS reliability.
 
@@ -1333,11 +1366,7 @@ A typical user flow is:
 
 Potential future improvements include:
 
-- API contract testing,
-
 - performance and load testing,
-
-- Continuous Integration (GitHub Actions),
 
 - health and readiness endpoints,
 
@@ -1371,30 +1400,29 @@ Potential future improvements include:
 
 - production deployment.
 
+## API Contracts and Continuous Integration
+
+The backend exposes typed request and response models for its core indexing, retrieval, question-answering, and document-management endpoints.
+
+The OpenAPI specification is automatically generated from the FastAPI application and exported as part of the repository documentation.
+
+Dedicated contract tests verify that endpoints, request models, response models, and documented error responses remain compatible across future development.
+
+The GitHub Actions workflow is configured to execute the backend test suite and validate OpenAPI specification generation in a clean environment.
 
 ## Development Approach
 
-
-
 The platform is developed incrementally through documented sprints.
-
-
 
 Each sprint focuses on a specific architectural or product capability.
 
-
-
 Major changes are benchmarked and tested before being accepted into the production configuration.
-
-
 
 This approach makes technical decisions traceable and prevents retrieval components from being adopted solely because they appear theoretically stronger.
 
 
 
 ## License
-
-
 
 A license has not yet been selected.
 
@@ -1605,3 +1633,97 @@ The complete backend test suite passed successfully after the configuration and 
 - Preserved the existing `backend/storage/` runtime structure.
 - Updated settings and service tests for the new configuration architecture.
 - Verified the complete backend with **294 passing automated tests**.
+
+## Sprint 13 Update
+
+### API Contracts and Continuous Integration
+
+Sprint 13 focused on formalizing the backend API contract and introducing automated continuous integration.
+
+The primary objective was to establish explicit response contracts for the core document API, automatically generate the OpenAPI specification, verify API compatibility through dedicated contract tests, and prepare the backend for automated validation in GitHub Actions.
+
+### Typed API Response Models
+
+Sprint 13 introduced explicit response models for the core indexing, retrieval, question-answering, and document-management endpoints.
+Dedicated Pydantic response models were added to define consistent response structures for:
+
+- document indexing,
+- document retrieval,
+- document question answering,
+- document listing,
+- document metadata retrieval,
+- document deletion.
+
+A shared `ErrorResponse` model was also introduced to standardize documented API error responses.
+
+### OpenAPI Contract Verification
+
+The backend now exposes explicit request and response schemas through FastAPI.
+
+A dedicated OpenAPI export script was introduced at:
+
+```text
+backend/scripts/export_openapi.py
+```
+
+The generated specification is exported to:
+
+```text
+backend/docs/openapi.json
+```
+
+The exported schema represents the public API contract and is committed to the repository for version tracking and review.
+
+### API Contract Testing
+
+Sprint 13 introduced dedicated OpenAPI contract tests.
+
+The contract test suite validates:
+
+- endpoint availability,
+- request model references,
+- response model references,
+- documented error responses,
+- exported schema components.
+
+These tests protect the public API against accidental breaking changes during future development.
+
+### Continuous Integration
+
+A GitHub Actions workflow was introduced to automate backend validation.
+
+The workflow currently performs:
+
+- dependency installation,
+- backend test execution,
+- OpenAPI schema generation.
+
+This establishes the foundation for automated backend validation on every supported push and pull request.
+
+### Testing Summary
+
+| Metric | Result |
+|--------|--------|
+| Total Automated Tests | **305** |
+| Test Status | **305 Passed** |
+| Typed Response Models | **Implemented** |
+| OpenAPI Contract Tests | **Implemented** |
+| OpenAPI Specification Export | **Implemented** |
+| GitHub Actions Workflow | **Implemented** |
+
+The complete backend test suite passed successfully after introducing typed API contracts, OpenAPI schema generation, and automated contract verification.
+
+### Sprint 13 Achievements
+
+- Introduced typed response models for the core indexing, retrieval, question-answering, and document-management endpoints.
+- Standardized API responses using dedicated Pydantic response models.
+- Added a shared `ErrorResponse` model for documented API errors.
+- Documented public endpoint responses through FastAPI `response_model` declarations.
+- Expanded the OpenAPI contract test suite to verify endpoint definitions, request models, response models, and documented error responses.
+- Added automated OpenAPI schema export through `backend/scripts/export_openapi.py`.
+- Introduced version-controlled OpenAPI documentation under `backend/docs/openapi.json`.
+- Created dedicated API contract documentation (`api-contracts.md`).
+- Added backend architecture documentation (`architecture.md`).
+- Implemented GitHub Actions continuous integration for automated backend validation.
+- Added automated OpenAPI schema generation to the backend CI workflow.
+- Preserved full backend compatibility with **305 passing automated tests**.
