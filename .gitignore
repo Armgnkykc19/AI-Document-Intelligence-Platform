@@ -10,7 +10,7 @@ __pypackages__/
 .python-version
 
 # ==========================
-# Virtual Environment
+# Virtual Environments
 # ==========================
 venv/
 .venv/
@@ -51,13 +51,13 @@ Thumbs.db
 *.log
 
 # ==========================
-# Build Files
+# Build Artifacts
 # ==========================
-dist/
 build/
+dist/
 
 # ==========================
-# Coverage
+# Coverage Reports
 # ==========================
 .coverage
 .coverage.*
@@ -71,7 +71,7 @@ backend/storage/vector_indexes/*
 !backend/storage/vector_indexes/.gitkeep
 
 # ==========================
-# SQLite Database
+# Runtime Database
 # ==========================
 backend/storage/database/*.db
 !backend/storage/database/.gitkeep
@@ -87,7 +87,7 @@ backend/evaluation/results/*
 !backend/evaluation/results/.gitkeep
 
 # ==========================
-# FAISS Index Files
+# FAISS
 # ==========================
 *.faiss
 
@@ -103,11 +103,17 @@ backend/evaluation/results/*
 *.temp
 
 # ==========================
+# Tool Caches
+# ==========================
+.cache/
+
+# ==========================
+# Hugging Face
+# ==========================
+.huggingface/
+hf_cache/
+
+# ==========================
 # Accidental Root Storage
 # ==========================
 /storage/
-
-# ==========================
-# Tooling
-# ==========================
-.cache/

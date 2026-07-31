@@ -67,7 +67,17 @@ The backend currently provides a comprehensively tested and operationally prepar
 
 - automated contract testing,
 
-- GitHub Actions continuous integration.
+- GitHub Actions continuous integration,
+
+- retrieval evaluation framework,
+
+- retrieval benchmarking,
+
+- standardized retrieval metrics,
+
+- system architecture documentation,
+
+- retrieval evaluation documentation.
 
 The current implementation combines multilingual retrieval, persistent document storage, centralized configuration, startup validation, and comprehensive automated testing. Future work will continue with deployment infrastructure, operational health monitoring, security, performance testing, and frontend development.
 
@@ -144,14 +154,19 @@ The current implementation combines multilingual retrieval, persistent document 
 
 - API contract validation
 
-- GitHub Actions continuous integration workflow.
+- GitHub Actions continuous integration workflow
+
+- Automated retrieval evaluation
+
+- Hit Rate, Recall and MRR benchmarking
+
+- Production retrieval pipeline evaluation
+
+- Retrieval quality benchmarking
 
 ## Technology Stack
 
-
-
 ### Backend
-
 
 
 - Python
@@ -233,7 +248,7 @@ The backend test suite currently includes:
 
 - OpenAPI Contract Tests
 
-The complete backend test suite currently contains **305 automated tests**, all passing successfully.
+The complete backend test suite currently contains **338 automated tests**, all passing successfully.
 
 ## High-Level Architecture
 
@@ -811,111 +826,55 @@ The reranker implementation remains available for future multilingual reranker e
 
 ## Retrieval Evaluation
 
+The project includes an automated retrieval evaluation framework located under:
 
-
-The project includes an automated bilingual retrieval evaluation framework under:
-
-
-
+```text
 backend/evaluation/
+```
 
+The framework evaluates the production retrieval pipeline using a predefined evaluation dataset.
 
+Each query is compared against its expected document(s), allowing retrieval quality to be measured independently from answer generation.
 
-The benchmark currently contains 36 queries:
+Run the evaluation from the backend directory:
 
+```bash
+python -m scripts.evaluate_retrieval
+```
 
+The framework reports:
 
-- 12 English answerable queries
+- Hit Rate @1
+- Hit Rate @3
+- Hit Rate @5
+- Recall @1
+- Recall @3
+- Recall @5
+- Mean Reciprocal Rank (MRR)
 
-- 6 English no-answer queries
+Evaluation results are stored under:
 
-- 12 Turkish answerable queries
-
-- 6 Turkish no-answer queries
-
-
-
-Run the evaluator from the backend directory:
-
-
-
-python evaluation\\retrieval\_evaluator.py
-
-
-
-The evaluator compares:
-
-
-
-- cosine retrieval,
-
-- cosine retrieval with Cross-Encoder reranking.
-
-
-
-Measured metrics include:
-
-
-
-- Hit Rate@5
-
-- Document Hit Rate@5
-
-- Precision@5
-
-- Recall@5
-
-- Mean Reciprocal Rank
-
-- False Positive Document Rate
-
-- Answerable top-1 score distribution
-
-- No-answer top-1 score distribution
-
-- Threshold optimization
-
-- Balanced Accuracy
-
-- False Reject Rate
-
-- False Accept Rate
+```text
+backend/evaluation/results/
+```
 
 
 
 ## Current Retrieval Performance
 
+The current retrieval evaluation achieved:
 
+```text
+Hit Rate @1              : 1.000
+Hit Rate @3              : 1.000
+Hit Rate @5              : 1.000
 
-The bilingual cosine retrieval benchmark achieved:
+Recall @1                : 1.000
+Recall @3                : 1.000
+Recall @5                : 1.000
 
-
-
-Hit Rate@5: 1.000
-
-Document Hit Rate@5: 1.000
-
-Mean Precision@5: 0.358
-
-Mean Recall@5: 0.705
-
-Mean Reciprocal Rank: 0.856
-
-False Positive Document Rate: 0.058
-
-Balanced Accuracy: 0.896
-
-False Reject Rate: 0.125
-
-False Accept Rate: 0.083
-
-
-
-The selected overall bilingual threshold is:
-
-
-
-0.445
+Mean Reciprocal Rank     : 1.000
+```
 
 
 
@@ -1080,9 +1039,13 @@ AI-Document-Intelligence-Platform/
 │   ├── docs/
 │   │   ├── api-contracts.md
 │   │   ├── architecture.md
+│   │   ├── retrieval-evaluation.md
 │   │   └── openapi.json
 │   ├── evaluation/
+│   │   ├── dataset.json
+│   │   └── results/
 │   ├── scripts/
+│   │   ├── evaluate_retrieval.py
 │   │   └── export_openapi.py
 │   ├── storage/
 │   │   ├── database/
@@ -1095,7 +1058,26 @@ AI-Document-Intelligence-Platform/
     └── development-reports/
 ```
 
+## Documentation
 
+Detailed technical documentation is available under:
+
+```text
+backend/docs/
+```
+
+The documentation currently includes:
+
+- `architecture.md` – Overall backend architecture and component interactions.
+- `api-contracts.md` – API request and response contracts.
+- `retrieval-evaluation.md` – Retrieval evaluation framework, metrics, and benchmarking workflow.
+- `openapi.json` – Generated OpenAPI specification.
+
+Detailed sprint reports are available under:
+
+```text
+docs/development-reports/
+```
 
 ## Installation
 
@@ -1318,6 +1300,8 @@ Current reports include:
 
 - Sprint 13 – API Contracts and Continuous Integration
 
+- Sprint 14 – Retrieval Evaluation and System Documentation
+
 ## Current Backend Workflow
 
 A typical user flow is:
@@ -1408,7 +1392,7 @@ The OpenAPI specification is automatically generated from the FastAPI applicatio
 
 Dedicated contract tests verify that endpoints, request models, response models, and documented error responses remain compatible across future development.
 
-The GitHub Actions workflow is configured to execute the backend test suite and validate OpenAPI specification generation in a clean environment.
+The GitHub Actions workflow executes the backend test suite, retrieval evaluation, and OpenAPI specification generation in a clean environment.
 
 ## Development Approach
 
@@ -1727,3 +1711,50 @@ The complete backend test suite passed successfully after introducing typed API 
 - Implemented GitHub Actions continuous integration for automated backend validation.
 - Added automated OpenAPI schema generation to the backend CI workflow.
 - Preserved full backend compatibility with **305 passing automated tests**.
+
+## Sprint 14 Update
+
+### Retrieval Evaluation and System Documentation
+
+Sprint 14 introduced a dedicated retrieval evaluation framework for measuring retrieval quality independently from answer generation while expanding the project's technical documentation.
+
+### Retrieval Evaluation
+
+Sprint 14 introduced an automated retrieval evaluation framework that benchmarks the production retrieval pipeline using a predefined evaluation dataset.
+
+The framework reports:
+
+- Hit Rate @1, @3 and @5
+- Recall @1, @3 and @5
+- Mean Reciprocal Rank (MRR)
+
+### Documentation
+
+Comprehensive technical documentation was added for:
+
+- backend architecture,
+- API contracts,
+- retrieval evaluation.
+
+### Testing Summary
+
+| Metric | Result |
+|--------|--------|
+| Total Automated Tests | **338** |
+| Test Status | **338 Passed** |
+| Retrieval Evaluation | **Implemented** |
+| System Documentation | **Expanded** |
+
+The complete backend test suite passed successfully after introducing the retrieval evaluation framework and documentation improvements.
+
+### Sprint 14 Achievements
+
+- Introduced an automated retrieval evaluation framework.
+- Added standardized retrieval metrics.
+- Added a reusable evaluation dataset.
+- Optimized the evaluation pipeline.
+- Added retrieval evaluation documentation.
+- Updated backend architecture documentation.
+- Updated API contract documentation.
+- Verified the complete backend with **338 passing automated tests**.
+- Added `scripts/evaluate_retrieval.py` for automated retrieval benchmarking.
