@@ -4,11 +4,13 @@
 __pycache__/
 *.py[cod]
 *.pyo
+*.egg
 *.egg-info/
 __pypackages__/
+.python-version
 
 # ==========================
-# Virtual Environment
+# Virtual Environments
 # ==========================
 venv/
 .venv/
@@ -49,13 +51,13 @@ Thumbs.db
 *.log
 
 # ==========================
-# Build Files
+# Build Artifacts
 # ==========================
-dist/
 build/
+dist/
 
 # ==========================
-# Coverage
+# Coverage Reports
 # ==========================
 .coverage
 .coverage.*
@@ -69,13 +71,49 @@ backend/storage/vector_indexes/*
 !backend/storage/vector_indexes/.gitkeep
 
 # ==========================
-# SQLite Database
+# Runtime Database
 # ==========================
 backend/storage/database/*.db
 !backend/storage/database/.gitkeep
+*.sqlite3
+*.db-journal
+*.db-wal
+*.db-shm
 
 # ==========================
 # Retrieval Evaluation Outputs
 # ==========================
 backend/evaluation/results/*
 !backend/evaluation/results/.gitkeep
+
+# ==========================
+# FAISS
+# ==========================
+*.faiss
+
+# ==========================
+# Jupyter
+# ==========================
+.ipynb_checkpoints/
+
+# ==========================
+# Temporary Files
+# ==========================
+*.tmp
+*.temp
+
+# ==========================
+# Tool Caches
+# ==========================
+.cache/
+
+# ==========================
+# Hugging Face
+# ==========================
+.huggingface/
+hf_cache/
+
+# ==========================
+# Accidental Root Storage
+# ==========================
+/storage/

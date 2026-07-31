@@ -155,3 +155,29 @@ def test_get_latest_document_returns_none(
     )
 
     assert latest is None
+
+
+def test_is_database_available_returns_true_when_query_succeeds(
+    monkeypatch,
+):
+    class FakeConnection:
+        def __enter__(self):
+            return self
+
+        def __exit__(self, exc_type, exc_value, traceback):
+            return False
+
+        def execute(self, query):
+            assert query == "SELECT 1"
+            return self
+
+        def fetchone(self):
+            return (1,)
+
+    monkeypatch.setattr(
+        DatabaseService,
+        "get_connection",
+        lambda: FakeConnection(),
+    )
+
+    assert DatabaseService.is_database_available() is True

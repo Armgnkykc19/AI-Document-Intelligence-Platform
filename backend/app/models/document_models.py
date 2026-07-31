@@ -71,3 +71,78 @@ class DocumentQuestionRequest(BaseModel):
             )
 
         return cleaned_question
+
+
+class IndexDocumentResponse(BaseModel):
+    document_id: str
+    filename: str
+    page_count: int
+    text_length: int
+    chunk_count: int
+    embedding_dimension: int
+    index_size: int
+    status: str
+    index_path: str
+    metadata_path: str
+
+
+class RetrievedChunkResponse(BaseModel):
+    rank: int
+    chunk_index: int
+    page_number: int | None = None
+    similarity: float
+    distance: float
+    preview: str
+
+
+class RetrieveDocumentResponse(BaseModel):
+    filename: str
+    metric: str
+    retrieved_count: int
+    retrieved_chunks: list[
+        RetrievedChunkResponse
+    ]
+
+
+class DocumentReference(BaseModel):
+    document_id: str
+    filename: str
+
+
+class DocumentSourceResponse(BaseModel):
+    rank: int
+    source_id: str
+    document_id: str
+    filename: str
+    chunk_index: int
+    page_number: int | None = None
+    similarity: float
+    distance: float
+    reranker_score: float | None = None
+    preview: str
+
+
+class AskDocumentsResponse(BaseModel):
+    question: str
+    documents: list[DocumentReference]
+    answer: str
+    citations: list[str]
+    sources: list[DocumentSourceResponse]
+
+
+class ErrorResponse(BaseModel):
+    detail: str
+
+
+class DocumentResponse(BaseModel):
+    document_id: str
+    filename: str
+
+
+class DocumentListResponse(BaseModel):
+    documents: list[DocumentResponse]
+
+
+class DocumentDeleteResponse(BaseModel):
+    document_id: str
+    status: str

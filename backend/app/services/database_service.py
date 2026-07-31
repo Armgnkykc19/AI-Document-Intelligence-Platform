@@ -1,10 +1,10 @@
 import sqlite3
-from pathlib import Path
+from app.core.settings import DATABASE_PATH as SETTINGS_DATABASE_PATH
 from typing import Optional
 
 
 class DatabaseService:
-    DATABASE_PATH = Path("storage/database/documents.db")
+    DATABASE_PATH = SETTINGS_DATABASE_PATH
 
     @classmethod
     def get_connection(cls) -> sqlite3.Connection:
@@ -128,3 +128,17 @@ class DatabaseService:
 
         return dict(row) if row else None
 
+
+    @classmethod
+    def is_database_available(cls) -> bool:
+        """
+        Check whether the database can be reached and queried successfully.
+        """
+        try:
+            with cls.get_connection() as connection:
+                connection.execute("SELECT 1").fetchone()
+
+            return True
+
+        except sqlite3.Error:
+            return False

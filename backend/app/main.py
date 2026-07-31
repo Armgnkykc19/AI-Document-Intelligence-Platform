@@ -7,7 +7,8 @@ from app.core.exception_handlers import unhandled_exception_handler
 from app.core.logging_config import configure_logging, get_logger
 from app.middleware.request_logging import RequestLoggingMiddleware
 from app.routes.document_routes import router as document_router
-from app.services.database_service import DatabaseService
+from app.routes.health_routes import router as health_router
+from app.core.startup_validation import validate_startup
 
 
 logger = get_logger(__name__)
@@ -16,10 +17,9 @@ logger = get_logger(__name__)
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     configure_logging()
-
     logger.info("Application startup")
 
-    DatabaseService.initialize_database()
+    validate_startup()
 
     yield
 
@@ -39,6 +39,7 @@ app.add_exception_handler(
 
 app.add_middleware(RequestLoggingMiddleware)
 
+app.include_router(health_router)
 app.include_router(document_router)
 
 

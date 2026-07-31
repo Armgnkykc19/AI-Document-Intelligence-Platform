@@ -14,8 +14,7 @@ The platform allows users to upload and index PDF documents once, then ask unlim
 
 
 
-The backend currently provides the following capabilities:
-
+The backend currently provides a comprehensively tested and operationally prepared document intelligence foundation with the following capabilities:
 
 
 - persistent PDF indexing,
@@ -52,14 +51,38 @@ The backend currently provides the following capabilities:
 
 - global exception handling,
 
-- warning-free test execution.
+- warning-free test execution,
 
-The current implementation represents a comprehensively tested backend foundation with initial production-readiness improvements. Future work will focus on deployment, continuous integration, health monitoring, frontend development, authentication, and advanced retrieval features.
+- startup dependency validation,
+
+- centralized application filesystem configuration,
+
+- database and vector storage readiness validation,
+
+- typed API response models,
+
+- OpenAPI specification export,
+
+- API contract verification,
+
+- automated contract testing,
+
+- GitHub Actions continuous integration,
+
+- retrieval evaluation framework,
+
+- retrieval benchmarking,
+
+- standardized retrieval metrics,
+
+- system architecture documentation,
+
+- retrieval evaluation documentation.
+
+The current implementation combines multilingual retrieval, persistent document storage, centralized configuration, startup validation, and comprehensive automated testing. Future work will continue with deployment infrastructure, operational health monitoring, security, performance testing, and frontend development.
 
 
 ## Core Features
-
-
 
 - PDF file validation and upload handling
 
@@ -121,13 +144,29 @@ The current implementation represents a comprehensively tested backend foundatio
 
 - Warning-free automated test execution
 
+- Startup validation for critical operational dependencies
+
+- Centralized filesystem configuration for database and vector index storage
+
+- Typed API response models
+
+- OpenAPI specification generation
+
+- API contract validation
+
+- GitHub Actions continuous integration workflow
+
+- Automated retrieval evaluation
+
+- Hit Rate, Recall and MRR benchmarking
+
+- Production retrieval pipeline evaluation
+
+- Retrieval quality benchmarking
 
 ## Technology Stack
 
-
-
 ### Backend
-
 
 
 - Python
@@ -199,15 +238,21 @@ The current implementation represents a comprehensively tested backend foundatio
 
 - Modernized HTTP client testing infrastructure
 
+### Automated Testing
 
+The backend test suite currently includes:
+
+- Unit Tests
+
+- Integration Tests
+
+- OpenAPI Contract Tests
+
+The complete backend test suite currently contains **338 automated tests**, all passing successfully.
 
 ## High-Level Architecture
 
-
-
 The primary workflow is:
-
-
 
 PDF Upload
 
@@ -781,118 +826,61 @@ The reranker implementation remains available for future multilingual reranker e
 
 ## Retrieval Evaluation
 
+The project includes an automated retrieval evaluation framework located under:
 
-
-The project includes an automated bilingual retrieval evaluation framework under:
-
-
-
+```text
 backend/evaluation/
+```
 
+The framework evaluates the production retrieval pipeline using a predefined evaluation dataset.
 
+Each query is compared against its expected document(s), allowing retrieval quality to be measured independently from answer generation.
 
-The benchmark currently contains 36 queries:
+Run the evaluation from the backend directory:
 
+```bash
+python -m scripts.evaluate_retrieval
+```
 
+The framework reports:
 
-- 12 English answerable queries
+- Hit Rate @1
+- Hit Rate @3
+- Hit Rate @5
+- Recall @1
+- Recall @3
+- Recall @5
+- Mean Reciprocal Rank (MRR)
 
-- 6 English no-answer queries
+Evaluation results are stored under:
 
-- 12 Turkish answerable queries
-
-- 6 Turkish no-answer queries
-
-
-
-Run the evaluator from the backend directory:
-
-
-
-python evaluation\\retrieval\_evaluator.py
-
-
-
-The evaluator compares:
-
-
-
-- cosine retrieval,
-
-- cosine retrieval with Cross-Encoder reranking.
-
-
-
-Measured metrics include:
-
-
-
-- Hit Rate@5
-
-- Document Hit Rate@5
-
-- Precision@5
-
-- Recall@5
-
-- Mean Reciprocal Rank
-
-- False Positive Document Rate
-
-- Answerable top-1 score distribution
-
-- No-answer top-1 score distribution
-
-- Threshold optimization
-
-- Balanced Accuracy
-
-- False Reject Rate
-
-- False Accept Rate
+```text
+backend/evaluation/results/
+```
 
 
 
 ## Current Retrieval Performance
 
+The current retrieval evaluation achieved:
 
+```text
+Hit Rate @1              : 1.000
+Hit Rate @3              : 1.000
+Hit Rate @5              : 1.000
 
-The bilingual cosine retrieval benchmark achieved:
+Recall @1                : 1.000
+Recall @3                : 1.000
+Recall @5                : 1.000
 
-
-
-Hit Rate@5: 1.000
-
-Document Hit Rate@5: 1.000
-
-Mean Precision@5: 0.358
-
-Mean Recall@5: 0.705
-
-Mean Reciprocal Rank: 0.856
-
-False Positive Document Rate: 0.058
-
-Balanced Accuracy: 0.896
-
-False Reject Rate: 0.125
-
-False Accept Rate: 0.083
-
-
-
-The selected overall bilingual threshold is:
-
-
-
-0.445
+Mean Reciprocal Rank     : 1.000
+```
 
 
 
 ## API Endpoints
 
-
-
+The core indexing, retrieval, question-answering, and document-management endpoints expose explicit request and response models through FastAPI.
 ### Document Processing
 
 
@@ -1031,87 +1019,105 @@ Tests embedding generation, dimension, and vector norm.
 
 ## Project Structure
 
-
-
+```text
 AI-Document-Intelligence-Platform/
-
+├── .github/
+│   └── workflows/
+│       └── backend-tests.yml
 ├── README.md
-
 ├── backend/
-
 │   ├── app/
-
 │   │   ├── config/
-
 │   │   ├── core/
-
+│   │   │   ├── logging_config.py
+│   │   │   ├── settings.py
+│   │   │   └── startup_validation.py
 │   │   ├── middleware/
-
 │   │   ├── models/
-
 │   │   ├── routes/
-
 │   │   └── services/
-
+│   ├── docs/
+│   │   ├── api-contracts.md
+│   │   ├── architecture.md
+│   │   ├── retrieval-evaluation.md
+│   │   └── openapi.json
 │   ├── evaluation/
-
+│   │   ├── dataset.json
+│   │   └── results/
+│   ├── scripts/
+│   │   ├── evaluate_retrieval.py
+│   │   └── export_openapi.py
 │   ├── storage/
-
+│   │   ├── database/
+│   │   └── vector_indexes/
 │   ├── tests/
-
 │   ├── pytest.ini
-
 │   ├── requirements.txt
-
 │   └── requirements-dev.txt
-
 └── docs/
+    └── development-reports/
+```
 
-&#x20;   └── development-reports/
+## Documentation
 
+Detailed technical documentation is available under:
 
+```text
+backend/docs/
+```
+
+The documentation currently includes:
+
+- `architecture.md` – Overall backend architecture and component interactions.
+- `api-contracts.md` – API request and response contracts.
+- `retrieval-evaluation.md` – Retrieval evaluation framework, metrics, and benchmarking workflow.
+- `openapi.json` – Generated OpenAPI specification.
+
+Detailed sprint reports are available under:
+
+```text
+docs/development-reports/
+```
 
 ## Installation
 
-
-
 ### 1. Clone the repository
 
-
-
+```bash
 git clone <repository-url>
+```
 
-
-
+```bash
 cd AI-Document-Intelligence-Platform
+```
 
-
+---
 
 ### 2. Enter the backend directory
 
-
-
+```bash
 cd backend
+```
 
-
+---
 
 ### 3. Create a virtual environment
 
-
-
+```bash
 python -m venv venv
+```
 
+---
 
+### 4. Activate the virtual environment (Windows)
 
-### 4. Activate the virtual environment on Windows
+```bash
+venv\Scripts\activate
+```
 
+---
 
-
-venv\\Scripts\\activate
-
-
-
-### 5. Install Dependencies
+### 5. Install dependencies
 
 For production runtime dependencies:
 
@@ -1125,45 +1131,58 @@ For local development and testing (recommended):
 pip install -r requirements-dev.txt
 ```
 
-The `requirements-dev.txt` file automatically includes all production dependencies in addition to the testing and development tools.
+`requirements-dev.txt` automatically installs all production dependencies together with the testing and development tools.
 
-
+---
 
 ### 6. Configure environment variables
 
-
-
-Create a .env file inside the backend directory.
-
-
+Create a `.env` file inside the `backend` directory.
 
 Example:
 
+```env
+GEMINI_API_KEY=your_api_key
+GEMINI_MODEL=your_model_name
+```
 
+Do **not** commit the `.env` file.
 
-GEMINI\_API\_KEY=your\_api\_key
+---
 
-GEMINI\_MODEL=your\_model\_name
+### 7. Application Storage
 
+Application data is stored automatically under:
 
+```text
+backend/storage/
+├── database/
+└── vector_indexes/
+```
 
-Do not commit the .env file.
+Filesystem paths are centrally managed through:
 
+```text
+backend/app/core/settings.py
+```
 
+The required storage directories are created automatically when needed.
 
-### 7. Start the API
+---
 
+### 8. Start the API
 
-
+```bash
 uvicorn app.main:app --reload
+```
 
+---
 
+### 9. Open Swagger UI
 
-### 8. Open Swagger
-
-
-
+```
 http://127.0.0.1:8000/docs
+```
 
 
 
@@ -1277,6 +1296,12 @@ Current reports include:
 
 - Sprint 11 – Production Readiness Foundation
 
+- Sprint 12 – Operational Readiness and Configuration Centralization
+
+- Sprint 13 – API Contracts and Continuous Integration
+
+- Sprint 14 – Retrieval Evaluation and System Documentation
+
 ## Current Backend Workflow
 
 A typical user flow is:
@@ -1313,7 +1338,9 @@ A typical user flow is:
 
 - Conversation memory is not currently supported.
 
-- API contract testing, performance and load testing, end-to-end testing, and continuous integration have not yet been implemented.
+- Performance and load testing have not yet been implemented.
+
+- End-to-end testing has not yet been implemented.
 
 - Gemini availability depends on external network and DNS reliability.
 
@@ -1323,11 +1350,7 @@ A typical user flow is:
 
 Potential future improvements include:
 
-- API contract testing,
-
 - performance and load testing,
-
-- Continuous Integration (GitHub Actions),
 
 - health and readiness endpoints,
 
@@ -1361,30 +1384,29 @@ Potential future improvements include:
 
 - production deployment.
 
+## API Contracts and Continuous Integration
+
+The backend exposes typed request and response models for its core indexing, retrieval, question-answering, and document-management endpoints.
+
+The OpenAPI specification is automatically generated from the FastAPI application and exported as part of the repository documentation.
+
+Dedicated contract tests verify that endpoints, request models, response models, and documented error responses remain compatible across future development.
+
+The GitHub Actions workflow executes the backend test suite, retrieval evaluation, and OpenAPI specification generation in a clean environment.
 
 ## Development Approach
 
-
-
 The platform is developed incrementally through documented sprints.
-
-
 
 Each sprint focuses on a specific architectural or product capability.
 
-
-
 Major changes are benchmarked and tested before being accepted into the production configuration.
-
-
 
 This approach makes technical decisions traceable and prevents retrieval components from being adopted solely because they appear theoretically stronger.
 
 
 
 ## License
-
-
 
 A license has not yet been selected.
 
@@ -1514,3 +1536,225 @@ All automated tests execute successfully without framework deprecation warnings.
 - Separated production and development dependencies.
 - Modernized the testing infrastructure to ensure compatibility with current FastAPI, Starlette, and HTTP client versions.
 - Achieved **283 passing automated tests** with **100% statement coverage**.
+
+## Sprint 12 Update
+
+### Operational Readiness and Configuration Centralization
+
+Sprint 12 focused on improving application startup reliability and centralizing filesystem-related configuration without changing existing storage behavior.
+
+The primary objective was to detect critical operational problems during application startup and eliminate duplicated database and vector index paths across backend services.
+
+### Startup Validation
+
+Sprint 12 introduced startup validation for critical application dependencies.
+
+The validation process now checks:
+
+- Gemini API configuration
+- SQLite database availability
+- Database storage directory readiness
+- Vector index storage directory readiness
+
+Critical configuration and storage problems are detected during application startup instead of appearing later during request processing.
+
+### Centralized Application Settings
+
+A dedicated application settings module was introduced at:
+
+```text
+backend/app/core/settings.py
+```
+
+The module centralizes filesystem-related application configuration:
+
+- BACKEND_DIR
+- STORAGE_DIR
+- DATABASE_DIR
+- DATABASE_PATH
+- VECTOR_INDEX_DIR
+
+API keys, secrets, and environment-specific credentials remain managed separately through environment variables and ConfigService.
+
+### Service Refactoring
+
+The following services were migrated to centralized filesystem configuration:
+
+- DatabaseService
+- VectorStoreService
+
+The refactoring removed duplicated hardcoded storage paths while preserving the existing runtime locations:
+
+```text 
+backend/storage/database/
+backend/storage/vector_indexes/
+```
+
+VectorStoreService continues to support custom storage directories when explicitly provided.
+
+### Testing Summary
+| Metric | Result |
+|--------|--------|
+| Total Automated Tests | **294** |
+| Test Status | **294 Passed** |
+| Startup Validation | **Implemented** |
+| Centralized Application Settings | **Implemented** |
+| Database Path Migration | **Completed** |
+| Vector Storage Path Migration | **Completed** |
+| Existing Storage Behavior | **Preserved** |
+
+The complete backend test suite passed successfully after the configuration and storage refactoring.
+
+### Sprint 12 Achievements
+
+- Added startup validation for critical operational dependencies.
+- Introduced centralized application filesystem configuration.
+- Added centralized database and vector index paths.
+- Removed duplicated hardcoded storage paths from backend services.
+- Migrated `DatabaseService` to use `DATABASE_PATH`.
+- Migrated `VectorStoreService` to use `VECTOR_INDEX_DIR`.
+- Preserved support for explicitly supplied custom vector storage paths.
+- Preserved the existing `backend/storage/` runtime structure.
+- Updated settings and service tests for the new configuration architecture.
+- Verified the complete backend with **294 passing automated tests**.
+
+## Sprint 13 Update
+
+### API Contracts and Continuous Integration
+
+Sprint 13 focused on formalizing the backend API contract and introducing automated continuous integration.
+
+The primary objective was to establish explicit response contracts for the core document API, automatically generate the OpenAPI specification, verify API compatibility through dedicated contract tests, and prepare the backend for automated validation in GitHub Actions.
+
+### Typed API Response Models
+
+Sprint 13 introduced explicit response models for the core indexing, retrieval, question-answering, and document-management endpoints.
+Dedicated Pydantic response models were added to define consistent response structures for:
+
+- document indexing,
+- document retrieval,
+- document question answering,
+- document listing,
+- document metadata retrieval,
+- document deletion.
+
+A shared `ErrorResponse` model was also introduced to standardize documented API error responses.
+
+### OpenAPI Contract Verification
+
+The backend now exposes explicit request and response schemas through FastAPI.
+
+A dedicated OpenAPI export script was introduced at:
+
+```text
+backend/scripts/export_openapi.py
+```
+
+The generated specification is exported to:
+
+```text
+backend/docs/openapi.json
+```
+
+The exported schema represents the public API contract and is committed to the repository for version tracking and review.
+
+### API Contract Testing
+
+Sprint 13 introduced dedicated OpenAPI contract tests.
+
+The contract test suite validates:
+
+- endpoint availability,
+- request model references,
+- response model references,
+- documented error responses,
+- exported schema components.
+
+These tests protect the public API against accidental breaking changes during future development.
+
+### Continuous Integration
+
+A GitHub Actions workflow was introduced to automate backend validation.
+
+The workflow currently performs:
+
+- dependency installation,
+- backend test execution,
+- OpenAPI schema generation.
+
+This establishes the foundation for automated backend validation on every supported push and pull request.
+
+### Testing Summary
+
+| Metric | Result |
+|--------|--------|
+| Total Automated Tests | **305** |
+| Test Status | **305 Passed** |
+| Typed Response Models | **Implemented** |
+| OpenAPI Contract Tests | **Implemented** |
+| OpenAPI Specification Export | **Implemented** |
+| GitHub Actions Workflow | **Implemented** |
+
+The complete backend test suite passed successfully after introducing typed API contracts, OpenAPI schema generation, and automated contract verification.
+
+### Sprint 13 Achievements
+
+- Introduced typed response models for the core indexing, retrieval, question-answering, and document-management endpoints.
+- Standardized API responses using dedicated Pydantic response models.
+- Added a shared `ErrorResponse` model for documented API errors.
+- Documented public endpoint responses through FastAPI `response_model` declarations.
+- Expanded the OpenAPI contract test suite to verify endpoint definitions, request models, response models, and documented error responses.
+- Added automated OpenAPI schema export through `backend/scripts/export_openapi.py`.
+- Introduced version-controlled OpenAPI documentation under `backend/docs/openapi.json`.
+- Created dedicated API contract documentation (`api-contracts.md`).
+- Added backend architecture documentation (`architecture.md`).
+- Implemented GitHub Actions continuous integration for automated backend validation.
+- Added automated OpenAPI schema generation to the backend CI workflow.
+- Preserved full backend compatibility with **305 passing automated tests**.
+
+## Sprint 14 Update
+
+### Retrieval Evaluation and System Documentation
+
+Sprint 14 introduced a dedicated retrieval evaluation framework for measuring retrieval quality independently from answer generation while expanding the project's technical documentation.
+
+### Retrieval Evaluation
+
+Sprint 14 introduced an automated retrieval evaluation framework that benchmarks the production retrieval pipeline using a predefined evaluation dataset.
+
+The framework reports:
+
+- Hit Rate @1, @3 and @5
+- Recall @1, @3 and @5
+- Mean Reciprocal Rank (MRR)
+
+### Documentation
+
+Comprehensive technical documentation was added for:
+
+- backend architecture,
+- API contracts,
+- retrieval evaluation.
+
+### Testing Summary
+
+| Metric | Result |
+|--------|--------|
+| Total Automated Tests | **338** |
+| Test Status | **338 Passed** |
+| Retrieval Evaluation | **Implemented** |
+| System Documentation | **Expanded** |
+
+The complete backend test suite passed successfully after introducing the retrieval evaluation framework and documentation improvements.
+
+### Sprint 14 Achievements
+
+- Introduced an automated retrieval evaluation framework.
+- Added standardized retrieval metrics.
+- Added a reusable evaluation dataset.
+- Optimized the evaluation pipeline.
+- Added retrieval evaluation documentation.
+- Updated backend architecture documentation.
+- Updated API contract documentation.
+- Verified the complete backend with **338 passing automated tests**.
+- Added `scripts/evaluate_retrieval.py` for automated retrieval benchmarking.

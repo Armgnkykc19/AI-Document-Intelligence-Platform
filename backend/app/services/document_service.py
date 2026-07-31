@@ -10,10 +10,12 @@ from app.services.database_service import DatabaseService
 from app.services.document_session_service import DocumentSessionService
 from app.services.gemini_service import GeminiService
 from app.services.hierarchical_summarizer import HierarchicalSummarizer
-from app.services.indexing_service import IndexingService
 from app.services.pdf_service import extract_text_from_pdf
 from app.services.reranker_service import RerankerService
 from app.services.vector_store_service import VectorStoreService
+from app.services.indexing_service import (
+    IndexingService,
+)
 
 
 class CitationValidationError(Exception):
@@ -631,6 +633,121 @@ def delete_indexed_document(
             "Document deleted successfully."
         ),
     }
+
+
+def retrieve_from_multiple_documents(
+    document_ids: list[str],
+    question: str,
+    indexing_service: IndexingService | None = None,
+) -> list[dict]:
+    """
+    Retrieves and ranks chunks across multiple indexed documents
+    without generating an AI answer.
+
+    Duplicate database records with the same filename are ignored.
+    The first occurrence of each filename is used.
+    """
+
+    if not document_ids:
+        raise ValueError(
+            "At least one document ID is required."
+        )
+
+    if not question or not question.strip():
+        raise ValueError(
+            "Question cannot be empty."
+        )
+
+    if indexing_service is None:
+        indexing_service = IndexingService()
+
+    unique_document_ids = list(
+        dict.fromkeys(document_ids)
+    )
+
+    unique_documents: list[dict] = []
+    seen_filenames: set[str] = set()
+
+    for document_id in unique_document_ids:
+        document = DatabaseService.get_document(
+            document_id
+        )
+
+        if document is None:
+            raise ValueError(
+                f"Document not found: {document_id}"
+            )
+
+        filename = document["filename"].strip()
+        normalized_filename = filename.lower()
+
+        if normalized_filename in seen_filenames:
+            continue
+
+        seen_filenames.add(normalized_filename)
+        unique_documents.append(document)
+
+    if not unique_documents:
+        raise ValueError(
+            "No indexed documents are available for retrieval."
+        )
+
+    all_results: list[dict] = []
+
+    for document in unique_documents:
+        document_id = document["document_id"]
+
+        session = DocumentSessionService.get_session(
+            document_id
+        )
+
+        if session is None:
+            vector_store, metadata = (
+                VectorStoreService.load_from_disk(
+                    document_id
+                )
+            )
+
+            DocumentSessionService.restore_session(
+                document_id=document_id,
+                vector_store=vector_store,
+                metadata=metadata,
+            )
+
+            session = DocumentSessionService.get_session(
+                document_id
+            )
+
+        if session is None:
+            raise ValueError(
+                "Document session could not be restored: "
+                f"{document_id}"
+            )
+
+        indexing_service.vector_store = (
+            session["vector_store"]
+        )
+
+        document_results = indexing_service.search_text(
+            query=question,
+            top_k=RetrievalConfig.CANDIDATE_TOP_K,
+        )
+
+        for item in document_results:
+            all_results.append({
+                **item,
+                "document_id": document_id,
+                "filename": document["filename"],
+            })
+
+    if not all_results:
+        return []
+
+    return sorted(
+        all_results,
+        key=lambda item: item["similarity"],
+        reverse=True,
+    )[:RetrievalConfig.CANDIDATE_TOP_K]
 
 
 def answer_question_from_multiple_documents(document_ids: list[str],    question: str,) -> dict:

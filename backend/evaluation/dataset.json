@@ -1,0 +1,72 @@
+[
+  {
+    "id": "query-001",
+    "question": "Why is financial independence important to the author?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ]
+  },
+  {
+    "id": "query-002",
+    "question": "What field of study eventually became the author's main interest?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ]
+  },
+  {
+    "id": "query-003",
+    "question": "Who are the people that inspire the author?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ]
+  },
+  {
+    "id": "query-004",
+    "question": "What kind of dream home does the author want?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ]
+  },
+  {
+    "id": "query-005",
+    "question": "What personality traits does the author admire most?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ]
+  },
+  {
+    "id": "query-006",
+    "question": "Why was TCP chosen instead of UDP?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ]
+  },
+  {
+    "id": "query-007",
+    "question": "What is the Publish-Subscribe communication model?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ]
+  },
+  {
+    "id": "query-008",
+    "question": "What problem does message framing solve in TCP?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ]
+  },
+  {
+    "id": "query-009",
+    "question": "Why does the broker use threading and locks?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ]
+  },
+  {
+    "id": "query-010",
+    "question": "What are the goals of the Socket-Based Cargo Tracking System project?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ]
+  }
+]
