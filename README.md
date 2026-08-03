@@ -12,214 +12,147 @@ The platform allows users to upload and index PDF documents once, then ask unlim
 
 ## Project Status
 
+The platform currently provides a complete full-stack document intelligence workflow with the following capabilities:
 
-
-The backend currently provides a comprehensively tested and operationally prepared document intelligence foundation with the following capabilities:
-
-
+- responsive React and TypeScript frontend,
+- FastAPI backend,
 - persistent PDF indexing,
-
 - page-level text extraction,
-
 - multilingual semantic search,
-
 - single-document and multi-document question answering,
-
 - citation-grounded answer generation,
-
+- structured citation metadata,
+- retrieved source visualization,
+- document upload and indexing interface,
+- indexed document library,
+- multi-document selection,
+- document deletion with confirmation,
+- automatic document list refresh,
+- question input and answer display,
+- loading, empty, success, and error states,
+- backend health status display,
 - no-answer detection,
-
 - benchmark-driven retrieval configuration,
-
 - automatic legacy index migration,
-
 - document metadata persistence,
-
 - unified FastAPI endpoints,
-
-- automated unit testing,
-
-- integration testing,
-
-- mock-based AI service testing,
-
-- coverage reporting,
-
-- centralized logging,
-
-- request tracing,
-
-- global exception handling,
-
-- warning-free test execution,
-
-- startup dependency validation,
-
-- centralized application filesystem configuration,
-
-- database and vector storage readiness validation,
-
-- typed API response models,
-
+- typed API request and response models,
 - OpenAPI specification export,
-
 - API contract verification,
-
-- automated contract testing,
-
-- GitHub Actions continuous integration,
-
 - retrieval evaluation framework,
-
-- retrieval benchmarking,
-
 - standardized retrieval metrics,
-
+- unit testing,
+- integration testing,
+- OpenAPI contract testing,
+- frontend lint validation,
+- frontend production build validation,
+- full-stack GitHub Actions continuous integration,
 - system architecture documentation,
-
+- API contract documentation,
 - retrieval evaluation documentation.
 
-The current implementation combines multilingual retrieval, persistent document storage, centralized configuration, startup validation, and comprehensive automated testing. Future work will continue with deployment infrastructure, operational health monitoring, security, performance testing, and frontend development.
+The current implementation combines a responsive user interface, multilingual retrieval, persistent document storage, citation-grounded question answering, centralized configuration, startup validation, automated retrieval evaluation, and comprehensive full-stack validation.
+
+Future development will focus on retrieval robustness, production deployment, security, observability, performance testing, conversational workflows, and infrastructure improvements.
 
 
 ## Core Features
 
-- PDF file validation and upload handling
+### Frontend
 
-- Page-level PDF text extraction
-
-- Long-document summarization
-
-- AI-powered document structure analysis
-
-- Overlapping text chunk generation
-
-- Multilingual embedding generation
-
-- Persistent FAISS vector indexes
-
-- Cosine similarity retrieval
-
-- Turkish and English cross-language search
-
-- Persistent document sessions
-
-- Single-document question answering
-
-- Multi-document question answering
-
-- Unified question-answering endpoint
-
-- Same-language answer generation
-
-- Inline citation generation
-
-- Citation validation
-
-- Unsupported-question rejection
-
-- Dynamic context compression
-
-- Document listing and deletion
-
-- Bilingual retrieval evaluation
-
-- Benchmark-driven threshold calibration
-
-- Experimental Cross-Encoder reranking support
-
-- FastAPI lifespan-based application lifecycle
-
-- Centralized logging configuration
-
-- Request logging and duration measurement
-
-- Request ID generation and propagation
-
-- Global unhandled exception handling
-
-- Structured internal server error responses
-
-- Separate production and development dependency files
-
-- Warning-free automated test execution
-
-- Startup validation for critical operational dependencies
-
-- Centralized filesystem configuration for database and vector index storage
-
-- Typed API response models
-
-- OpenAPI specification generation
-
-- API contract validation
-
-- GitHub Actions continuous integration workflow
-
-- Automated retrieval evaluation
-
-- Hit Rate, Recall and MRR benchmarking
-
-- Production retrieval pipeline evaluation
-
-- Retrieval quality benchmarking
-
-## Technology Stack
+- Responsive React + TypeScript interface
+- PDF upload and document indexing
+- Automatic document library refresh
+- Indexed document management
+- Multi-document selection
+- Grounded question answering workspace
+- Citation-aware answer presentation
+- Retrieved evidence visualization
+- Backend health status indicator
+- Loading, success, empty, and error states
 
 ### Backend
 
+- FastAPI REST API
+- Persistent PDF indexing
+- Document management
+- Semantic retrieval
+- Multi-document question answering
+- Citation validation
+- Structured response models
+- OpenAPI schema generation
+
+### AI & Retrieval
+
+- Gemini-powered grounded answer generation
+- Sentence Transformer embeddings
+- FAISS vector search
+- Cross-encoder reranking
+- Configurable retrieval pipeline
+- Retrieval evaluation framework
+- No-answer detection
+- Citation-grounded responses
+
+### Document Processing
+
+- PDF text extraction
+- Intelligent text chunking
+- Metadata persistence
+- Page-aware chunk tracking
+- Automatic index persistence
+
+### Quality Assurance
+
+- Backend unit tests
+- Integration tests
+- OpenAPI contract tests
+- Frontend lint validation
+- Frontend production build validation
+- GitHub Actions Full-Stack CI
+
+## Technology Stack
+
+### Frontend
+
+- React 19
+- TypeScript
+- Vite
+- Fetch API
+- CSS3
+
+
+### Backend
 
 - Python
-
 - FastAPI
-
 - Uvicorn
-
 - Pydantic
-
 
 
 ### Artificial Intelligence
 
-
-
 - Google Gemini
-
 - SentenceTransformers
-
 - Cross-Encoder experimentation
-
 
 
 ### Retrieval
 
-
-
 - FAISS
-
 - Normalized vector embeddings
-
 - Cosine similarity
-
 - Dynamic context filtering
-
 
 
 ### Persistence
 
-
-
 - SQLite
-
 - JSON metadata
-
 - FAISS index files
 
 
 
 ### PDF Processing
-
-
 
 - PyMuPDF
 
@@ -227,26 +160,19 @@ The current implementation combines multilingual retrieval, persistent document 
 ### Testing
 
 - Pytest
-
-- pytest-asyncio
-
-- pytest-cov
-
-- unittest.mock
-
-- FastAPI TestClient
-
-- Modernized HTTP client testing infrastructure
+- Integration Testing
+- OpenAPI Contract Testing
+- ESLint
+- GitHub Actions
 
 ### Automated Testing
 
 The backend test suite currently includes:
 
 - Unit Tests
-
 - Integration Tests
-
 - OpenAPI Contract Tests
+- Retrieval Evaluation Tests
 
 The complete backend test suite currently contains **338 automated tests**, all passing successfully.
 
@@ -1024,6 +950,39 @@ AI-Document-Intelligence-Platform/
 ├── .github/
 │   └── workflows/
 │       └── backend-tests.yml
+├── frontend/
+│   ├── public/
+│   │   ├── favicon.svg
+│   │   └── icons.svg
+│   ├── src/
+│   │   ├── api/
+│   │   │   ├── client.ts
+│   │   │   ├── documents.ts
+│   │   │   └── health.ts
+│   │   ├── components/
+│   │   │   ├── documents/
+│   │   │   │   └── DocumentLibrary.tsx
+│   │   │   ├── layout/
+│   │   │   │   └── BackendStatus.tsx
+│   │   │   ├── question/
+│   │   │   │   └── QuestionWorkspace.tsx
+│   │   │   └── upload/
+│   │   │       └── DocumentUpload.tsx
+│   │   ├── types/
+│   │   │   └── api.ts
+│   │   ├── App.tsx
+│   │   ├── index.css
+│   │   └── main.tsx
+│   ├── .env.example
+│   ├── .gitignore
+│   ├── eslint.config.js
+│   ├── index.html
+│   ├── package.json
+│   ├── package-lock.json
+│   ├── tsconfig.app.json
+│   ├── tsconfig.json
+│   ├── tsconfig.node.json
+│   └── vite.config.ts
 ├── README.md
 ├── backend/
 │   ├── app/
@@ -1093,49 +1052,37 @@ cd AI-Document-Intelligence-Platform
 
 ---
 
-### 2. Enter the backend directory
+### 2. Backend setup
+
+Enter the backend directory:
 
 ```bash
 cd backend
 ```
 
----
-
-### 3. Create a virtual environment
+Create a virtual environment:
 
 ```bash
 python -m venv venv
 ```
 
----
-
-### 4. Activate the virtual environment (Windows)
+Activate the virtual environment (Windows):
 
 ```bash
 venv\Scripts\activate
 ```
 
----
-
-### 5. Install dependencies
-
-For production runtime dependencies:
-
-```bash
-pip install -r requirements.txt
-```
-
-For local development and testing (recommended):
+Install development dependencies:
 
 ```bash
 pip install -r requirements-dev.txt
 ```
 
-`requirements-dev.txt` automatically installs all production dependencies together with the testing and development tools.
+`requirements-dev.txt` installs both the runtime dependencies and all testing and development tools.
 
 ---
 
-### 6. Configure environment variables
+### 3. Configure backend environment variables
 
 Create a `.env` file inside the `backend` directory.
 
@@ -1150,9 +1097,31 @@ Do **not** commit the `.env` file.
 
 ---
 
-### 7. Application Storage
+### 4. Frontend setup
 
-Application data is stored automatically under:
+Open a new terminal and enter the frontend directory:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Create a `.env` file (or copy `.env.example`):
+
+```env
+VITE_API_BASE_URL=http://127.0.0.1:8000
+```
+
+---
+
+### 5. Application storage
+
+Runtime data is stored automatically under:
 
 ```text
 backend/storage/
@@ -1160,107 +1129,190 @@ backend/storage/
 └── vector_indexes/
 ```
 
-Filesystem paths are centrally managed through:
+Filesystem paths are managed centrally through:
 
 ```text
 backend/app/core/settings.py
 ```
 
-The required storage directories are created automatically when needed.
+Required storage directories are created automatically when needed.
 
 ---
 
-### 8. Start the API
+### 6. Start the backend API
+
+```bash
+cd backend
+```
+
+```bash
+venv\Scripts\activate
+```
 
 ```bash
 uvicorn app.main:app --reload
 ```
 
----
+Backend API:
 
-### 9. Open Swagger UI
+```
+http://127.0.0.1:8000
+```
+
+Swagger UI:
 
 ```
 http://127.0.0.1:8000/docs
 ```
 
+---
+
+### 7. Start the frontend
+
+Open a second terminal:
+
+```bash
+cd frontend
+```
+
+```bash
+npm run dev
+```
+
+Frontend application:
+
+```
+http://127.0.0.1:5173
+```
+
+---
+
+### 8. Verify the installation
+
+Backend:
+
+```bash
+python -m pytest
+```
+
+Frontend:
+
+```bash
+npm run lint
+```
+
+```bash
+npm run build
+```
+
+Both the backend and frontend should complete successfully before development begins.
+
 
 
 ## Basic Usage
 
+### Step 1: Open the frontend
 
+Start both the backend and frontend development servers, then open:
 
-### Step 1: Index a PDF
+```text
+http://127.0.0.1:5173
+```
 
+The backend status indicator should confirm that the API is available.
 
+---
 
-Use:
+### Step 2: Upload and index a PDF
 
+Use the upload panel to select a PDF document.
 
+The frontend sends the document to:
 
+```text
 POST /documents/index
+```
 
+After indexing completes successfully, the document library refreshes automatically.
 
+---
 
-Upload a PDF through multipart form data.
+### Step 3: Select indexed documents
 
+Select one or more documents from the document library.
 
+Selected document IDs are used as the retrieval scope for the question-answering request.
 
-The response includes a document\_id.
+---
 
+### Step 4: Ask a question
 
+Enter a question in the question workspace and submit it.
 
-### Step 2: Ask a Question
+The frontend sends the request to:
 
-
-
-Use:
-
-
-
+```text
 POST /documents/ask
+```
 
+Example request:
 
-
-Request:
-
-
-
+```json
 {
-
-&#x20; "document\_ids": \[
-
-&#x20;   "your-document-id"
-
-&#x20; ],
-
-&#x20; "question": "Your question"
-
+  "document_ids": [
+    "document-id-1",
+    "document-id-2"
+  ],
+  "question": "What do the selected documents explain about this topic?"
 }
+```
 
+---
 
+### Step 5: Review the grounded answer
 
-### Step 3: Ask Across Multiple Documents
+The frontend displays:
 
+- the generated answer,
+- inline citation identifiers,
+- documents used,
+- retrieved source cards,
+- page numbers,
+- similarity scores,
+- cited-source highlighting.
 
+Only sources referenced by the generated answer are marked as cited.
 
-Add additional IDs to document\_ids.
+---
 
+### Step 6: Manage indexed documents
 
+The document library supports:
 
-{
+- automatic refresh,
+- multi-document selection,
+- document deletion,
+- deletion confirmation,
+- empty and error states.
 
-&#x20; "document\_ids": \[
+Indexed documents can be reused for additional questions without uploading the same PDF again.
 
-&#x20;   "document-id-1",
+---
 
-&#x20;   "document-id-2"
+### API-only usage
 
-&#x20; ],
+The backend can also be used directly through Swagger UI:
 
-&#x20; "question": "Your question"
+```text
+http://127.0.0.1:8000/docs
+```
 
-}
+The main API workflow is:
+
+1. Upload a PDF to `POST /documents/index`.
+2. Receive a persistent `document_id`.
+3. Send one or more document IDs to `POST /documents/ask`.
+4. Receive a grounded answer with structured citations and retrieved source metadata.
 
 
 
@@ -1302,31 +1354,68 @@ Current reports include:
 
 - Sprint 14 – Retrieval Evaluation and System Documentation
 
-## Current Backend Workflow
+- Sprint 15 – Frontend Integration and Full Stack User Interface
 
-A typical user flow is:
+## Current Full-Stack Workflow
 
-1\. Upload a PDF to POST /documents/index.
-
-2\. Receive a persistent document\_id.
-
-3\. Send one or more document IDs to POST /documents/ask.
-
-4\. Ask questions in Turkish or English.
-
-5\. Receive a same-language answer with inline citations.
-
-6\. Inspect returned source metadata and page numbers.
-
-7\. Reuse the indexed documents for additional questions.
+```text
+Frontend (React + TypeScript)
+        │
+        ▼
+Upload PDF
+        │
+        ▼
+POST /documents/index
+        │
+        ▼
+FastAPI Backend
+        │
+        ▼
+PDF Extraction
+        │
+        ▼
+Text Chunking
+        │
+        ▼
+Embedding Generation
+        │
+        ▼
+FAISS Index
+        │
+        ▼
+SQLite Metadata Storage
+        │
+        ▼
+Document Library Refresh
+        │
+        ▼
+User Selects Documents
+        │
+        ▼
+POST /documents/ask
+        │
+        ▼
+Semantic Retrieval
+        │
+        ▼
+Reranking
+        │
+        ▼
+Gemini Answer Generation
+        │
+        ▼
+Citation Validation
+        │
+        ▼
+Grounded Answer
+        │
+        ▼
+Citation & Evidence Display
+```
 
 
 
 ## Current Limitations
-
-- The project currently focuses on backend functionality.
-
-- There is no frontend interface yet.
 
 - The current answerability threshold was calibrated using a limited benchmark dataset.
 
@@ -1340,10 +1429,9 @@ A typical user flow is:
 
 - Performance and load testing have not yet been implemented.
 
-- End-to-end testing has not yet been implemented.
+- Backend and frontend end-to-end browser automation has not yet been implemented.
 
 - Gemini availability depends on external network and DNS reliability.
-
 
 
 ## Planned Improvements
@@ -1351,8 +1439,6 @@ A typical user flow is:
 Potential future improvements include:
 
 - performance and load testing,
-
-- health and readiness endpoints,
 
 - retrieval and generation latency metrics,
 
@@ -1380,20 +1466,32 @@ Potential future improvements include:
 
 - streaming responses,
 
-- frontend development,
+- production deployment,
 
-- production deployment.
+- automated end-to-end browser testing,
+
+- frontend user authentication and authorization.
 
 ## API Contracts and Continuous Integration
 
-The backend exposes typed request and response models for its core indexing, retrieval, question-answering, and document-management endpoints.
+The backend exposes typed request and response models for document indexing, retrieval, grounded question answering, and document management endpoints.
 
-The OpenAPI specification is automatically generated from the FastAPI application and exported as part of the repository documentation.
+The OpenAPI specification is automatically generated from the FastAPI application and exported as part of the project documentation.
 
 Dedicated contract tests verify that endpoints, request models, response models, and documented error responses remain compatible across future development.
 
-The GitHub Actions workflow executes the backend test suite, retrieval evaluation, and OpenAPI specification generation in a clean environment.
+The GitHub Actions continuous integration workflow validates both backend and frontend changes in a clean environment.
 
+The pipeline currently performs:
+
+- backend dependency installation,
+- execution of the complete backend test suite,
+- OpenAPI specification generation,
+- frontend dependency installation,
+- ESLint validation,
+- production frontend build verification.
+
+This workflow helps ensure that API contracts, backend functionality, and the React frontend remain synchronized throughout development.
 ## Development Approach
 
 The platform is developed incrementally through documented sprints.
@@ -1758,3 +1856,65 @@ The complete backend test suite passed successfully after introducing the retrie
 - Updated API contract documentation.
 - Verified the complete backend with **338 passing automated tests**.
 - Added `scripts/evaluate_retrieval.py` for automated retrieval benchmarking.
+
+## Sprint 15 Update
+
+### Full-Stack Frontend Integration
+
+Sprint 15 introduced the first complete React frontend for the platform, transforming the project from a backend-only API into a complete end-to-end document intelligence application.
+
+Users can now upload PDF documents, build persistent vector indexes, browse indexed documents, delete documents, select one or more documents for retrieval, submit grounded questions, and review AI-generated answers together with supporting evidence directly from the web interface.
+
+The frontend communicates exclusively through the documented REST API, keeping all document processing, retrieval, citation validation, and answer generation inside the FastAPI backend.
+
+### Frontend Functionality
+
+The React application now provides:
+
+- PDF upload and document indexing,
+- automatic document library refresh,
+- indexed document management,
+- document selection for retrieval,
+- multi-document question answering,
+- grounded answer visualization,
+- citation highlighting,
+- evidence cards with retrieval metadata,
+- loading, empty, and error states,
+- responsive layout for desktop and mobile devices.
+
+### Continuous Integration
+
+The GitHub Actions workflow was extended from backend validation to full-stack continuous integration.
+
+Every push and pull request now validates:
+
+- backend dependency installation,
+- complete backend test execution,
+- OpenAPI specification generation,
+- frontend dependency installation,
+- ESLint validation,
+- production frontend build verification.
+
+This ensures that both application layers remain synchronized throughout development.
+
+### Testing Summary
+
+Sprint 15 completed with:
+
+- **338 backend tests passing**
+- **Frontend ESLint validation passing**
+- **Production frontend build passing**
+- **OpenAPI contract verification passing**
+- **Manual end-to-end frontend validation completed**
+
+### Sprint 15 Achievements
+
+- Introduced the first production-ready React frontend.
+- Implemented complete document upload and indexing workflow.
+- Added persistent document library management.
+- Implemented multi-document grounded question answering.
+- Added citation-aware answer visualization with supporting evidence.
+- Improved API response models for structured citations.
+- Added responsive frontend layout.
+- Extended GitHub Actions to full-stack continuous integration.
+- Verified the complete backend and frontend integration through end-to-end testing.

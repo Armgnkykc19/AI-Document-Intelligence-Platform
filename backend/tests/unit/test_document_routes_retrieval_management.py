@@ -306,7 +306,16 @@ async def test_ask_documents_returns_clean_sources(
             ],
             "answer": "The answer [S1].",
             "citations": [
-                "S1",
+                {
+                    "source_id": "S1",
+                    "document_id": "doc-1",
+                    "filename": "first.pdf",
+                    "page_number": 2,
+                    "chunk_index": 3,
+                    "similarity": 0.95,
+                    "reranker_score": 8.7,
+                    "preview": "A" * 500,
+                },
             ],
             "retrieved_chunks": [
                 {
@@ -351,7 +360,16 @@ async def test_ask_documents_returns_clean_sources(
         ],
         "answer": "The answer [S1].",
         "citations": [
-            "S1",
+            {
+                "source_id": "S1",
+                "document_id": "doc-1",
+                "filename": "first.pdf",
+                "page_number": 2,
+                "chunk_index": 3,
+                "similarity": 0.95,
+                "reranker_score": 8.7,
+                "preview": "A" * 500,
+            },
         ],
         "sources": [
             {

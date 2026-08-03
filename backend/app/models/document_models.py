@@ -24,20 +24,22 @@ class DocumentQuestionRequest(BaseModel):
         min_length=1,
         description=(
             "One or more indexed document IDs to search."
-        )
+        ),
     )
 
     question: str = Field(
         ...,
         min_length=1,
-        description="Question to answer from the documents."
+        description=(
+            "Question to answer from the documents."
+        ),
     )
 
     @field_validator("document_ids")
     @classmethod
     def validate_document_ids(
         cls,
-        document_ids: list[str]
+        document_ids: list[str],
     ) -> list[str]:
         cleaned_ids = [
             document_id.strip()
@@ -61,7 +63,7 @@ class DocumentQuestionRequest(BaseModel):
     @classmethod
     def validate_question(
         cls,
-        question: str
+        question: str,
     ) -> str:
         cleaned_question = question.strip()
 
@@ -122,11 +124,22 @@ class DocumentSourceResponse(BaseModel):
     preview: str
 
 
+class CitationResponse(BaseModel):
+    source_id: str
+    document_id: str | None = None
+    filename: str | None = None
+    page_number: int | None = None
+    chunk_index: int | None = None
+    similarity: float | None = None
+    reranker_score: float | None = None
+    preview: str | None = None
+
+
 class AskDocumentsResponse(BaseModel):
     question: str
     documents: list[DocumentReference]
     answer: str
-    citations: list[str]
+    citations: list[CitationResponse]
     sources: list[DocumentSourceResponse]
 
 
