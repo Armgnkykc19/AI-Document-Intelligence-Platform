@@ -18,7 +18,7 @@ The platform currently provides a complete full-stack document intelligence work
 - FastAPI backend,
 - persistent PDF indexing,
 - page-level text extraction,
-- multilingual semantic search,
+- multilingual semantic retrieval,
 - single-document and multi-document question answering,
 - citation-grounded answer generation,
 - structured citation metadata,
@@ -27,20 +27,27 @@ The platform currently provides a complete full-stack document intelligence work
 - indexed document library,
 - multi-document selection,
 - document deletion with confirmation,
-- automatic document list refresh,
-- question input and answer display,
+- automatic document library refresh,
+- question input and grounded answer display,
 - loading, empty, success, and error states,
 - backend health status display,
-- no-answer detection,
-- benchmark-driven retrieval configuration,
+- answerability detection,
+- configurable retrieval thresholds,
+- dynamic context compression,
 - automatic legacy index migration,
-- document metadata persistence,
+- SQLite document metadata persistence,
 - unified FastAPI endpoints,
 - typed API request and response models,
 - OpenAPI specification export,
 - API contract verification,
-- retrieval evaluation framework,
-- standardized retrieval metrics,
+- automated retrieval evaluation,
+- category-based retrieval metrics,
+- per-query retrieval diagnostics,
+- semantic retrieval benchmarks,
+- acronym and exact-term benchmarks,
+- numeric and table retrieval benchmarks,
+- cross-language retrieval benchmarks,
+- multi-document retrieval benchmarks,
 - unit testing,
 - integration testing,
 - OpenAPI contract testing,
@@ -49,12 +56,14 @@ The platform currently provides a complete full-stack document intelligence work
 - full-stack GitHub Actions continuous integration,
 - system architecture documentation,
 - API contract documentation,
-- retrieval evaluation documentation.
+- retrieval evaluation documentation,
+- documented incremental sprint development.
 
-The current implementation combines a responsive user interface, multilingual retrieval, persistent document storage, citation-grounded question answering, centralized configuration, startup validation, automated retrieval evaluation, and comprehensive full-stack validation.
+The current implementation combines a responsive full-stack interface, multilingual retrieval, persistent document storage, citation-grounded question answering, centralized configuration, startup validation, structured API contracts, and benchmark-driven retrieval evaluation.
 
-Future development will focus on retrieval robustness, production deployment, security, observability, performance testing, conversational workflows, and infrastructure improvements.
+Sprint 16 expanded the retrieval benchmark from 10 to 30 queries across seven evaluation categories and introduced category-level summaries and detailed per-query diagnostics.
 
+The final development phase will focus on repository cleanup, targeted refactoring, performance and latency inspection, documentation restructuring, release validation, and production-readiness improvements.
 
 ## Core Features
 
@@ -81,16 +90,21 @@ Future development will focus on retrieval robustness, production deployment, se
 - Citation validation
 - Structured response models
 - OpenAPI schema generation
+- Centralized application configuration
+- Startup validation
 
 ### AI & Retrieval
 
 - Gemini-powered grounded answer generation
 - Sentence Transformer embeddings
 - FAISS vector search
-- Cross-encoder reranking
 - Configurable retrieval pipeline
+- Dynamic context compression
+- Answerability detection
+- Automatic index migration
 - Retrieval evaluation framework
-- No-answer detection
+- Category-based retrieval benchmarking
+- Per-query retrieval diagnostics
 - Citation-grounded responses
 
 ### Document Processing
@@ -106,6 +120,7 @@ Future development will focus on retrieval robustness, production deployment, se
 - Backend unit tests
 - Integration tests
 - OpenAPI contract tests
+- Retrieval evaluation benchmarks
 - Frontend lint validation
 - Frontend production build validation
 - GitHub Actions Full-Stack CI
@@ -120,7 +135,6 @@ Future development will focus on retrieval robustness, production deployment, se
 - Fetch API
 - CSS3
 
-
 ### Backend
 
 - Python
@@ -128,21 +142,20 @@ Future development will focus on retrieval robustness, production deployment, se
 - Uvicorn
 - Pydantic
 
-
 ### Artificial Intelligence
 
 - Google Gemini
 - SentenceTransformers
-- Cross-Encoder experimentation
-
 
 ### Retrieval
 
 - FAISS
 - Normalized vector embeddings
 - Cosine similarity
-- Dynamic context filtering
-
+- Dynamic context compression
+- Configurable retrieval thresholds
+- Retrieval evaluation framework
+- Category-based retrieval benchmarking
 
 ### Persistence
 
@@ -150,12 +163,9 @@ Future development will focus on retrieval robustness, production deployment, se
 - JSON metadata
 - FAISS index files
 
-
-
 ### PDF Processing
 
 - PyMuPDF
-
 
 ### Testing
 
@@ -174,7 +184,7 @@ The backend test suite currently includes:
 - OpenAPI Contract Tests
 - Retrieval Evaluation Tests
 
-The complete backend test suite currently contains **338 automated tests**, all passing successfully.
+The complete backend test suite currently contains **347 automated tests**, all passing successfully.
 
 ## High-Level Architecture
 
@@ -758,9 +768,17 @@ The project includes an automated retrieval evaluation framework located under:
 backend/evaluation/
 ```
 
-The framework evaluates the production retrieval pipeline using a predefined evaluation dataset.
+The evaluation framework benchmarks the production retrieval pipeline independently from answer generation.
 
-Each query is compared against its expected document(s), allowing retrieval quality to be measured independently from answer generation.
+The benchmark dataset now includes multiple retrieval scenarios covering:
+
+- semantic reasoning,
+- acronym understanding,
+- exact terminology,
+- numerical reasoning,
+- table retrieval,
+- cross-language retrieval,
+- multi-document retrieval.
 
 Run the evaluation from the backend directory:
 
@@ -768,15 +786,13 @@ Run the evaluation from the backend directory:
 python -m scripts.evaluate_retrieval
 ```
 
-The framework reports:
+The evaluation reports:
 
-- Hit Rate @1
-- Hit Rate @3
-- Hit Rate @5
-- Recall @1
-- Recall @3
-- Recall @5
+- Hit Rate @1, @3 and @5
+- Recall @1, @3 and @5
 - Mean Reciprocal Rank (MRR)
+- Per-query retrieval diagnostics
+- Category-based performance summaries
 
 Evaluation results are stored under:
 
@@ -785,151 +801,103 @@ backend/evaluation/results/
 ```
 
 
-
 ## Current Retrieval Performance
 
-The current retrieval evaluation achieved:
+The current retrieval benchmark contains **30 evaluation queries** spanning seven retrieval categories.
+
+Current benchmark results:
 
 ```text
-Hit Rate @1              : 1.000
+Hit Rate @1              : 0.967
 Hit Rate @3              : 1.000
 Hit Rate @5              : 1.000
 
-Recall @1                : 1.000
-Recall @3                : 1.000
+Recall @1                : 0.933
+Recall @3                : 0.983
 Recall @5                : 1.000
 
-Mean Reciprocal Rank     : 1.000
+Mean Reciprocal Rank     : 0.983
 ```
 
+The benchmark also produces:
+
+- per-query retrieval diagnostics,
+- category-level metric summaries,
+- retrieval ranking inspection,
+- reusable evaluation datasets for future regression testing.
+
+The current benchmark demonstrates excellent semantic retrieval performance while also exposing challenging multi-document retrieval scenarios that can guide future optimization work.
 
 
 ## API Endpoints
 
 The core indexing, retrieval, question-answering, and document-management endpoints expose explicit request and response models through FastAPI.
+
 ### Document Processing
-
-
 
 POST /documents/upload
 
-
-
 Validates and receives a PDF upload.
-
-
 
 POST /documents/extract-text
 
-
-
 Extracts text and basic document information.
-
-
 
 POST /documents/summarize
 
-
-
 Generates a document summary.
-
-
 
 POST /documents/analyze
 
-
-
 Produces structured document analysis.
-
-
 
 POST /documents/index
 
-
-
 Creates a persistent multilingual FAISS index.
 
-
-
 POST /documents/retrieve
-
-
 
 Performs direct retrieval testing against an uploaded PDF.
 
 
-
 ### Question Answering
 
-
-
 POST /documents/ask
-
-
 
 Answers questions across one or multiple indexed documents.
 
 
-
 ### Document Management
-
-
 
 GET /documents
 
-
-
 Lists indexed documents.
-
-
 
 GET /documents/{document\_id}
 
-
-
 Returns metadata for one indexed document.
 
-
-
 DELETE /documents/{document\_id}
-
-
 
 Deletes the database record, in-memory session, FAISS index, and metadata file.
 
 
-
 ### Diagnostic Endpoints
-
-
 
 GET /documents/test-ai
 
-
-
 Tests the Gemini connection.
-
-
 
 POST /documents/test-chunks
 
-
-
 Tests text chunking.
 
-
-
 POST /documents/test-embedding
-
-
 
 Tests embedding generation, dimension, and vector norm.
 
 
-
 ## HTTP Status Codes
-
-
 
 400 – Invalid input or unsupported PDF
 
@@ -940,7 +908,6 @@ Tests embedding generation, dimension, and vector norm.
 502 – Invalid AI citation output
 
 503 – Gemini or network service unavailable
-
 
 
 ## Project Structure
@@ -1032,11 +999,21 @@ The documentation currently includes:
 - `retrieval-evaluation.md` – Retrieval evaluation framework, metrics, and benchmarking workflow.
 - `openapi.json` – Generated OpenAPI specification.
 
-Detailed sprint reports are available under:
+The retrieval benchmark dataset is stored at:
 
 ```text
-docs/development-reports/
+backend/evaluation/dataset.json
 ```
+
+It currently covers:
+
+- semantic retrieval,
+- acronym retrieval,
+- exact-term retrieval,
+- numeric retrieval,
+- table retrieval,
+- cross-language retrieval,
+- multi-document retrieval.
 
 ## Installation
 
@@ -1356,6 +1333,8 @@ Current reports include:
 
 - Sprint 15 – Frontend Integration and Full Stack User Interface
 
+- Sprint 16 – Retrieval Robustness and Benchmark Expansion
+
 ## Current Full-Stack Workflow
 
 ```text
@@ -1398,7 +1377,10 @@ POST /documents/ask
 Semantic Retrieval
         │
         ▼
-Reranking
+Dynamic Context Compression
+        │
+        ▼
+Answerability Detection
         │
         ▼
 Gemini Answer Generation
@@ -1407,69 +1389,46 @@ Gemini Answer Generation
 Citation Validation
         │
         ▼
-Grounded Answer
+Grounded Response
         │
         ▼
 Citation & Evidence Display
 ```
 
 
-
 ## Current Limitations
 
-- The current answerability threshold was calibrated using a limited benchmark dataset.
-
-- The active reranker is not multilingual.
-
+- The current retrieval benchmark contains a limited number of evaluation queries.
+- Multi-document retrieval still presents the most challenging retrieval scenario.
 - FAISS storage is local and intended for single-instance deployment.
-
 - Authentication and authorization have not yet been implemented.
-
 - Conversation memory is not currently supported.
-
 - Performance and load testing have not yet been implemented.
-
 - Backend and frontend end-to-end browser automation has not yet been implemented.
-
 - Gemini availability depends on external network and DNS reliability.
-
 
 ## Planned Improvements
 
 Potential future improvements include:
 
-- performance and load testing,
-
-- retrieval and generation latency metrics,
-
+- larger retrieval benchmark datasets,
+- harder multi-document evaluation scenarios,
+- retrieval latency benchmarking,
+- answer generation latency metrics,
 - Docker and Docker Compose,
-
 - environment-specific configuration,
-
 - authentication,
-
 - rate limiting,
-
 - document ownership,
-
 - document collections,
-
 - metadata filters,
-
 - hybrid dense and lexical retrieval,
-
 - multilingual reranker evaluation,
-
 - conversational memory,
-
 - follow-up questions,
-
 - streaming responses,
-
 - production deployment,
-
 - automated end-to-end browser testing,
-
 - frontend user authentication and authorization.
 
 ## API Contracts and Continuous Integration
@@ -1492,6 +1451,7 @@ The pipeline currently performs:
 - production frontend build verification.
 
 This workflow helps ensure that API contracts, backend functionality, and the React frontend remain synchronized throughout development.
+
 ## Development Approach
 
 The platform is developed incrementally through documented sprints.
@@ -1501,7 +1461,6 @@ Each sprint focuses on a specific architectural or product capability.
 Major changes are benchmarked and tested before being accepted into the production configuration.
 
 This approach makes technical decisions traceable and prevents retrieval components from being adopted solely because they appear theoretically stronger.
-
 
 
 ## License
@@ -1918,3 +1877,63 @@ Sprint 15 completed with:
 - Added responsive frontend layout.
 - Extended GitHub Actions to full-stack continuous integration.
 - Verified the complete backend and frontend integration through end-to-end testing.
+
+## Sprint 16 Update
+
+### Retrieval Robustness and Benchmark Expansion
+
+Sprint 16 focused on strengthening the retrieval evaluation framework by expanding the benchmark dataset, improving evaluation reporting, and introducing broader retrieval scenarios representative of real-world document intelligence workloads.
+
+The primary objective was to move beyond basic semantic evaluation and establish a reusable benchmark capable of measuring retrieval quality across multiple query types while providing more detailed diagnostic information for future optimization.
+
+### Retrieval Benchmark Expansion
+
+The evaluation dataset was expanded from **10** to **30** benchmark queries.
+
+The benchmark now evaluates retrieval performance across seven categories:
+
+- semantic retrieval,
+- acronym retrieval,
+- exact-term retrieval,
+- numeric retrieval,
+- table retrieval,
+- cross-language retrieval,
+- multi-document retrieval.
+
+These categories provide broader coverage of realistic retrieval scenarios while making benchmark results easier to interpret.
+
+### Evaluation Reporting
+
+The retrieval evaluation framework now reports:
+
+- overall retrieval metrics,
+- category-level metric summaries,
+- per-query retrieval diagnostics,
+- retrieved document rankings for every benchmark query.
+
+These diagnostics simplify retrieval debugging and help identify category-specific weaknesses during future development.
+
+### Testing Summary
+
+| Metric | Result          |
+|--------|-----------------|
+| Total Automated Tests | **347 Passed**  |
+| Retrieval Benchmark Queries | **30**          |
+| Evaluation Categories | **7**           |
+| Category-Level Reporting | **Implemented** |
+| Per-Query Diagnostics | **Implemented** |
+
+The complete backend test suite passed successfully after expanding the retrieval benchmark and evaluation reporting.
+
+### Sprint 16 Achievements
+
+- Expanded the retrieval benchmark dataset from **10** to **30** evaluation queries.
+- Added numeric retrieval evaluation scenarios.
+- Added table retrieval evaluation scenarios.
+- Added cross-language retrieval evaluation scenarios.
+- Added multi-document retrieval evaluation scenarios.
+- Introduced category-based retrieval summaries.
+- Added per-query retrieval diagnostics.
+- Improved evaluation reporting for retrieval debugging.
+- Updated retrieval evaluation documentation.
+- Verified the complete backend with **347 passing automated tests**.

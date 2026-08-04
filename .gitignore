@@ -8,6 +8,7 @@ __pycache__/
 *.egg-info/
 __pypackages__/
 .python-version
+pip-wheel-metadata/
 
 # ==========================
 # Virtual Environments
@@ -57,6 +58,7 @@ frontend/.vite/
 # ==========================
 .DS_Store
 .AppleDouble
+.LSOverride
 Thumbs.db
 
 # ==========================
@@ -95,6 +97,9 @@ coverage/
 backend/storage/vector_indexes/*
 !backend/storage/vector_indexes/.gitkeep
 
+# Runtime vector metadata
+backend/storage/vector_indexes/*.json
+
 # ==========================
 # Runtime Database
 # ==========================
@@ -109,6 +114,7 @@ backend/storage/database/*.db
 # Retrieval Evaluation Outputs
 # ==========================
 backend/evaluation/results/*
+backend/evaluation/results/*.json
 !backend/evaluation/results/.gitkeep
 
 # ==========================
