@@ -1,4 +1,3 @@
-from typing import List
 
 
 class TextChunkService:
@@ -8,7 +7,7 @@ class TextChunkService:
         text: str,
         chunk_size: int = 4000,
         overlap: int = 300
-    ) -> List[str]:
+    ) -> list[str]:
 
         if not text:
             return []

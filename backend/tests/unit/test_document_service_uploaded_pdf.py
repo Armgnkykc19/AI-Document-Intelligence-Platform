@@ -2,7 +2,7 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-import app.services.document_service as document_service
+from app.services import document_service
 from app.services.document_service import (
     analyze_uploaded_pdf,
     analyze_uploaded_pdf_structure,

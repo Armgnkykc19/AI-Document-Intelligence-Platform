@@ -1,6 +1,6 @@
 import sqlite3
+
 from app.core.settings import DATABASE_PATH as SETTINGS_DATABASE_PATH
-from typing import Optional
 
 
 class DatabaseService:
@@ -71,7 +71,7 @@ class DatabaseService:
             connection.commit()
 
     @classmethod
-    def get_document(cls, document_id: str) -> Optional[dict]:
+    def get_document(cls, document_id: str) -> dict | None:
         with cls.get_connection() as connection:
             row = connection.execute(
                 """
@@ -113,7 +113,7 @@ class DatabaseService:
         return cursor.rowcount > 0
 
     @classmethod
-    def get_latest_document_by_filename(cls, filename: str) -> Optional[dict]:
+    def get_latest_document_by_filename(cls, filename: str) -> dict | None:
         with cls.get_connection() as connection:
             row = connection.execute(
                 """

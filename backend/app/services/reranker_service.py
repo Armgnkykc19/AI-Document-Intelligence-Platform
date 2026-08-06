@@ -83,6 +83,7 @@ class RerankerService:
         for candidate, reranker_score in zip(
             candidates,
             reranker_scores,
+            strict=True,
         ):
             reranked_candidates.append({
                 **candidate,

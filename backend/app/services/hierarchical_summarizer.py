@@ -1,4 +1,3 @@
-from typing import List
 
 from app.services.gemini_service import GeminiService
 from app.services.text_chunk_service import TextChunkService
@@ -47,9 +46,12 @@ Chunk text:
 
         return self.gemini_service.generate(prompt)
 
-    def _summarize_combined_summaries(self, summaries: List[str]) -> str:
+    def _summarize_combined_summaries(self, summaries: list[str]) -> str:
         combined_text = "\n\n".join(
-            [f"Chunk {index + 1} Summary:\n{summary}" for index, summary in enumerate(summaries)]
+            f"Chunk {index + 1} Summary:\n{summary}"
+            for index, summary in enumerate(
+                summaries
+            )
         )
 
         prompt = f"""

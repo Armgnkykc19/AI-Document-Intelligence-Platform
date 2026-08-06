@@ -8,6 +8,7 @@ __pycache__/
 *.egg-info/
 __pypackages__/
 .python-version
+pip-wheel-metadata/
 
 # ==========================
 # Virtual Environments
@@ -17,10 +18,33 @@ venv/
 backend/venv/
 
 # ==========================
+# Node.js
+# ==========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# ==========================
+# Frontend Build and Tool Outputs
+# ==========================
+frontend/dist/
+frontend/dist-ssr/
+frontend/.vite/
+*.tsbuildinfo
+
+# ==========================
 # Environment Variables
 # ==========================
 .env
 *.env
+*.local
+
+# Keep version-controlled examples
+!.env.example
+!frontend/.env.example
 
 # ==========================
 # IDE
@@ -34,6 +58,7 @@ backend/venv/
 # ==========================
 .DS_Store
 .AppleDouble
+.LSOverride
 Thumbs.db
 
 # ==========================
@@ -49,6 +74,7 @@ Thumbs.db
 # Logs
 # ==========================
 *.log
+logs/
 
 # ==========================
 # Build Artifacts
@@ -63,6 +89,7 @@ dist/
 .coverage.*
 coverage.xml
 htmlcov/
+coverage/
 
 # ==========================
 # Runtime Vector Indexes
@@ -106,6 +133,8 @@ backend/evaluation/results/*
 # Tool Caches
 # ==========================
 .cache/
+.npm/
+.eslintcache
 
 # ==========================
 # Hugging Face
@@ -117,3 +146,5 @@ hf_cache/
 # Accidental Root Storage
 # ==========================
 /storage/
+
+.envrc

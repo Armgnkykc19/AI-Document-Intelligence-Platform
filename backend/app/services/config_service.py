@@ -1,4 +1,5 @@
 from pathlib import Path
+
 from dotenv import dotenv_values
 
 BASE_DIR = Path(__file__).resolve().parents[2]
@@ -13,7 +14,10 @@ class ConfigService:
         api_key = config.get("GEMINI_API_KEY")
 
         if not api_key:
-            raise ValueError(f"GEMINI_API_KEY not found. Expected .env path: {ENV_PATH}")
+            raise ValueError(
+                "GEMINI_API_KEY not found. "
+                f"Expected .env path: {ENV_PATH}"
+            )
 
         return api_key
 

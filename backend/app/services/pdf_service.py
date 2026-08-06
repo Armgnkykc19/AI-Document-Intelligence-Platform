@@ -5,7 +5,9 @@ def extract_text_from_pdf(file_bytes: bytes) -> dict:
     try:
         document = fitz.open(stream=file_bytes, filetype="pdf")
     except Exception as error:
-        raise ValueError(f"Invalid or corrupted PDF file: {str(error)}")
+        raise ValueError(
+            f"Invalid or corrupted PDF file: {error!s}"
+        ) from error
 
     full_text = ""
     pages = []
@@ -22,13 +24,16 @@ def extract_text_from_pdf(file_bytes: bytes) -> dict:
             full_text += page_text + "\n"
 
     except Exception as error:
-        raise ValueError(f"Failed to extract text from PDF: {str(error)}")
+        raise ValueError(
+            f"Failed to extract text from PDF: {error!s}"
+        ) from error
 
     cleaned_text = full_text.strip()
 
     if not cleaned_text:
         raise ValueError(
-            "No extractable text found in this PDF. The document may be scanned or image-based."
+            "No extractable text found in this PDF. "
+            "The document may be scanned or image-based."
         )
 
     return {

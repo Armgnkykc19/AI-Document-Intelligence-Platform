@@ -7,8 +7,8 @@ from app.services.document_service import (
     build_citation_context,
     compress_retrieved_context,
     extract_used_citations,
-    prepare_retrieved_context,
     get_reranker_service,
+    prepare_retrieved_context,
 )
 
 

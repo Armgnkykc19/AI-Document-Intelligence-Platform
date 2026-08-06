@@ -1,72 +1,275 @@
 [
   {
-    "id": "query-001",
+    "id": "semantic-001",
     "question": "Why is financial independence important to the author?",
     "relevant_documents": [
       "Manifesto.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "semantic"
   },
   {
-    "id": "query-002",
+    "id": "semantic-002",
     "question": "What field of study eventually became the author's main interest?",
     "relevant_documents": [
       "Manifesto.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "semantic"
   },
   {
-    "id": "query-003",
+    "id": "semantic-003",
     "question": "Who are the people that inspire the author?",
     "relevant_documents": [
       "Manifesto.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "semantic"
   },
   {
-    "id": "query-004",
+    "id": "semantic-004",
     "question": "What kind of dream home does the author want?",
     "relevant_documents": [
       "Manifesto.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "semantic"
   },
   {
-    "id": "query-005",
+    "id": "semantic-005",
     "question": "What personality traits does the author admire most?",
     "relevant_documents": [
       "Manifesto.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "semantic"
   },
   {
-    "id": "query-006",
+    "id": "acronym-001",
     "question": "Why was TCP chosen instead of UDP?",
     "relevant_documents": [
       "Presentation_Study_Guide.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "acronym"
   },
   {
-    "id": "query-007",
+    "id": "exact-term-001",
     "question": "What is the Publish-Subscribe communication model?",
     "relevant_documents": [
       "Presentation_Study_Guide.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "exact_term"
   },
   {
-    "id": "query-008",
+    "id": "acronym-002",
     "question": "What problem does message framing solve in TCP?",
     "relevant_documents": [
       "Presentation_Study_Guide.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "acronym"
   },
   {
-    "id": "query-009",
+    "id": "semantic-006",
     "question": "Why does the broker use threading and locks?",
     "relevant_documents": [
       "Presentation_Study_Guide.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "semantic"
   },
   {
-    "id": "query-010",
+    "id": "exact-term-002",
     "question": "What are the goals of the Socket-Based Cargo Tracking System project?",
     "relevant_documents": [
       "Presentation_Study_Guide.pdf"
-    ]
+    ],
+    "language": "en",
+    "category": "exact_term"
+  },
+  {
+    "id": "semantic-007",
+    "question": "How does the cargo tracking system improve communication between different components?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ],
+    "language": "en",
+    "category": "semantic"
+  },
+  {
+    "id": "semantic-008",
+    "question": "What motivates the author to keep learning throughout life?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ],
+    "language": "en",
+    "category": "semantic"
+  },
+  {
+    "id": "semantic-009",
+    "question": "How does the author define long-term success?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ],
+    "language": "en",
+    "category": "semantic"
+  },
+  {
+    "id": "semantic-010",
+    "question": "Why is asynchronous communication important in distributed systems?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ],
+    "language": "en",
+    "category": "semantic"
+  },
+  {
+    "id": "numeric-001",
+    "question": "Which student received a score of 89.46 in the Erasmus department ranking?",
+    "relevant_documents": [
+      "staj-hareketliligi-asil-yedek-maskeli-nihai.pdf"
+    ],
+    "language": "en",
+    "category": "numeric"
+  },
+  {
+    "id": "numeric-002",
+    "question": "What score placed Armağan Kayıkçı third in the department ranking?",
+    "relevant_documents": [
+      "staj-hareketliligi-asil-yedek-maskeli-nihai.pdf"
+    ],
+    "language": "en",
+    "category": "numeric"
+  },
+  {
+    "id": "numeric-003",
+    "question": "How many students were listed as principal candidates in the published ranking?",
+    "relevant_documents": [
+      "staj-hareketliligi-asil-yedek-maskeli-nihai.pdf"
+    ],
+    "language": "en",
+    "category": "numeric"
+  },
+  {
+    "id": "numeric-004",
+    "question": "Which student was listed as first reserve in the Erasmus results?",
+    "relevant_documents": [
+      "staj-hareketliligi-asil-yedek-maskeli-nihai.pdf"
+    ],
+    "language": "en",
+    "category": "numeric"
+  },
+  {
+    "id": "numeric-005",
+    "question": "How many students were listed as reserve candidates in the published ranking?",
+    "relevant_documents": [
+      "staj-hareketliligi-asil-yedek-maskeli-nihai.pdf"
+    ],
+    "language": "en",
+    "category": "numeric"
+  },
+  {
+    "id": "numeric-006",
+    "question": "What is the highest correlation value reported in the metrics document?",
+    "relevant_documents": [
+      "metrics_computed.pdf"
+    ],
+    "language": "en",
+    "category": "numeric"
+  },
+  {
+    "id": "table-001",
+    "question": "Which variables have the strongest positive correlation in the correlation matrix?",
+    "relevant_documents": [
+      "metrics_computed.pdf"
+    ],
+    "language": "en",
+    "category": "table"
+  },
+  {
+    "id": "table-002",
+    "question": "Which correlation coefficient is reported between the first two variables in the matrix?",
+    "relevant_documents": [
+      "metrics_computed.pdf"
+    ],
+    "language": "en",
+    "category": "table"
+  },
+  {
+    "id": "table-003",
+    "question": "Which statistical significance values are reported in the correlation tables?",
+    "relevant_documents": [
+      "metrics_computed.pdf"
+    ],
+    "language": "en",
+    "category": "table"
+  },
+  {
+    "id": "table-004",
+    "question": "Does the correlation report include Pearson correlation coefficients?",
+    "relevant_documents": [
+      "metrics_computed.pdf"
+    ],
+    "language": "en",
+    "category": "table"
+  },
+  {
+    "id": "cross-language-001",
+    "question": "Yazarın en büyük hedefi nedir?",
+    "relevant_documents": [
+      "Manifesto.pdf"
+    ],
+    "language": "tr",
+    "category": "cross_language"
+  },
+  {
+    "id": "cross-language-002",
+    "question": "TCP yerine neden UDP tercih edilmedi?",
+    "relevant_documents": [
+      "Presentation_Study_Guide.pdf"
+    ],
+    "language": "tr",
+    "category": "cross_language"
+  },
+  {
+    "id": "cross-language-003",
+    "question": "Erasmus bölüm sıralamasında üçüncü olan öğrenci kimdir?",
+    "relevant_documents": [
+      "staj-hareketliligi-asil-yedek-maskeli-nihai.pdf"
+    ],
+    "language": "tr",
+    "category": "cross_language"
+  },
+  {
+    "id": "multi-document-001",
+    "question": "Which document discusses financial independence and which document explains the Publish-Subscribe communication model?",
+    "relevant_documents": [
+      "Manifesto.pdf",
+      "Presentation_Study_Guide.pdf"
+    ],
+    "language": "en",
+    "category": "multi_document"
+  },
+  {
+    "id": "multi-document-002",
+    "question": "Which document contains Erasmus ranking information and which document explains socket communication over TCP?",
+    "relevant_documents": [
+      "staj-hareketliligi-asil-yedek-maskeli-nihai.pdf",
+      "Presentation_Study_Guide.pdf"
+    ],
+    "language": "en",
+    "category": "multi_document"
+  },
+  {
+    "id": "multi-document-003",
+    "question": "Which document contains benchmark metrics and which document explains financial independence?",
+    "relevant_documents": [
+      "metrics_computed.pdf",
+      "Manifesto.pdf"
+    ],
+    "language": "en",
+    "category": "multi_document"
   }
 ]

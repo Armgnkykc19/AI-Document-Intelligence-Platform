@@ -4,7 +4,6 @@ from fastapi import APIRouter, Response, status
 
 from app.services.database_service import DatabaseService
 
-
 router = APIRouter(
     tags=["Health"],
 )

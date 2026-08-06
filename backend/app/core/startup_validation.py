@@ -1,7 +1,6 @@
 from app.core.logging_config import get_logger
 from app.services.database_service import DatabaseService
 
-
 logger = get_logger(__name__)
 
 

@@ -1,13 +1,13 @@
 import numpy as np
 import pytest
 from fastapi import HTTPException
+
 import app.routes.document_routes as routes_module
 from app.models.document_models import DocumentQuestionRequest
 from app.services.document_service import (
     CitationValidationError,
 )
 from app.services.gemini_service import AIServiceError
-
 
 
 @pytest.mark.asyncio
@@ -306,7 +306,16 @@ async def test_ask_documents_returns_clean_sources(
             ],
             "answer": "The answer [S1].",
             "citations": [
-                "S1",
+                {
+                    "source_id": "S1",
+                    "document_id": "doc-1",
+                    "filename": "first.pdf",
+                    "page_number": 2,
+                    "chunk_index": 3,
+                    "similarity": 0.95,
+                    "reranker_score": 8.7,
+                    "preview": "A" * 500,
+                },
             ],
             "retrieved_chunks": [
                 {
@@ -351,7 +360,16 @@ async def test_ask_documents_returns_clean_sources(
         ],
         "answer": "The answer [S1].",
         "citations": [
-            "S1",
+            {
+                "source_id": "S1",
+                "document_id": "doc-1",
+                "filename": "first.pdf",
+                "page_number": 2,
+                "chunk_index": 3,
+                "similarity": 0.95,
+                "reranker_score": 8.7,
+                "preview": "A" * 500,
+            },
         ],
         "sources": [
             {

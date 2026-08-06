@@ -16,7 +16,6 @@ from app.models.document_models import (
     IndexDocumentResponse,
     RetrieveDocumentResponse,
 )
-
 from app.services.document_service import (
     CitationValidationError,
     analyze_uploaded_pdf,
@@ -35,7 +34,6 @@ from app.services.gemini_service import (
     GeminiService,
 )
 from app.services.text_chunk_service import TextChunkService
-
 
 router = APIRouter(
     prefix="/documents",
@@ -466,12 +464,13 @@ async def ask_documents(
     except ValueError as error:
         error_message = str(error)
 
-        if error_message.startswith(
-            "Document not found:"
-        ):
-            status_code = 404
-        else:
-            status_code = 422
+        status_code = (
+            404
+            if error_message.startswith(
+                "Document not found:"
+            )
+            else 422
+        )
 
         raise HTTPException(
             status_code=status_code,

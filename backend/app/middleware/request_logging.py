@@ -7,7 +7,6 @@ from starlette.middleware.base import BaseHTTPMiddleware
 
 from app.core.logging_config import get_logger
 
-
 REQUEST_ID_HEADER = "X-Request-ID"
 
 logger = get_logger(__name__)

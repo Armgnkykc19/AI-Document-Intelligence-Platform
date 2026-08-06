@@ -26,10 +26,7 @@ class ChunkQualityService:
         )
 
         # Kısa ve hiçbir tam cümle içermeyen başlık/kapak bloklarını eler.
-        if (
+        return not (
             sentence_ending_count == 0
             and len(words) < cls.MIN_WORDS_WITHOUT_SENTENCE
-        ):
-            return False
-
-        return True
+        )

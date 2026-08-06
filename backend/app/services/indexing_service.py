@@ -1,7 +1,7 @@
+from app.services.chunk_quality_service import ChunkQualityService
 from app.services.embedding_service import EmbeddingService
 from app.services.text_chunk_service import TextChunkService
 from app.services.vector_store_service import VectorStoreService
-from app.services.chunk_quality_service import ChunkQualityService
 
 
 class IndexingService:

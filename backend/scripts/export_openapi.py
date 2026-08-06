@@ -2,7 +2,6 @@ import json
 import sys
 from pathlib import Path
 
-
 backend_dir = Path(__file__).resolve().parents[1]
 
 if str(backend_dir) not in sys.path:
@@ -10,7 +9,6 @@ if str(backend_dir) not in sys.path:
 
 
 from app.main import app
-
 
 output_path = (
     backend_dir

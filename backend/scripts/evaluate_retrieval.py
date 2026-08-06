@@ -82,6 +82,75 @@ def main():
         f"MRR : {report.mean_reciprocal_rank:.3f}"
     )
 
+    print()
+    print("=" * 60)
+    print("Per Query Results")
+    print("=" * 60)
+
+    for result in report.results:
+        print()
+
+        print(result.id)
+
+        print(
+            f"Category : {result.category}"
+        )
+
+        print(
+            f"Hit@1 : {result.hit_rate_at_1:.0f}"
+        )
+
+        print(
+            f"MRR : {result.reciprocal_rank:.3f}"
+        )
+
+        print(
+            f"Retrieved : "
+            f"{result.retrieved_documents}"
+        )
+
+    print()
+    print("=" * 60)
+    print("Results by Category")
+    print("=" * 60)
+
+    for summary in report.by_category:
+        print()
+        print(
+            f"Category : {summary.category}"
+        )
+        print(
+            f"Queries  : {summary.query_count}"
+        )
+        print(
+            f"Hit@1    : "
+            f"{summary.hit_rate_at_1:.3f}"
+        )
+        print(
+            f"Hit@3    : "
+            f"{summary.hit_rate_at_3:.3f}"
+        )
+        print(
+            f"Hit@5    : "
+            f"{summary.hit_rate_at_5:.3f}"
+        )
+        print(
+            f"Recall@1 : "
+            f"{summary.recall_at_1:.3f}"
+        )
+        print(
+            f"Recall@3 : "
+            f"{summary.recall_at_3:.3f}"
+        )
+        print(
+            f"Recall@5 : "
+            f"{summary.recall_at_5:.3f}"
+        )
+        print(
+            f"MRR      : "
+            f"{summary.mean_reciprocal_rank:.3f}"
+        )
+
 
 if __name__ == "__main__":
     main()
