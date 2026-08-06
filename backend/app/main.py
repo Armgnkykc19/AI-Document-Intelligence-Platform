@@ -24,7 +24,6 @@ from app.routes.health_routes import (
     router as health_router,
 )
 
-
 logger = get_logger(__name__)
 
 

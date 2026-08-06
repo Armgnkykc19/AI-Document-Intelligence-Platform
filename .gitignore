@@ -97,9 +97,6 @@ coverage/
 backend/storage/vector_indexes/*
 !backend/storage/vector_indexes/.gitkeep
 
-# Runtime vector metadata
-backend/storage/vector_indexes/*.json
-
 # ==========================
 # Runtime Database
 # ==========================
@@ -114,7 +111,6 @@ backend/storage/database/*.db
 # Retrieval Evaluation Outputs
 # ==========================
 backend/evaluation/results/*
-backend/evaluation/results/*.json
 !backend/evaluation/results/.gitkeep
 
 # ==========================
@@ -150,3 +146,5 @@ hf_cache/
 # Accidental Root Storage
 # ==========================
 /storage/
+
+.envrc

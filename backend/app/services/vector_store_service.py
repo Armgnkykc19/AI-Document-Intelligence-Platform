@@ -1,6 +1,5 @@
 import json
 from pathlib import Path
-from typing import Optional
 
 import faiss
 import numpy as np
@@ -36,7 +35,7 @@ class VectorStoreService:
         self,
         embeddings,
         chunks: list[str],
-        metadata: Optional[list[dict]] = None
+        metadata: list[dict] | None = None
     ) -> dict:
         vectors = np.asarray(
             embeddings,
@@ -146,7 +145,8 @@ class VectorStoreService:
 
         for similarity, index in zip(
             similarities[0],
-            indices[0]
+            indices[0],
+            strict=True,
         ):
             if index == -1:
                 continue

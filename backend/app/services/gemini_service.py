@@ -21,13 +21,13 @@ class GeminiService:
     def generate(
         self,
         prompt: str,
-        max_retries: int = 3
+        max_retries: int = 3,
     ) -> str:
         for attempt in range(max_retries):
             try:
                 response = self.client.models.generate_content(
                     model=self.model,
-                    contents=prompt
+                    contents=prompt,
                 )
 
                 if not response.text:
@@ -37,18 +37,18 @@ class GeminiService:
 
                 return response.text.strip()
 
-            except errors.ServerError:
+            except errors.ServerError as error:
                 if attempt == max_retries - 1:
                     raise AIServiceError(
                         "AI service is temporarily unavailable. "
                         "Please try again later."
-                    )
+                    ) from error
 
                 time.sleep(5 * (attempt + 1))
 
             except errors.ClientError as error:
                 raise AIServiceError(
-                    f"AI service request failed: {str(error)}"
+                    f"AI service request failed: {error!s}"
                 ) from error
 
             except httpx.ConnectError as error:
@@ -72,7 +72,7 @@ class GeminiService:
 
     def summarize_document(
         self,
-        text: str
+        text: str,
     ) -> str:
         prompt = f"""
 You are an AI document analysis assistant.
@@ -87,7 +87,7 @@ Document text:
 
     def analyze_document_structure(
         self,
-        text: str
+        text: str,
     ) -> str:
         prompt = f"""
 You are an AI document intelligence assistant.
@@ -125,7 +125,7 @@ Document text:
     def answer_question_with_context(
         self,
         question: str,
-        context: str
+        context: str,
     ) -> str:
         prompt = f"""
 You are an AI document question-answering assistant.
@@ -151,7 +151,7 @@ Document context:
     def answer_question_with_citations(
         self,
         question: str,
-        citation_context: str
+        citation_context: str,
     ) -> str:
         prompt = f"""
 You are a grounded document question-answering assistant.
@@ -163,8 +163,11 @@ Grounding rules:
 - Do not make assumptions that are not directly supported by the sources.
 - If the sources do not contain enough information, say exactly:
   "The documents do not provide enough information to answer this question."
-- If the sources conflict, explicitly state that the sources provide conflicting information.
-- Do not mention retrieval, chunks, embeddings, similarity scores, or internal system details.
+- If the sources conflict, explicitly state
+  that the sources provide conflicting information.
+- Do not mention retrieval, chunks,
+  embeddings, similarity scores,
+  or internal system details.
 
 Citation rules:
 - Every factual claim must be supported by at least one inline citation.

@@ -10,12 +10,12 @@ from app.services.database_service import DatabaseService
 from app.services.document_session_service import DocumentSessionService
 from app.services.gemini_service import GeminiService
 from app.services.hierarchical_summarizer import HierarchicalSummarizer
-from app.services.pdf_service import extract_text_from_pdf
-from app.services.reranker_service import RerankerService
-from app.services.vector_store_service import VectorStoreService
 from app.services.indexing_service import (
     IndexingService,
 )
+from app.services.pdf_service import extract_text_from_pdf
+from app.services.reranker_service import RerankerService
+from app.services.vector_store_service import VectorStoreService
 
 
 class CitationValidationError(Exception):
@@ -750,7 +750,10 @@ def retrieve_from_multiple_documents(
     )[:RetrievalConfig.CANDIDATE_TOP_K]
 
 
-def answer_question_from_multiple_documents(document_ids: list[str],    question: str,) -> dict:
+def answer_question_from_multiple_documents(
+    document_ids: list[str],
+    question: str,
+) -> dict:
     if not document_ids:
         raise ValueError(
             "At least one document ID is required."

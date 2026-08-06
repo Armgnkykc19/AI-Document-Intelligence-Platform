@@ -1,14 +1,10 @@
 from unittest.mock import Mock
 
 import pytest
-from fastapi import Request
-
-from app.core import exception_handlers
-from app.middleware.request_logging import REQUEST_ID_HEADER
-
-from fastapi import FastAPI
+from fastapi import FastAPI, Request
 from fastapi.testclient import TestClient
 
+from app.core import exception_handlers
 from app.middleware.request_logging import (
     REQUEST_ID_HEADER,
     RequestLoggingMiddleware,

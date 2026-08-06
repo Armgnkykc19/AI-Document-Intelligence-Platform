@@ -1,13 +1,13 @@
 import numpy as np
 import pytest
 from fastapi import HTTPException
+
 import app.routes.document_routes as routes_module
 from app.models.document_models import DocumentQuestionRequest
 from app.services.document_service import (
     CitationValidationError,
 )
 from app.services.gemini_service import AIServiceError
-
 
 
 @pytest.mark.asyncio

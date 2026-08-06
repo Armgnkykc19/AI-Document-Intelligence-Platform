@@ -1,18 +1,17 @@
 import json
 import sys
+from itertools import pairwise
 from pathlib import Path
 from statistics import mean
 from typing import Any
 
-
-BACKEND_ROOT = Path(__file__).resolve().parent.parent
+BACKEND_ROOT = Path(__file__).resolve().parents[3]
 sys.path.insert(0, str(BACKEND_ROOT))
 
 from app.services.database_service import DatabaseService
 from app.services.embedding_service import EmbeddingService
 from app.services.reranker_service import RerankerService
 from app.services.vector_store_service import VectorStoreService
-
 
 EVALUATION_DIRECTORY = Path(__file__).resolve().parent
 BENCHMARK_PATH = EVALUATION_DIRECTORY / "retrieval_benchmark.json"
@@ -452,7 +451,7 @@ def threshold_candidates(
 
     candidates = [scores[0] - 0.000001]
 
-    for left, right in zip(scores, scores[1:]):
+    for left, right in pairwise(scores):
         candidates.append((left + right) / 2)
 
     candidates.append(scores[-1] + 0.000001)

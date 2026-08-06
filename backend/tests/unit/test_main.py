@@ -2,11 +2,6 @@ from fastapi.testclient import TestClient
 
 import app.main as main_module
 
-from fastapi import FastAPI
-from fastapi.testclient import TestClient
-
-from app.middleware.request_logging import RequestLoggingMiddleware
-
 
 def test_root_endpoint():
     with TestClient(main_module.app) as client:

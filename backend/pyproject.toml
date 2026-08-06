@@ -1,0 +1,44 @@
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = [
+    "E",
+    "F",
+    "I",
+    "UP",
+    "B",
+    "BLE",
+    "RUF",
+    "SIM",
+    "PLR",
+    "TRY",
+]
+
+ignore = [
+    "B008",
+    "SIM117",
+    "TRY003",
+    "TRY300",
+    "TRY301",
+    "PLR2004",
+    "PLR0912",
+    "RUF002",
+    "RUF003",
+    "E402",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**/*.py" = [
+    "RUF012",
+    "RUF043",
+]
+
+"evaluation/experiments/**/*.py" = [
+    "TRY004",
+]
+
+"app/services/pdf_service.py" = [
+    "BLE001",
+]

@@ -2,7 +2,6 @@ import logging
 import os
 from logging.config import dictConfig
 
-
 DEFAULT_LOG_LEVEL = "INFO"
 SUPPORTED_LOG_LEVELS = {
     "DEBUG",

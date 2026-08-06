@@ -1,4 +1,4 @@
-from datetime import datetime, timezone
+from datetime import UTC, datetime
 from uuid import uuid4
 
 from fastapi import Request
@@ -6,7 +6,6 @@ from fastapi.responses import JSONResponse
 
 from app.core.logging_config import get_logger
 from app.middleware.request_logging import REQUEST_ID_HEADER
-
 
 logger = get_logger(__name__)
 
@@ -23,7 +22,7 @@ async def unhandled_exception_handler(
         str(uuid4()),
     )
 
-    timestamp = datetime.now(timezone.utc).isoformat()
+    timestamp = datetime.now(UTC).isoformat()
 
     logger.error(
         (

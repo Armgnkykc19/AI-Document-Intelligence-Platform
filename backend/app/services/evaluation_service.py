@@ -108,7 +108,7 @@ class EvaluationCase(BaseModel):
     )
     def validate_category_documents(
         self,
-    ) -> "EvaluationCase":
+    ) -> EvaluationCase:
         if (
             self.category == "negative"
             and self.relevant_documents
